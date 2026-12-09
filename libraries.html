@@ -567,10 +567,11 @@
               ${metaItems.length ? `<div class="lib-meta">${metaItems.join('')}</div>` : ''}
               ${kwHtml}
             </div>
-            <div class="lib-footer">
-              <a href="${esc(repoLink)}" target="_blank" rel="noopener" class="btn-sm"><i class="fab fa-github"></i> Source &amp; Usage</a>
-              <a href="${esc(issuesLink)}" target="_blank" rel="noopener" class="btn-sm"><i class="fas fa-comment-dots"></i> Feedback</a>
-            </div>
+           <div class="lib-footer">
+     <a href="/lib?id=${encodeURIComponent(lib.name || lib.repo || '')}" class="btn-sm" style="background:rgba(59,130,246,0.25);"><i class="fas fa-book-open"></i> Discover</a>
+     <a href="${esc(repoLink)}" target="_blank" rel="noopener" class="btn-sm"><i class="fab fa-github"></i> Source</a>
+     <a href="${esc(issuesLink)}" target="_blank" rel="noopener" class="btn-sm"><i class="fas fa-comment-dots"></i> Feedback</a>
+   </div>
           </div>
         `;
       }).join('');
