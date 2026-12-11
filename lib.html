@@ -3,26 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FSCSS Library Details</title>
 
-  <link rel="canonical" href="https://fscss.devtem.org/lib">
-
-  <title>Library Discovery — FSCSS Modules</title>
-  <meta name="description" content="Discover FSCSS remote libraries: README, package metadata, helpers, xfcmd tooling, stars, size, and expected behavior.">
+  <link id="canon" rel="canonical" href="">
+  <meta id="metaDesc" name="description" content="Library details for the FSCSS registry: README, package.json schema and checks, distribution, expected behavior, tooling and repository facts.">
+  <meta id="metaRobots" name="robots" content="index, follow">
   <meta name="author" content="fscss-ttr">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#1e1e1e">
+  <meta name="theme-color" content="#1a73e8">
 
-  <meta property="og:title" content="FSCSS Library Discovery">
-  <meta property="og:description" content="Expand any FSCSS module — README, package schema, helpers, distribution, and GitHub stats.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://fscss.devtem.org/lib">
+  <meta id="ogTitle" property="og:title" content="FSCSS Library Details">
+  <meta id="ogDesc" property="og:description" content="README, package details, distribution and tooling for FSCSS libraries.">
+  <meta id="ogUrl" property="og:url" content="https://fscss.devtem.org/libraries">
   <meta property="og:image" content="https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png">
   <meta property="og:site_name" content="FSCSS Docs">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="FSCSS Library Discovery">
-  <meta name="twitter:description" content="README, package details, tooling, stars & size for every remote FSCSS module.">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@fscss_ttr">
 
   <link rel="icon" href="https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png" type="image/png">
@@ -30,453 +25,133 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/assets/styles/style.css">
 
+  <script type="application/ld+json" id="ld">{}</script>
+
   <style>
-    /* Discovery page — complements the flat dark theme */
-    .lib-hero {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem 1.35rem;
-      margin-bottom: 1.5rem;
-    }
-    .lib-hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-    .lib-title-block h1 {
-      margin: 0 0 0.35rem;
-      font-size: clamp(1.5rem, 3.5vw, 2rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .lib-title-block .lib-desc {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 1rem;
-      line-height: 1.5;
-      max-width: 52ch;
-    }
-    .lib-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.85rem;
-    }
-    .lib-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-    .lib-badge strong { color: var(--text); font-weight: 700; }
-    .lib-badge.accent {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: #9cdcfe;
-    }
-    .lib-badge.success {
-      background: rgba(78, 201, 176, 0.12);
-      border-color: rgba(78, 201, 176, 0.35);
-      color: var(--success);
-    }
-    .lib-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      flex-shrink: 0;
-    }
-    .lib-actions .btn { min-height: 36px; font-size: 0.8125rem; padding: 0.4rem 0.85rem; }
+    .lib-main { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 3rem; color: #e2e8f0; font-family: 'Inter', sans-serif; }
+    .back { display: inline-flex; align-items: center; gap: .5rem; color: #94a3b8; text-decoration: none; font-size: .9rem; margin-bottom: 1.2rem; }
+    .back:hover { color: #fff; }
+    .muted { color: #94a3b8; }
+    .lib-title { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+    .lib-title > i { font-size: 1.6rem; color: #60a5fa; }
+    .lib-title h1 { font-size: 2.2rem; margin: 0; letter-spacing: -.5px; background: linear-gradient(135deg, #fff, #a0c0ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lib-desc { font-size: 1.1rem; color: #cbd5e1; margin: .8rem 0 1rem; line-height: 1.55; max-width: 800px; }
+    .pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+    .pill { display: inline-flex; align-items: center; gap: .3rem; padding: .25rem .75rem; border-radius: 40px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); font-size: .8rem; color: #cbd5e1; }
+    .pill i { color: #94a3b8; font-size: .75rem; }
+    .pill-ver { background: rgba(59,130,246,.2); color: #93c5fd; border-color: transparent; font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.8rem; }
+    .btn-sm { padding: .5rem 1rem; font-size: .82rem; border-radius: 40px; background: rgba(255,255,255,.06); color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; border: 1px solid rgba(255,255,255,.08); cursor: pointer; font-family: inherit; }
+    .btn-sm:hover { background: #2563eb; border-color: #2563eb; }
+    .tabs { display: flex; gap: .25rem; overflow-x: auto; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 1.8rem; }
+    .tab { background: none; border: 0; border-bottom: 2px solid transparent; color: #94a3b8; padding: .7rem 1rem; font: 600 .9rem 'Inter', sans-serif; cursor: pointer; white-space: nowrap; }
+    .tab:hover { color: #fff; }
+    .tab.on { color: #fff; border-bottom-color: #3b82f6; }
+    .tab:focus-visible, .btn-sm:focus-visible, .copy-btn:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+    .panel[hidden] { display: none; }
+    .block { margin-bottom: 2.2rem; }
+    .block > h2 { font-size: 1.25rem; margin: 0 0 .9rem; color: #fff; }
+    .note { background: rgba(59,130,246,.08); border-left: 3px solid #3b82f6; border-radius: 6px; padding: .7rem 1rem; color: #cbd5e1; font-size: .9rem; margin: .9rem 0; }
+    .note.warn { background: rgba(245,158,11,.08); border-left-color: #f59e0b; }
+    .note a, .md a, .lib-list a { color: #60a5fa; }
+    .tbl-wrap { overflow-x: auto; margin: .6rem 0; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .tbl th, .tbl td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
+    .tbl th { color: #94a3b8; font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+    .tbl tr.sum td { font-weight: 700; }
+    .wrap { overflow-wrap: anywhere; }
+    code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: .86em; background: rgba(255,255,255,.08); padding: .1rem .35rem; border-radius: 4px; }
+    .arg { display: inline-block; margin-right: .6rem; }
+    .tag { display: inline-block; padding: .05rem .5rem; border-radius: 20px; font-size: .72rem; font-weight: 600; background: rgba(255,255,255,.08); color: #94a3b8; }
+    .tag.ok { background: rgba(34,197,94,.15); color: #4ade80; }
+    .tag.warn { background: rgba(245,158,11,.15); color: #fbbf24; }
+    .tag.fail { background: rgba(239,68,68,.15); color: #f87171; }
+    .checks { list-style: none; margin: .6rem 0; padding: 0; }
+    .checks li { padding: .45rem 0; border-bottom: 1px solid rgba(255,255,255,.05); font-size: .92rem; line-height: 1.5; }
+    .ck { display: inline-block; min-width: 3.2rem; text-align: center; padding: .02rem .5rem; margin-right: .5rem; border-radius: 20px; font-size: .7rem; font-weight: 700; text-transform: uppercase; background: rgba(59,130,246,.15); color: #93c5fd; }
+    .checks .ok .ck { background: rgba(34,197,94,.15); color: #4ade80; }
+    .checks .warn .ck { background: rgba(245,158,11,.15); color: #fbbf24; }
+    .checks .fail .ck { background: rgba(239,68,68,.15); color: #f87171; }
+    .copy-row { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; margin: .5rem 0; padding: .55rem .8rem; background: rgba(15,23,42,.7); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; }
+    .copy-label { color: #94a3b8; font-size: .78rem; min-width: 7rem; }
+    .copy-row code { flex: 1; background: none; overflow-wrap: anywhere; font-size: .85rem; }
+    .copy-btn { background: rgba(255,255,255,.08); border: 0; color: #e2e8f0; border-radius: 6px; padding: .25rem .7rem; font: 600 .75rem 'Inter', sans-serif; cursor: pointer; }
+    .copy-btn:hover { background: #2563eb; }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+    .chip { padding: .2rem .7rem; border-radius: 20px; background: rgba(59,130,246,.15); color: #93c5fd; font-size: .78rem; }
+    .prop { margin: .15rem .3rem .15rem 0; display: inline-block; }
+    .more { margin: .6rem 0; }
+    .more summary { cursor: pointer; color: #93c5fd; font-size: .9rem; }
+    .script { background: #0b1220; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 1rem; overflow-x: auto; font: .82rem/1.5 ui-monospace, Consolas, monospace; color: #cbd5e1; white-space: pre; max-height: 420px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .9rem; }
+    .stat { background: rgba(15,23,42,.6); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 1rem; }
+    .stat-v { font-size: 1.4rem; font-weight: 700; color: #fff; }
+    .stat-l { color: #94a3b8; font-size: .8rem; margin-top: .15rem; }
+    .stat-s { color: #64748b; font-size: .72rem; margin-top: .25rem; }
+    .tree-root { background: rgba(15,23,42,.6); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 1rem; font: .85rem/1.6 ui-monospace, Consolas, monospace; overflow-x: auto; }
+    .tree-kids { margin-left: 1.1rem; border-left: 1px solid rgba(255,255,255,.08); padding-left: .8rem; }
+    .tree summary { cursor: pointer; }
+    .tree .k, .tree-leaf .k { color: #93c5fd; margin-right: .5rem; }
+    .tree .t { color: #64748b; margin-right: .6rem; }
+    .tree-leaf .v.string { color: #86efac; } .tree-leaf .v.number { color: #fbbf24; } .tree-leaf .v.boolean { color: #f472b6; }
+    .tree-doc { color: #64748b; font: .74rem 'Inter', sans-serif; margin-left: .4rem; }
+    .lib-list { columns: 2; gap: 2rem; padding-left: 1.2rem; line-height: 1.9; }
 
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 0.65rem;
-      margin-top: 1.15rem;
+    /* README */
+    .ov-grid { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 2.5rem; align-items: start; }
+    .toc { position: sticky; top: 1rem; font-size: .85rem; max-height: 80vh; overflow-y: auto; }
+    .toc h3 { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: #94a3b8; margin: 0 0 .6rem; }
+    .toc ul { list-style: none; padding: 0; margin: 0; }
+    .toc li { padding: .2rem 0; } .toc li.lv3 { padding-left: .9rem; }
+    .toc a { color: #94a3b8; text-decoration: none; } .toc a:hover { color: #fff; }
+    .md { line-height: 1.7; color: #e2e8f0; min-width: 0; overflow-wrap: anywhere; }
+    .md h1, .md h2, .md h3, .md h4, .md h5, .md h6 { color: #fff; margin: 1.8rem 0 .8rem; line-height: 1.3; scroll-margin-top: 1rem; }
+    .md h1 { font-size: 1.9rem; padding-bottom: .4rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .md h2 { font-size: 1.5rem; padding-bottom: .3rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .md h3 { font-size: 1.2rem; } .md h4 { font-size: 1.05rem; }
+    .md p { margin: .8rem 0; }
+    .md ul, .md ol { padding-left: 1.6rem; margin: .8rem 0; }
+    .md li { margin: .25rem 0; } .md li.task { list-style: none; margin-left: -1.3rem; }
+    .md li.task input { margin-right: .5rem; }
+    .md blockquote { margin: 1rem 0; padding: .1rem 1rem; border-left: 3px solid #3b82f6; color: #cbd5e1; background: rgba(59,130,246,.06); border-radius: 0 8px 8px 0; }
+    .md hr { border: 0; border-top: 1px solid rgba(255,255,255,.12); margin: 1.8rem 0; }
+    .md img.md-img { max-width: 100%; height: auto; vertical-align: middle; }
+    .md-blocked { color: #64748b; font-size: .85em; }
+    .md-code { margin: 1rem 0; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; overflow: hidden; background: #0b1220; }
+    .md-code-bar { display: flex; justify-content: space-between; align-items: center; padding: .35rem .8rem; background: rgba(255,255,255,.04); color: #94a3b8; font-size: .75rem; }
+    .md-code pre { margin: 0; padding: 1rem; overflow-x: auto; }
+    .md-code pre code { background: none; padding: 0; font-size: .85rem; line-height: 1.6; color: #e2e8f0; white-space: pre; }
+    .md-table { overflow-x: auto; margin: 1rem 0; }
+    .md table { border-collapse: collapse; min-width: 50%; }
+    .md th, .md td { border: 1px solid rgba(255,255,255,.12); padding: .5rem .8rem; }
+    .md th { background: rgba(255,255,255,.05); }
+    .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translate(-50%, 20px); background: #0f172a; border: 1px solid rgba(255,255,255,.15); color: #fff; padding: .6rem 1.1rem; border-radius: 40px; font-size: .85rem; opacity: 0; pointer-events: none; transition: all .2s; z-index: 50; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 900px) {
+      .ov-grid { grid-template-columns: 1fr; }
+      .toc { position: static; order: -1; max-height: none; }
+      .lib-list { columns: 1; }
+      .lib-title h1 { font-size: 1.7rem; }
     }
-    .meta-cell {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.75rem 0.9rem;
-      min-width: 0;
-    }
-    .meta-cell .label {
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-dim);
-      margin-bottom: 0.25rem;
-      font-weight: 600;
-    }
-    .meta-cell .value {
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--text);
-      overflow-wrap: anywhere;
-    }
-    .meta-cell .value.mono {
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      font-weight: 500;
-    }
-
-    .section-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 1.25rem;
-      overflow: hidden;
-    }
-    .section-card > .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      padding: 0.85rem 1.15rem;
-      background: var(--bg-header);
-      border-bottom: 1px solid var(--border);
-    }
-    .section-card > .section-head h2 {
-      margin: 0;
-      font-size: 0.9375rem;
-      border: none;
-      padding: 0;
-      color: var(--text);
-    }
-    .section-card > .section-body {
-      padding: 1.15rem;
-      min-width: 0;
-    }
-    .section-card > .section-body > *:last-child { margin-bottom: 0; }
-
-    .helpers-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .helpers-list li {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.5rem 0.75rem;
-      padding: 0.55rem 0.75rem;
-      background: var(--bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      color: var(--info);
-      overflow-wrap: anywhere;
-    }
-    .helpers-list .h-name { color: var(--keyword); font-weight: 600; }
-    .helpers-list .h-sig { color: var(--text-muted); }
-
-    .kw-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-    .kw-chip {
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      background: rgba(14, 99, 156, 0.18);
-      color: #9cdcfe;
-      border: 1px solid rgba(14, 99, 156, 0.35);
-    }
-
-    .code-snippet {
-      position: relative;
-      background: var(--bg-code);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin: 0.75rem 0;
-    }
-    .code-snippet pre {
-      margin: 0;
-      padding: 1rem 1.1rem;
-      overflow-x: auto;
-      font-size: 0.8125rem;
-      line-height: 1.55;
-      background: transparent;
-      border: none;
-    }
-    .code-snippet .copy-mini {
-      position: absolute;
-      top: 0.45rem;
-      right: 0.45rem;
-      background: var(--bg-header);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      border-radius: var(--radius-sm);
-      padding: 0.25rem 0.5rem;
-      font-size: 0.7rem;
-      cursor: pointer;
-      z-index: 2;
-    }
-    .code-snippet .copy-mini:hover { color: var(--text); background: rgba(255,255,255,0.06); }
-
-    /* Safe Markdown render */
-    .md-body {
-      color: var(--text-muted);
-      font-size: 0.9375rem;
-      line-height: 1.65;
-      overflow-wrap: anywhere;
-    }
-    .md-body h1, .md-body h2, .md-body h3, .md-body h4 {
-      color: var(--text);
-      margin: 1.6rem 0 0.65rem;
-      line-height: 1.3;
-    }
-    .md-body h1 { font-size: 1.35rem; }
-    .md-body h2 {
-      font-size: 1.15rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .md-body h3 { font-size: 1.05rem; margin-top: 1.25rem; }
-    .md-body h4 { font-size: 0.95rem; }
-    .md-body p { margin: 0 0 0.9rem; }
-    .md-body ul, .md-body ol {
-      margin: 0 0 1rem;
-      padding-left: 1.35rem;
-    }
-    .md-body li { margin-bottom: 0.3rem; }
-    .md-body a { color: var(--info); }
-    .md-body a:hover { text-decoration: underline; }
-    .md-body blockquote {
-      margin: 0.9rem 0;
-      padding: 0.65rem 1rem;
-      border-left: 3px solid var(--accent);
-      background: var(--bg);
-      color: var(--text-muted);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    }
-    .md-body blockquote p:last-child { margin-bottom: 0; }
-    .md-body code {
-      font-family: var(--font-mono);
-      font-size: 0.85em;
-      background: var(--bg);
-      color: var(--info);
-      padding: 0.12em 0.35em;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-    }
-    .md-body pre {
-      background: var(--bg-code);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.9rem 1rem;
-      overflow-x: auto;
-      margin: 0.9rem 0;
-      font-size: 0.8125rem;
-      line-height: 1.55;
-    }
-    .md-body pre code {
-      background: none;
-      border: none;
-      padding: 0;
-      color: var(--text);
-      font-size: inherit;
-    }
-    .md-body table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.875rem;
-      margin: 1rem 0;
-      display: block;
-      overflow-x: auto;
-    }
-    .md-body th, .md-body td {
-      text-align: left;
-      padding: 0.5rem 0.7rem;
-      border-bottom: 1px solid var(--border-subtle);
-      vertical-align: top;
-    }
-    .md-body th {
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .md-body img {
-      max-width: 100%;
-      height: auto;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      margin: 0.75rem 0;
-    }
-    .md-body hr {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 1.5rem 0;
-    }
-
-    .tooling-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-      gap: 0.75rem;
-    }
-    .tool-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-      min-width: 0;
-    }
-    .tool-card h4 {
-      margin: 0 0 0.4rem;
-      font-size: 0.875rem;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .tool-card p {
-      margin: 0;
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-    }
-    .tool-card code {
-      display: inline-block;
-      margin-top: 0.5rem;
-      font-size: 0.75rem;
-    }
-
-    .modules-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    .mod-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem 0.75rem;
-      padding: 0.55rem 0.75rem;
-      background: var(--bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-    }
-    .mod-row .mod-path { color: var(--string); }
-    .mod-row .mod-tag {
-      font-size: 0.7rem;
-      padding: 0.15rem 0.45rem;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: #9cdcfe;
-      border: 1px solid rgba(14,99,156,0.35);
-    }
-
-    .empty-state, .error-state, .loading-state {
-      text-align: center;
-      padding: 3rem 1.5rem;
-      color: var(--text-muted);
-    }
-    .empty-state i, .error-state i, .loading-state i {
-      font-size: 2rem;
-      margin-bottom: 0.85rem;
-      opacity: 0.7;
-    }
-    .error-state { color: var(--danger); }
-    .error-banner {
-      background: rgba(244, 135, 113, 0.1);
-      border: 1px solid rgba(244, 135, 113, 0.3);
-      border-radius: var(--radius);
-      padding: 0.85rem 1.1rem;
-      color: #f48771;
-      font-size: 0.875rem;
-      margin-bottom: 1rem;
-    }
-
-    .breadcrumb {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.8125rem;
-      color: var(--text-dim);
-      margin-bottom: 1.25rem;
-    }
-    .breadcrumb a { color: var(--text-muted); }
-    .breadcrumb a:hover { color: var(--info); }
-    .breadcrumb .sep { opacity: 0.5; }
-
-    .expect-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    .expect-list li {
-      display: flex;
-      gap: 0.65rem;
-      align-items: flex-start;
-      padding: 0.55rem 0.75rem;
-      background: var(--bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      font-size: 0.875rem;
-      color: var(--text-muted);
-    }
-    .expect-list li i {
-      margin-top: 0.15rem;
-      color: var(--success);
-      flex-shrink: 0;
-    }
-
-    .pkg-json-preview {
-      max-height: 320px;
-      overflow: auto;
-      font-size: 0.75rem;
-    }
-
-    @media (max-width: 768px) {
-      .lib-hero { padding: 1.15rem 1rem; }
-      .lib-actions { width: 100%; }
-      .lib-actions .btn { flex: 1 1 auto; justify-content: center; }
-      .section-card > .section-body { padding: 1rem; }
-    }
+    @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
   </style>
 </head>
 <body>
-
   <nav class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="nav-logo" style="text-decoration:none;">
+      <div class="nav-logo">
         <div class="logo-icn">
           <span class="f"><img src="/assets/images/fscss.png" width="45" height="45" alt="FSCSS icon" /></span>
         </div>
         <span>FSCSS</span>
-      </a>
+      </div>
       <div class="nav-menu" id="nav-menu">
         <a href="index.html" class="nav-link">Home</a>
         <a href="docs.html" class="nav-link">Documentation</a>
         <a href="examples" class="nav-link">Examples</a>
-        <a href="libraries" class="nav-link">Libraries</a>
+        <a href="libraries" class="nav-link active">Libraries</a>
         <a href="/ide" class="nav-link">Online IDE</a>
-        <a href="https://marketplace.visualstudio.com/items?itemName=Figsh.fscss" class="nav-link">VScode Extension</a>
+        <a href="https://marketplace.visualstudio.com/items?itemName=Figsh.fscss" class="nav-link">VScode Extention</a>
         <a href="https://github.com/fscss-ttr/FSCSS" class="nav-link">GitHub</a>
         <a href="https://www.npmjs.com/package/fscss" class="nav-link">NPM</a>
       </div>
@@ -488,24 +163,30 @@
     </div>
   </nav>
 
-  <div class="container" style="max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 3rem; display:block;">
-    <main class="main-content" style="padding:0; max-width:100%;">
+  <main class="lib-main">
+    <a class="back" href="/libraries"><i class="fas fa-arrow-left"></i> All libraries</a>
+    <noscript><p class="note warn">This page loads library details from GitHub with JavaScript. Enable it, or open the <a href="/libraries">library list</a> and follow the Source links.</p></noscript>
 
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="libraries">Libraries</a>
-        <span class="sep">/</span>
-        <span id="crumb-name">Discovery</span>
-      </nav>
+    <header id="libHead"><p class="muted">Loading library...</p></header>
 
-      <div id="app-root">
-        <div class="loading-state">
-          <i class="fas fa-circle-notch fa-spin"></i>
-          <p>Resolving library…</p>
-        </div>
-      </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Library details">
+      <button type="button" class="tab on" id="tabbtn-overview" role="tab" aria-controls="tab-overview" aria-selected="true">Overview</button>
+      <button type="button" class="tab" id="tabbtn-package" role="tab" aria-controls="tab-package" aria-selected="false">Package</button>
+      <button type="button" class="tab" id="tabbtn-distribution" role="tab" aria-controls="tab-distribution" aria-selected="false">Distribution</button>
+      <button type="button" class="tab" id="tabbtn-behavior" role="tab" aria-controls="tab-behavior" aria-selected="false">Behavior</button>
+      <button type="button" class="tab" id="tabbtn-tooling" role="tab" aria-controls="tab-tooling" aria-selected="false">Tooling</button>
+      <button type="button" class="tab" id="tabbtn-repository" role="tab" aria-controls="tab-repository" aria-selected="false">Repository</button>
+    </div>
 
-    </main>
-  </div>
+    <section class="panel" id="tab-overview" role="tabpanel" aria-labelledby="tabbtn-overview"><p class="muted">Loading...</p></section>
+    <section class="panel" id="tab-package" role="tabpanel" aria-labelledby="tabbtn-package" hidden></section>
+    <section class="panel" id="tab-distribution" role="tabpanel" aria-labelledby="tabbtn-distribution" hidden></section>
+    <section class="panel" id="tab-behavior" role="tabpanel" aria-labelledby="tabbtn-behavior" hidden></section>
+    <section class="panel" id="tab-tooling" role="tabpanel" aria-labelledby="tabbtn-tooling" hidden></section>
+    <section class="panel" id="tab-repository" role="tabpanel" aria-labelledby="tabbtn-repository" hidden></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <footer class="footer">
     <div class="footer-content">
@@ -535,701 +216,806 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2026 FSCSS. Made with 💡 for Web developers. MIT License.</p>
+      <p>&copy; 2026 FSCSS. MIT License.</p>
     </div>
   </footer>
 
   <script>
-    // ─────────────────────────────────────────────────────────────
-    // Utilities
-    // ─────────────────────────────────────────────────────────────
-    function esc(str) {
-      if (str == null) return '';
-      return String(str).replace(/[&<>"']/g, c =>
-        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
-      );
+'use strict';
+/* lib page: fscss.devtem.org/lib?id=<name>
+   Shows one library from the FSCSS registry: README, package.json schema and checks, distribution,
+   expected behavior, tooling, repository facts.
+   Safety: README text is untrusted. It is parsed into nodes and built with createElement and textContent.
+   innerHTML is never used. Links allow http, https and mailto only. Images only from GitHub owned hosts.
+   Only libraries listed in the official libs.json can be opened. */
+
+const URLS = {
+  libs: 'https://raw.githubusercontent.com/fscss-ttr/FSCSS/refs/heads/main/assets/scripts/libs.json',
+  cmd: 'https://raw.githubusercontent.com/fscss-ttr/FSCSS/refs/heads/main/xfcmds/cmd.json',
+  fscssLatest: 'https://registry.npmjs.org/fscss/latest',
+  site: 'https://fscss.devtem.org'
+};
+const FALLBACK_REMOTES = ['https://github.com/fscss-ttr/st-core.fscss', 'https://github.com/Figsh/Circle-progress.fscss', 'https://github.com/Figsh/counterx.fscss'];
+const TABS = ['overview', 'package', 'distribution', 'behavior', 'tooling', 'repository'];
+const IMG_HOSTS = new Set(['raw.githubusercontent.com', 'github.com', 'user-images.githubusercontent.com', 'private-user-images.githubusercontent.com', 'camo.githubusercontent.com', 'avatars.githubusercontent.com', 'img.shields.io', 'fscss.devtem.org']);
+const MAX_README = 300000, MAX_MODULE = 1500000, MAX_DEPTH = 10, MAX_LINE = 6000;
+
+/* ============================================================ helpers */
+const $ = id => document.getElementById(id);
+
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (/^on/i.test(k)) throw new Error('inline handlers are not allowed');
+    else e.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const kid of kids.flat(Infinity)) {
+    if (kid == null || kid === false) continue;
+    e.append(typeof kid === 'object' && kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return e;
+}
+const fmtBytes = n => n == null ? 'n/a' : n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
+const fmtNum = n => n == null ? 'n/a' : n >= 100000 ? Math.round(n / 1000) + 'k' : n >= 10000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+function ago(iso) {
+  const t = Date.parse(iso); if (!t) return 'unknown';
+  const d = Math.floor((Date.now() - t) / 864e5);
+  if (d < 1) return 'today'; if (d < 31) return d + ' day' + (d === 1 ? '' : 's') + ' ago';
+  if (d < 365) { const m = Math.floor(d / 30); return m + ' month' + (m === 1 ? '' : 's') + ' ago'; }
+  const y = Math.floor(d / 365); return y + ' year' + (y === 1 ? '' : 's') + ' ago';
+}
+const parseGH = u => { const m = String(u).trim().match(/github\.com\/([^\/]+)\/([^\/\s]+?)(?:\.git)?\/?$/i); return m ? { owner: m[1], repo: m[2] } : null; };
+const stripFscss = s => String(s).toLowerCase().replace(/\.fscss$/, '');
+const slug = t => String(t).toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s+/g, '-');
+
+/* ============================================================ network with cache and timeout */
+async function timed(url, opts = {}, ms = 9000) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
+  try { return await fetch(url, { ...opts, signal: ctl.signal }); } finally { clearTimeout(t); }
+}
+const mem = new Map();
+function cacheGet(k, ttl) {
+  try { const v = JSON.parse(sessionStorage.getItem('lib:' + k)); if (v && Date.now() - v.t < ttl) return v.d; } catch { /* no storage */ }
+  const m = mem.get(k); return m && Date.now() - m.t < ttl ? m.d : undefined;
+}
+function cacheSet(k, d) { mem.set(k, { t: Date.now(), d }); try { sessionStorage.setItem('lib:' + k, JSON.stringify({ t: Date.now(), d })); } catch { /* quota or private mode */ } }
+async function getJSON(url, { ttl = 600000, headers } = {}) {
+  const c = cacheGet(url, ttl); if (c !== undefined) return c;
+  const r = await timed(url, headers ? { headers } : {});
+  if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { status: r.status, rate: r.status === 403 || r.status === 429 });
+  const d = await r.json(); cacheSet(url, d); return d;
+}
+async function getText(url, { ttl = 600000, max = MAX_README } = {}) {
+  const c = cacheGet('t:' + url, ttl); if (c !== undefined) return c;
+  const r = await timed(url);
+  if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { status: r.status });
+  let t = await r.text(), truncated = false;
+  if (t.length > max) { t = t.slice(0, max); truncated = true; }
+  const d = { text: t, truncated }; cacheSet('t:' + url, d); return d;
+}
+const gh = path => getJSON('https://api.github.com' + path, { ttl: 1800000, headers: { Accept: 'application/vnd.github+json' } });
+
+/* ============================================================ registry and package.json */
+async function loadRemotes() {
+  try { const j = await getJSON(URLS.libs); if (Array.isArray(j.remotes) && j.remotes.length) return j.remotes.filter(u => parseGH(u)); } catch { /* use fallback */ }
+  return FALLBACK_REMOTES;
+}
+async function fetchPkg(repoUrl) {
+  const p = parseGH(repoUrl);
+  if (!p) throw new Error('Not a GitHub repository URL');
+  for (const br of ['main', 'master']) {
+    try {
+      const pkg = await getJSON(`https://raw.githubusercontent.com/${p.owner}/${p.repo}/${br}/package.json`);
+      return { repoUrl, owner: p.owner, repo: p.repo, branch: br, pkg };
+    } catch (e) { if (e.status !== 404) throw e; }
+  }
+  throw new Error('No package.json on main or master');
+}
+function validId(id) { return typeof id === 'string' && /^[\w.@\/-]{1,80}$/.test(id) && !id.includes('..'); }
+async function findRepo(id, remotes) {
+  const key = stripFscss(id).replace(/@.*$/, '');
+  const byRepo = remotes.find(u => { const p = parseGH(u); return p && stripFscss(p.repo) === key; });
+  if (byRepo) return byRepo;
+  const byOwner = remotes.find(u => { const p = parseGH(u); return p && (p.owner + '/' + stripFscss(p.repo)).toLowerCase() === key; });
+  if (byOwner) return byOwner;
+  const names = await Promise.all(remotes.map(async u => { try { return [u, (await fetchPkg(u)).pkg.name]; } catch { return [u, null]; } }));
+  const hit = names.find(([, n]) => n && stripFscss(n) === key);
+  return hit ? hit[0] : null;
+}
+function normPkg(v) {
+  const k = v.pkg || {}, f = k.file || {}, u = f.usage || {};
+  const str = x => typeof x === 'string' ? x : x && (x.name || x.url) || '';
+  const mods = Array.isArray(f.modules) ? f.modules.map(String) : [];
+  if (f.remote && !mods.includes(String(f.remote))) mods.push(String(f.remote));
+  const raw = Array.isArray(u.helpers) ? u.helpers.map(String) : [];
+  const main = f.remote ? String(f.remote) : mods[0] || '';
+  return {
+    name: String(k.name || v.repo), version: String(k.version ?? '?'), description: String(k.description || ''),
+    author: str(k.author) || v.owner, license: String(k.license || ''), repo: str(k.repository) || v.repoUrl, bugs: str(k.bugs),
+    keywords: Array.isArray(k.keywords) ? k.keywords.map(String) : [], extension: String(k.extension || ''), fscssRange: String(k.fscss_version || ''),
+    blocked: Array.isArray(k.blocked_methods) ? k.blocked_methods.map(String) : [], directive: String(u.directive || ''),
+    helperRaw: raw, helpers: raw.map(x => x.split('(')[0].trim()), modules: mods, main,
+    imp: main ? main.split('/').pop().replace(/\.x?fscss$/, '') : String(k.name || v.repo), xfcmd: k.xfcmd || f.xfcmd || null
+  };
+}
+async function fetchReadme(v) {
+  for (const n of ['README.md', 'readme.md', 'Readme.md']) {
+    try { const r = await getText(`https://raw.githubusercontent.com/${v.owner}/${v.repo}/${v.branch}/${n}`); return { ...r, name: n }; }
+    catch (e) { if (e.status !== 404) throw e; }
+  }
+  return null;
+}
+async function gzipSize(text) {
+  try {
+    const cs = new CompressionStream('gzip'), w = cs.writable.getWriter();
+    w.write(new TextEncoder().encode(text)); w.close();
+    return (await new Response(cs.readable).arrayBuffer()).byteLength;
+  } catch { return null; }
+}
+async function fetchModule(v, path) {
+  const url = `https://raw.githubusercontent.com/${v.owner}/${v.repo}/${v.branch}/` + encodeURI(String(path).replace(/^\.\//, ''));
+  const m = { path, url, ok: false };
+  try {
+    const r = await getText(url, { max: MAX_MODULE });
+    m.ok = true; m.text = r.text; m.truncated = r.truncated;
+    m.bytes = new TextEncoder().encode(r.text).length; m.lines = r.text.split('\n').length; m.gz = await gzipSize(r.text);
+  } catch (e) { m.status = e.status || 0; m.err = e.message; }
+  return m;
+}
+
+/* ============================================================ markdown: parse to nodes, never to HTML */
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0', '#39': "'", '#x27': "'", copy: '\u00a9', reg: '\u00ae', trade: '\u2122', hellip: '\u2026', mdash: '\u2014', ndash: '\u2013' };
+const decodeEnt = s => s.replace(/&(amp|lt|gt|quot|apos|nbsp|#39|#x27|copy|reg|trade|hellip|mdash|ndash);/gi, (m, e) => ENT[e.toLowerCase()] ?? m);
+
+function mdLink(u, ctx) {
+  u = String(u || '').trim(); if (!u) return null;
+  if (u[0] === '#') { let f = u.slice(1); try { f = decodeURIComponent(f); } catch { /* keep */ } return { href: '#md-' + slug(f), internal: true }; }
+  let url; try { url = new URL(u, `https://github.com/${ctx.owner}/${ctx.repo}/blob/${ctx.branch}/`); } catch { return null; }
+  return ['https:', 'http:', 'mailto:'].includes(url.protocol) ? { href: url.href, internal: false } : null;
+}
+function mdImage(u, ctx) {
+  u = String(u || '').trim(); if (!u) return null;
+  let url; try { url = new URL(u, `https://raw.githubusercontent.com/${ctx.owner}/${ctx.repo}/${ctx.branch}/`); } catch { return null; }
+  return url.protocol === 'https:' && IMG_HOSTS.has(url.hostname) ? url.href : null;
+}
+
+/* ---- inline ---- */
+function findRun(s, from, n) { // next run of exactly n backticks at or after from
+  for (let i = from; i < s.length; i++) {
+    if (s[i] !== '`') continue;
+    let j = i; while (s[j] === '`') j++;
+    if (j - i === n) return i;
+    i = j - 1;
+  }
+  return -1;
+}
+function readBracket(s, i) { // s[i] === '[': returns { text, end } with end just after the matching ]
+  let d = 0;
+  for (let j = i; j < s.length; j++) {
+    const c = s[j];
+    if (c === '\\') { j++; continue; }
+    if (c === '`') { const n = (s.slice(j).match(/^`+/) || [''])[0].length, e = findRun(s, j + n, n); if (e > 0) { j = e + n - 1; continue; } }
+    if (c === '[') d++;
+    else if (c === ']' && --d === 0) return { text: s.slice(i + 1, j), end: j + 1 };
+  }
+  return null;
+}
+function readDest(s, i) { // s[i] === '(': returns { url, title, end }
+  let j = i + 1; while (s[j] === ' ') j++;
+  let url = '';
+  if (s[j] === '<') { const e = s.indexOf('>', j); if (e < 0) return null; url = s.slice(j + 1, e); j = e + 1; }
+  else { let d = 0, k = j; for (; k < s.length; k++) { const c = s[k]; if (c === '\\') { k++; continue; } if (/\s/.test(c)) break; if (c === '(') d++; else if (c === ')') { if (d === 0) break; d--; } } url = s.slice(j, k); j = k; }
+  while (s[j] === ' ') j++;
+  let title = '';
+  const q = s[j];
+  if (q === '"' || q === "'" || q === '(') { const close = q === '(' ? ')' : q, e = s.indexOf(close, j + 1); if (e < 0) return null; title = s.slice(j + 1, e); j = e + 1; while (s[j] === ' ') j++; }
+  return s[j] === ')' ? { url, title, end: j + 1 } : null;
+}
+const INLINE_TAGS = { b: 'strong', strong: 'strong', i: 'em', em: 'em', code: 'code', kbd: 'kbd', sub: 'sub', sup: 'sup', del: 'del', s: 'del' };
+function readTag(s, i) {
+  const m = /^<(\/?)([a-zA-Z][\w-]*)((?:\s[^<>]*)?)(\/?)>/.exec(s.slice(i, i + 800));
+  if (!m) return null;
+  const attrs = {}; for (const a of m[3].matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/g)) attrs[a[1].toLowerCase()] = a[2] ?? a[3] ?? a[4];
+  return { close: !!m[1], name: m[2].toLowerCase(), attrs, self: !!m[4], len: m[0].length };
+}
+function parseInline(s, refs, depth = 0) {
+  if (depth > 6 || s.length > 20000) return [{ t: 'text', v: decodeEnt(s.slice(0, 20000)) }];
+  const out = []; let buf = '';
+  const flush = () => { if (buf) { out.push({ t: 'text', v: decodeEnt(buf) }); buf = ''; } };
+  const word = c => c && /[\p{L}\p{N}]/u.test(c);
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (c === '\\' && i + 1 < s.length) {
+      if (s[i + 1] === '\n') { flush(); out.push({ t: 'br' }); i += 2; continue; }
+      if (/[\\`*_{}\[\]()#+\-.!|<>~&]/.test(s[i + 1])) { buf += s[i + 1]; i += 2; continue; }
     }
-
-    function parseGitHubUrl(url) {
-      if (!url) return null;
-      const m = String(url).trim().match(
-        /github\.com\/([^\/\s]+)\/([^\/\s]+?)(?:\.git)?(?:\/.*)?$/i
-      );
-      if (!m) return null;
-      return { owner: m[1], repo: m[2].replace(/\.git$/i, '') };
+    if (c === '\n') { if (/ {2,}$/.test(buf)) { buf = buf.replace(/ +$/, ''); flush(); out.push({ t: 'br' }); } else { buf = buf.replace(/ +$/, '') + ' '; } i++; while (s[i] === ' ') i++; continue; }
+    if (c === '`') {
+      const n = (s.slice(i).match(/^`+/) || [''])[0].length, e = findRun(s, i + n, n);
+      if (e > 0) { flush(); out.push({ t: 'code', v: s.slice(i + n, e).replace(/\n/g, ' ').replace(/^ (.*[^ ].*) $/, '$1') }); i = e + n; continue; }
+      buf += s.slice(i, i + n); i += n; continue;
     }
-
-    function formatBytes(kb) {
-      if (kb == null || isNaN(kb)) return '—';
-      if (kb < 1024) return kb + ' KB';
-      return (kb / 1024).toFixed(1) + ' MB';
-    }
-
-    function formatDate(iso) {
-      if (!iso) return '—';
-      try {
-        return new Date(iso).toLocaleDateString('en-US', {
-          year: 'numeric', month: 'short', day: 'numeric'
-        });
-      } catch { return iso; }
-    }
-
-    function getQueryId() {
-      const params = new URLSearchParams(window.location.search);
-      return (params.get('id') || params.get('lib') || '').trim().toLowerCase();
-    }
-
-    // Minimal, XSS-safe Markdown → HTML (no external deps)
-    function mdToHtml(src) {
-      if (!src) return '';
-      let text = String(src)
-        // strip dangerous HTML if any slipped in
-        .replace(/<script[\s\S]*?<\/script>/gi, '')
-        .replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
-        .replace(/on\w+\s*=/gi, 'data-blocked=');
-
-      // Extract fenced code blocks first
-      const codeBlocks = [];
-      text = text.replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => {
-        const i = codeBlocks.length;
-        codeBlocks.push({ lang: lang || '', code: code.replace(/\n$/, '') });
-        return `\n%%CODEBLOCK${i}%%\n`;
-      });
-
-      // Escape remaining raw HTML entities for safety on non-code parts
-      // (we will re-inject code later)
-      const lines = text.split('\n');
-      const out = [];
-      let inList = null; // 'ul' | 'ol'
-      let inTable = false;
-      let tableRows = [];
-
-      function closeList() {
-        if (inList) { out.push(`</${inList}>`); inList = null; }
+    if (c === '!' && s[i + 1] === '[') {
+      const b = readBracket(s, i + 1);
+      if (b) {
+        let d = s[b.end] === '(' ? readDest(s, b.end) : null, src, title = '', end;
+        if (d) { src = d.url; title = d.title; end = d.end; }
+        else if (s[b.end] === '[' || refs) { const r = s[b.end] === '[' ? readBracket(s, b.end) : null, key = (r ? (r.text || b.text) : b.text).toLowerCase(); if (refs && refs[key]) { src = refs[key]; end = r ? r.end : b.end; } }
+        if (src != null) { flush(); out.push({ t: 'img', src, alt: b.text.replace(/[*_`\[\]]/g, ''), title }); i = end; continue; }
       }
-      function flushTable() {
-        if (!tableRows.length) return;
-        const rows = tableRows;
-        tableRows = [];
-        inTable = false;
-        if (rows.length < 2) return;
-        // detect separator row
-        let header = rows[0];
-        let bodyStart = 1;
-        if (/^\|?[\s\-:|]+\|?$/.test(rows[1].join('|'))) bodyStart = 2;
-        out.push('<table><thead><tr>');
-        header.forEach(c => out.push(`<th>${inlineMd(c)}</th>`));
-        out.push('</tr></thead><tbody>');
-        for (let i = bodyStart; i < rows.length; i++) {
-          out.push('<tr>');
-          rows[i].forEach(c => out.push(`<td>${inlineMd(c)}</td>`));
-          out.push('</tr>');
-        }
-        out.push('</tbody></table>');
+    }
+    if (c === '[') {
+      const b = readBracket(s, i);
+      if (b) {
+        let href, title = '', end;
+        const d = s[b.end] === '(' ? readDest(s, b.end) : null;
+        if (d) { href = d.url; title = d.title; end = d.end; }
+        else if (refs) { const r = s[b.end] === '[' ? readBracket(s, b.end) : null, key = (r ? (r.text || b.text) : b.text).toLowerCase(); if (refs[key]) { href = refs[key]; end = r ? r.end : b.end; } }
+        if (href != null) { flush(); out.push({ t: 'link', href, title, c: parseInline(b.text, refs, depth + 1) }); i = end; continue; }
       }
-
-      function inlineMd(s) {
-        let t = esc(s);
-        // images ![alt](url)
-        t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g,
-          (_, alt, url) => {
-            const safe = /^https?:\/\//i.test(url) ? esc(url) : '';
-            return safe ? `<img src="${safe}" alt="${esc(alt)}" loading="lazy">` : esc(alt);
-          });
-        // links [text](url)
-        t = t.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g,
-          (_, label, url) => {
-            const safe = /^(https?:\/\/|\/|#|mailto:)/i.test(url) ? esc(url) : '#';
-            const rel = /^https?:\/\//i.test(url) ? ' rel="noopener noreferrer" target="_blank"' : '';
-            return `<a href="${safe}"${rel}>${esc(label)}</a>`;
-          });
-        // inline code
-        t = t.replace(/`([^`]+)`/g, (_, c) => `<code>${esc(c)}</code>`);
-        // bold
-        t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-        t = t.replace(/__([^_]+)__/g, '<strong>$1</strong>');
-        // italic
-        t = t.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-        t = t.replace(/_([^_]+)_/g, '<em>$1</em>');
-        return t;
-      }
-
-      for (let i = 0; i < lines.length; i++) {
-        let line = lines[i];
-
-        // code block placeholder
-        const cbMatch = line.match(/^%%CODEBLOCK(\d+)%%$/);
-        if (cbMatch) {
-          closeList(); flushTable();
-          const blk = codeBlocks[+cbMatch[1]];
-          out.push(`<pre><code>${esc(blk.code)}</code></pre>`);
-          continue;
-        }
-
-        // horizontal rule
-        if (/^(\*{3,}|-{3,}|_{3,})\s*$/.test(line)) {
-          closeList(); flushTable();
-          out.push('<hr>');
-          continue;
-        }
-
-        // headings
-        const hMatch = line.match(/^(#{1,4})\s+(.*)$/);
-        if (hMatch) {
-          closeList(); flushTable();
-          const level = hMatch[1].length;
-          out.push(`<h${level}>${inlineMd(hMatch[2])}</h${level}>`);
-          continue;
-        }
-
-        // blockquote
-        if (/^>\s?/.test(line)) {
-          closeList(); flushTable();
-          const quoteLines = [];
-          while (i < lines.length && /^>\s?/.test(lines[i])) {
-            quoteLines.push(lines[i].replace(/^>\s?/, ''));
-            i++;
+    }
+    if (c === '<') {
+      const a = /^<((?:https?:\/\/|mailto:)[^\s<>]+)>/i.exec(s.slice(i, i + 600));
+      if (a) { flush(); out.push({ t: 'link', href: a[1], title: '', c: [{ t: 'text', v: a[1] }] }); i += a[0].length; continue; }
+      const tag = readTag(s, i);
+      if (tag) {
+        flush();
+        if (tag.name === 'br') { out.push({ t: 'br' }); i += tag.len; continue; }
+        if (tag.name === 'img' && !tag.close) { out.push({ t: 'img', src: tag.attrs.src || '', alt: decodeEnt(tag.attrs.alt || ''), title: '' }); i += tag.len; continue; }
+        if (!tag.close && !tag.self && (tag.name === 'a' || INLINE_TAGS[tag.name])) {
+          const closeRe = new RegExp('</' + tag.name + '\\s*>', 'i'), rest = s.slice(i + tag.len), m = closeRe.exec(rest);
+          if (m) {
+            const inner = parseInline(rest.slice(0, m.index), refs, depth + 1);
+            out.push(tag.name === 'a' ? { t: 'link', href: tag.attrs.href || '', title: '', c: inner } : { t: INLINE_TAGS[tag.name] === 'code' ? 'code' : 'tag', name: INLINE_TAGS[tag.name], v: INLINE_TAGS[tag.name] === 'code' ? rest.slice(0, m.index) : undefined, c: inner });
+            i += tag.len + m.index + m[0].length; continue;
           }
-          i--;
-          out.push(`<blockquote><p>${inlineMd(quoteLines.join(' '))}</p></blockquote>`);
-          continue;
         }
+        i += tag.len; continue; // any other tag is dropped, its text stays
+      }
+    }
+    if ((c === '*' || c === '_') && s[i + 1] === c && !/\s/.test(s[i + 2] || ' ')) {
+      let e = i + 2;
+      while ((e = s.indexOf(c + c, e)) > 0 && /\s/.test(s[e - 1])) e += 2;
+      if (e > 0 && e > i + 2 && !(c === '_' && (word(s[i - 1]) || word(s[e + 2])))) { flush(); out.push({ t: 'strong', c: parseInline(s.slice(i + 2, e), refs, depth + 1) }); i = e + 2; continue; }
+    }
+    if ((c === '*' || c === '_') && s[i + 1] !== c && !/\s/.test(s[i + 1] || ' ')) {
+      let e = i + 1;
+      while (e < s.length) { e = s.indexOf(c, e); if (e < 0) break; if (s[e + 1] === c) { e += 2; continue; } if (/\s/.test(s[e - 1])) { e++; continue; } break; }
+      if (e > i + 1 && !(c === '_' && (word(s[i - 1]) || word(s[e + 1])))) { flush(); out.push({ t: 'em', c: parseInline(s.slice(i + 1, e), refs, depth + 1) }); i = e + 1; continue; }
+    }
+    if (c === '~' && s[i + 1] === '~' && !/\s/.test(s[i + 2] || ' ')) {
+      const e = s.indexOf('~~', i + 2);
+      if (e > i + 2) { flush(); out.push({ t: 'del', c: parseInline(s.slice(i + 2, e), refs, depth + 1) }); i = e + 2; continue; }
+    }
+    if (c === 'h' && !word(s[i - 1]) && /^https?:\/\//i.test(s.slice(i, i + 8))) {
+      const m = /^https?:\/\/[^\s<>\]]+/i.exec(s.slice(i, i + 2000));
+      if (m) {
+        let u = m[0]; while (/[.,;:!?'"]$/.test(u) || (u.endsWith(')') && (u.match(/\(/g) || []).length < (u.match(/\)/g) || []).length)) u = u.slice(0, -1);
+        flush(); out.push({ t: 'link', href: u, title: '', c: [{ t: 'text', v: u }] }); i += u.length; continue;
+      }
+    }
+    buf += c; i++;
+  }
+  flush();
+  return out;
+}
+const inlineText = nodes => nodes.map(n => n.t === 'text' || n.t === 'code' ? n.v : n.c ? inlineText(n.c) : n.t === 'img' ? n.alt : '').join('');
 
-        // table row
-        if (/^\|(.+)\|$/.test(line.trim()) || (/\|/.test(line) && /^\s*\|?.+\|?\s*$/.test(line))) {
-          closeList();
-          const cells = line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
-          tableRows.push(cells);
-          inTable = true;
-          continue;
-        } else if (inTable) {
-          flushTable();
+/* ---- blocks ---- */
+const LIST_RE = /^( {0,3})([-*+]|\d{1,9}[.)])( +|$)(.*)$/;
+const HR_RE = /^ {0,3}([-*_])(?:\s*\1){2,}\s*$/;
+const FENCE_RE = /^ {0,3}(`{3,}|~{3,})\s*([^\s`]*)[^`]*$/;
+const TABLE_DELIM = /^\s*\|?\s*:?-{1,}:?\s*(\|\s*:?-{1,}:?\s*)*\|?\s*$/;
+const indentOf = l => l.match(/^ */)[0].length;
+const tagsOnly = l => /^\s*(?:<\/?[a-zA-Z][^>]*>\s*)+$/.test(l) && !/<(?:img|a)[\s>]/i.test(l);
+function splitRow(l) {
+  let t = l.trim(); if (t.startsWith('|')) t = t.slice(1); if (t.endsWith('|') && !t.endsWith('\\|')) t = t.slice(0, -1);
+  const cells = []; let cur = '';
+  for (let i = 0; i < t.length; i++) { if (t[i] === '\\' && t[i + 1] === '|') { cur += '|'; i++; } else if (t[i] === '|') { cells.push(cur.trim()); cur = ''; } else cur += t[i]; }
+  cells.push(cur.trim()); return cells;
+}
+function isBlockStart(l) {
+  return FENCE_RE.test(l) || /^ {0,3}#{1,6}(\s|$)/.test(l) || HR_RE.test(l) || /^ {0,3}>/.test(l) || (LIST_RE.test(l) && l.replace(LIST_RE, '$4').trim() !== '');
+}
+function parseBlocks(lines, depth, refs) {
+  if (depth > MAX_DEPTH) return [{ t: 'p', c: [{ t: 'text', v: lines.join(' ').trim().slice(0, 2000) }] }];
+  const out = []; let i = 0;
+  while (i < lines.length) {
+    let line = lines[i].length > MAX_LINE ? lines[i].slice(0, MAX_LINE) : lines[i], m;
+    if (!line.trim()) { i++; continue; }
+    if ((m = FENCE_RE.exec(line))) {
+      const ch = m[1][0], len = m[1].length, ind = indentOf(line), body = []; i++;
+      const close = new RegExp('^ {0,3}' + (ch === '`' ? '`' : '~') + '{' + len + ',}\\s*$');
+      while (i < lines.length && !close.test(lines[i])) { body.push(lines[i].slice(Math.min(ind, indentOf(lines[i])))); i++; }
+      i++; out.push({ t: 'code', lang: (m[2] || '').slice(0, 20), v: body.join('\n') }); continue;
+    }
+    if ((m = /^ {0,3}(#{1,6})(?:\s+(.*?))?\s*$/.exec(line))) { out.push({ t: 'h', n: m[1].length, c: parseInline((m[2] || '').replace(/\s+#+\s*$/, ''), refs) }); i++; continue; }
+    if (HR_RE.test(line)) { out.push({ t: 'hr' }); i++; continue; }
+    if (/^ {0,3}>/.test(line)) {
+      const q = []; while (i < lines.length && /^ {0,3}>/.test(lines[i])) { q.push(lines[i].replace(/^ {0,3}> ?/, '')); i++; }
+      out.push({ t: 'quote', c: parseBlocks(q, depth + 1, refs) }); continue;
+    }
+    if (line.includes('|') && i + 1 < lines.length && TABLE_DELIM.test(lines[i + 1]) && lines[i + 1].includes('-') && splitRow(lines[i + 1]).length === splitRow(line).length) {
+      const head = splitRow(line), align = splitRow(lines[i + 1]).map(c => c.startsWith(':') && c.endsWith(':') ? 'center' : c.endsWith(':') ? 'right' : c.startsWith(':') ? 'left' : '');
+      i += 2; const rows = [];
+      while (i < lines.length && lines[i].trim() && lines[i].includes('|')) { const r = splitRow(lines[i]); while (r.length < head.length) r.push(''); rows.push(r.slice(0, head.length).map(x => parseInline(x, refs))); i++; if (rows.length > 500) break; }
+      out.push({ t: 'table', align, head: head.map(x => parseInline(x, refs)), rows }); continue;
+    }
+    if ((m = LIST_RE.exec(line)) && !HR_RE.test(line)) {
+      const base = m[1].length, ordered = /\d/.test(m[2]), start = ordered ? parseInt(m[2]) : 1, items = [];
+      while (i < lines.length) {
+        const lm = LIST_RE.exec(lines[i]);
+        if (!lm || Math.abs(lm[1].length - base) > 1 || /\d/.test(lm[2]) !== ordered || HR_RE.test(lines[i])) break;
+        const contentIndent = lm[1].length + lm[2].length + (lm[3].length || 1), body = [lm[4]]; i++;
+        while (i < lines.length) {
+          const l = lines[i];
+          if (!l.trim()) { let k = i; while (k < lines.length && !lines[k].trim()) k++; if (k < lines.length && indentOf(lines[k]) > base + 1 && !(LIST_RE.test(lines[k]) && indentOf(lines[k]) <= base + 1)) { body.push(''); i++; continue; } break; }
+          if (indentOf(l) > base + 1) { body.push(l.slice(Math.min(contentIndent, indentOf(l)))); i++; continue; }
+          if (!LIST_RE.test(l) && !isBlockStart(l) && body[body.length - 1].trim()) { body.push(l.trim()); i++; continue; }
+          break;
         }
-
-        // unordered list
-        if (/^[-*+]\s+/.test(line)) {
-          flushTable();
-          if (inList !== 'ul') { closeList(); out.push('<ul>'); inList = 'ul'; }
-          out.push(`<li>${inlineMd(line.replace(/^[-*+]\s+/, ''))}</li>`);
-          continue;
-        }
-
-        // ordered list
-        if (/^\d+\.\s+/.test(line)) {
-          flushTable();
-          if (inList !== 'ol') { closeList(); out.push('<ol>'); inList = 'ol'; }
-          out.push(`<li>${inlineMd(line.replace(/^\d+\.\s+/, ''))}</li>`);
-          continue;
-        }
-
-        // empty line
-        if (/^\s*$/.test(line)) {
-          closeList(); flushTable();
-          continue;
-        }
-
-        // paragraph
-        closeList(); flushTable();
-        out.push(`<p>${inlineMd(line)}</p>`);
+        let task = null, first = body[0]; const t = /^\[( |x|X)\]\s+/.exec(first);
+        if (t) { task = t[1] !== ' '; body[0] = first.slice(t[0].length); }
+        items.push({ task, c: parseBlocks(body, depth + 1, refs) });
+        if (items.length > 400) break;
       }
-      closeList();
-      flushTable();
-
-      return out.join('\n');
+      out.push({ t: ordered ? 'ol' : 'ul', start, items }); continue;
     }
-
-    // ─────────────────────────────────────────────────────────────
-    // Data loading
-    // ─────────────────────────────────────────────────────────────
-    const FALLBACK_REMOTES = [
-      "https://github.com/fscss-ttr/st-core.fscss",
-      "https://github.com/Figsh/Circle-progress.fscss",
-      "https://github.com/Figsh/counterx.fscss"
-    ];
-
-    async function loadRemotes() {
-      try {
-        const res = await fetch('https://raw.githubusercontent.com/fscss-ttr/FSCSS/refs/heads/main/assets/scripts/libs.json');
-        if (res.ok) {
-          const json = await res.json();
-          if (Array.isArray(json.remotes) && json.remotes.length) return json.remotes;
-        }
-      } catch (_) {}
-      return FALLBACK_REMOTES;
+    if (tagsOnly(line)) { i++; continue; }
+    const para = [line]; i++;
+    while (i < lines.length && lines[i].trim() && !isBlockStart(lines[i]) && !tagsOnly(lines[i])) {
+      if (/^ {0,3}(=+|-+)\s*$/.test(lines[i])) { const lv = lines[i].trim()[0] === '=' ? 1 : 2; out.push({ t: 'h', n: lv, c: parseInline(para.join('\n').trim(), refs) }); i++; para.length = 0; break; }
+      if (lines[i].includes('|') && lines[i + 1] && TABLE_DELIM.test(lines[i + 1]) && lines[i + 1].includes('-')) break;
+      para.push(lines[i].length > MAX_LINE ? lines[i].slice(0, MAX_LINE) : lines[i]); i++;
     }
+    if (para.length) out.push({ t: 'p', c: parseInline(para.join('\n').trim(), refs) });
+  }
+  return out;
+}
+function parseMarkdown(src) {
+  const lines = String(src).replace(/\r\n?/g, '\n').replace(new RegExp('<!' + '--[\\s\\S]*?--' + '>', 'g'), '').split('\n'), refs = {}, kept = [];
+  let fence = null;
+  for (const l of lines) {
+    const f = FENCE_RE.exec(l);
+    if (f && (!fence || (f[1][0] === fence[0] && f[1].length >= fence.length && !f[2]))) { fence = fence ? null : f[1]; kept.push(l); continue; }
+    const d = !fence && /^ {0,3}\[([^\]]+)\]:\s*<?(\S+?)>?(?:\s+["'(].*)?\s*$/.exec(l);
+    if (d) { refs[d[1].toLowerCase()] = d[2]; continue; }
+    kept.push(l);
+  }
+  return { blocks: parseBlocks(kept, 0, refs), refs };
+}
 
-    function matchRemote(remotes, id) {
-      if (!id) return null;
-      const needle = id.toLowerCase().replace(/\.fscss$/i, '');
-      // exact / contains match on repo name or path
-      for (const url of remotes) {
-        const p = parseGitHubUrl(url);
-        if (!p) continue;
-        const repo = p.repo.toLowerCase().replace(/\.fscss$/i, '');
-        if (repo === needle || repo.includes(needle) || needle.includes(repo)) return url;
-        // also match common aliases
-        if (needle === 'st-core' && repo.includes('st-core')) return url;
-        if (needle === 'circle-progress' && repo.includes('circle-progress')) return url;
-      }
-      // try constructing from id if it looks like owner/repo
-      if (id.includes('/')) {
-        return `https://github.com/${id.replace(/\.git$/i, '')}`;
-      }
-      return null;
+/* ---- render nodes to DOM ---- */
+function renderInline(nodes, ctx) {
+  const frag = document.createDocumentFragment();
+  for (const n of nodes) {
+    if (n.t === 'text') frag.append(document.createTextNode(n.v));
+    else if (n.t === 'code') frag.append(h('code', { text: n.v }));
+    else if (n.t === 'br') frag.append(h('br'));
+    else if (n.t === 'strong' || n.t === 'em' || n.t === 'del') frag.append(h(n.t, null, renderInline(n.c, ctx)));
+    else if (n.t === 'tag') frag.append(h(n.name, null, renderInline(n.c, ctx)));
+    else if (n.t === 'img') {
+      const src = mdImage(n.src, ctx);
+      frag.append(src ? h('img', { src, alt: n.alt, title: n.title || null, loading: 'lazy', referrerpolicy: 'no-referrer', class: 'md-img' }) : h('span', { class: 'md-blocked', text: '[image: ' + (n.alt || 'blocked') + ']' }));
+    } else if (n.t === 'link') {
+      const l = mdLink(n.href, ctx), kids = renderInline(n.c, ctx);
+      frag.append(l ? h('a', { href: l.href, title: n.title || null, ...(l.internal ? { 'data-md-anchor': '1' } : { target: '_blank', rel: 'noopener noreferrer nofollow ugc' }) }, kids) : kids);
     }
-
-    async function fetchPackageJson(owner, repo) {
-      for (const branch of ['main', 'master']) {
-        try {
-          const res = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/package.json`);
-          if (res.ok) return { pkg: await res.json(), branch };
-        } catch (_) {}
-      }
-      return { pkg: null, branch: 'main' };
+  }
+  return frag;
+}
+function renderBlocks(blocks, ctx, hs) {
+  const frag = document.createDocumentFragment();
+  for (const b of blocks) {
+    if (b.t === 'p') frag.append(h('p', null, renderInline(b.c, ctx)));
+    else if (b.t === 'h') {
+      let id = 'md-' + (slug(inlineText(b.c)) || 'section'); const base = id; let k = 1; while (hs.ids.has(id)) id = base + '-' + k++;
+      hs.ids.add(id); hs.list.push({ n: b.n, id, text: inlineText(b.c) });
+      frag.append(h('h' + b.n, { id }, renderInline(b.c, ctx)));
     }
-
-    async function fetchReadme(owner, repo, branch) {
-      const candidates = [
-        `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/README.md`,
-        `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/readme.md`,
-        `https://raw.githubusercontent.com/${owner}/${repo}/main/README.md`,
-        `https://raw.githubusercontent.com/${owner}/${repo}/master/README.md`
-      ];
-      for (const url of candidates) {
-        try {
-          const res = await fetch(url);
-          if (res.ok) return await res.text();
-        } catch (_) {}
-      }
-      return null;
+    else if (b.t === 'code') frag.append(h('div', { class: 'md-code' }, h('div', { class: 'md-code-bar' }, h('span', { text: b.lang || 'text' }), h('button', { type: 'button', class: 'copy-btn', 'data-copy-code': '1', text: 'Copy' })), h('pre', null, h('code', { text: b.v }))));
+    else if (b.t === 'quote') frag.append(h('blockquote', null, renderBlocks(b.c, ctx, hs)));
+    else if (b.t === 'hr') frag.append(h('hr'));
+    else if (b.t === 'ul' || b.t === 'ol') {
+      frag.append(h(b.t, { start: b.t === 'ol' && b.start !== 1 ? b.start : null }, b.items.map(it => {
+        const tight = it.c.length === 1 && it.c[0].t === 'p';
+        return h('li', { class: it.task === null ? null : 'task' }, it.task === null ? null : h('input', { type: 'checkbox', disabled: true, checked: it.task || null }), tight ? renderInline(it.c[0].c, ctx) : renderBlocks(it.c, ctx, hs));
+      })));
     }
-
-    async function fetchGitHubMeta(owner, repo) {
-      try {
-        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`);
-        if (res.ok) return await res.json();
-      } catch (_) {}
-      return null;
+    else if (b.t === 'table') {
+      const cell = (tag, c, i) => h(tag, { style: b.align[i] ? 'text-align:' + b.align[i] : null }, renderInline(c, ctx));
+      frag.append(h('div', { class: 'md-table' }, h('table', null, h('thead', null, h('tr', null, b.head.map((c, i) => cell('th', c, i)))), h('tbody', null, b.rows.map(r => h('tr', null, r.map((c, i) => cell('td', c, i))))))));
     }
+  }
+  return frag;
+}
+function renderMarkdown(src, ctx) {
+  const { blocks } = parseMarkdown(src), hs = { ids: new Set(), list: [] };
+  return { frag: renderBlocks(blocks, ctx, hs), headings: hs.list };
+}
 
-    async function fetchScheme(owner, repo, branch) {
-      // optional scheme / schema files some modules may ship
-      const names = ['scheme.json', 'schema.json', 'fscss.schema.json', 'module.schema.json'];
-      for (const name of names) {
-        try {
-          const res = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${name}`);
-          if (res.ok) return { name, data: await res.json() };
-        } catch (_) {}
-      }
-      return null;
-    }
+/* ============================================================ source analysis */
+const stripComments = s => String(s).replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\n)[ \t]*\/\/[^\n]*/g, '$1');
+function splitTop(s) { // split on commas that are not inside parentheses
+  const out = []; let d = 0, cur = '';
+  for (const c of s) { if (c === '(') d++; else if (c === ')') d--; if (c === ',' && d === 0) { out.push(cur.trim()); cur = ''; } else cur += c; }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+const parseParam = p => { const i = p.indexOf(':'); return i < 0 ? { name: p.trim(), def: null } : { name: p.slice(0, i).trim(), def: p.slice(i + 1).trim() }; };
+const FEATURES = [
+  ['define', 'Mixins', '@define declares a reusable block, called as @name(...)', /@define\s+[\w-]+/g],
+  ['use', 'Parameters', '@use(param) inserts the value a caller passed in', /@use\(/g],
+  ['arr', 'Arrays', 'Data arrays declared with @arr and read with @arr.name', /@arr\s+[\w-]+|@arr\./g],
+  ['obj', 'Objects', 'Key and value objects declared with @obj', /@obj\s+[\w-]+|@obj\./g],
+  ['event', 'Events', 'Conditional logic written as @event with if and return', /@event\s+[\w-]+|@event\./g],
+  ['fun', 'Functions', 'Reusable calculations declared with @fun', /@fun\s*\(/g],
+  ['random', 'Random values', '@random picks a value when the CSS is compiled, so builds can differ', /@random\s*\(/g],
+  ['pattern', 'Pattern matching', 'pattern() and @match turn plain sentences into declarations', /\bpattern\s*\(|@match\s*\(/g],
+  ['import', 'Imports', 'Pulls in other FSCSS modules with @import', /@import\s*\(/g],
+  ['exec', 'exec()', 'exec() runs a built in action while compiling', /\bexec\s*\(/g],
+  ['num', 'Math', 'num() evaluates arithmetic at compile time', /\bnum\s*\(/g],
+  ['count', 'Loops and counts', 'count() and similar helpers generate repeated rules', /\bcount\s*\(/g],
+  ['inline', 'String building', 'inline() builds CSS text from parts', /\binline\s*\(/g],
+  ['vars', 'Variables', '$name: value; declares a variable, $name! reads it', /\$[a-zA-Z_][\w-]*\s*:/g],
+  ['prefix', 'Vendor prefix shorthand', '-*-property adds vendor prefixed copies', /-\*-[\w-]+\s*:/g],
+  ['multi', 'Multi property shorthand', '%n(a, b [: value]) sets several properties at once', /%\d+\s*\(/g],
+  ['keyframes', 'Multi element keyframes', '$(@keyframes ...) animates several elements together', /\$\(\s*@keyframes/g],
+  ['props', 'CSS custom properties', 'Declares --custom-properties you can override', /--[\w-]+\s*:/g],
+  ['media', 'Media queries', 'Responsive rules with @media', /@media\b/g],
+  ['css-keyframes', 'CSS keyframes', 'Plain CSS @keyframes animations', /@keyframes\b/g],
+  ['calc', 'calc(), clamp(), min(), max()', 'CSS math functions in the output', /\b(?:calc|clamp|min|max)\s*\(/g]
+];
+function analyzeSource(text) {
+  const code = stripComments(text), defines = [];
+  for (const m of code.matchAll(/@define\s+([\w-]+)\s*(?:\(([^)]*)\))?/g)) defines.push({ name: m[1], params: splitTop(m[2] || '').map(parseParam) });
+  const features = [];
+  for (const [key, label, desc, re] of FEATURES) { const n = (code.match(re) || []).length; if (n) features.push({ key, label, desc, count: n }); }
+  const propNames = [...new Set([...code.matchAll(/--([\w-]+)\s*:/g)].map(m => m[1]))];
+  const imports = [...code.matchAll(/@import\s*\(([^\n]*?)\)\s*(?=\n|$|[;@.#a-zA-Z])/g)].map(m => (/from\s+(\S+?)\s*\)?$/.exec(m[1]) || /exec\(\s*["']?([^"')\s]+)/.exec(m[1]) || [])[1]).filter(Boolean);
+  const req = /requires?\s+fscss\s*(?:>=|\u2265|v)?\s*(\d+(?:\.\d+){1,2})/i.exec(String(text).slice(0, 3000));
+  return { defines, features, propNames, imports, requires: req ? req[1] : null, random: features.some(f => f.key === 'random'), lines: String(text).split('\n').length };
+}
+function mergeAnalysis(list) {
+  const a = { defines: [], features: [], propNames: [], imports: [], requires: null, random: false, lines: 0 }, by = new Map();
+  for (const x of list) {
+    a.defines.push(...x.defines); a.imports.push(...x.imports); a.lines += x.lines; a.random = a.random || x.random; a.requires = a.requires || x.requires;
+    for (const p of x.propNames) if (!a.propNames.includes(p)) a.propNames.push(p);
+    for (const f of x.features) { const e = by.get(f.key); if (e) e.count += f.count; else by.set(f.key, { ...f }); }
+  }
+  a.features = [...by.values()];
+  return a;
+}
+function propGroups(names) {
+  const g = new Map();
+  for (const n of names) { const k = '--' + n.split('-').slice(0, 2).join('-'); g.set(k, (g.get(k) || 0) + 1); }
+  return [...g.entries()].sort((x, y) => y[1] - x[1]);
+}
 
-    // ─────────────────────────────────────────────────────────────
-    // Rendering
-    // ─────────────────────────────────────────────────────────────
-    function renderError(msg, detail) {
-      const root = document.getElementById('app-root');
-      root.innerHTML = `
-        <div class="error-state">
-          <i class="fas fa-exclamation-triangle"></i>
-          <p><strong>${esc(msg)}</strong></p>
-          ${detail ? `<p style="font-size:0.875rem;opacity:.8;">${esc(detail)}</p>` : ''}
-          <p style="margin-top:1.25rem;">
-            <a href="libraries" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Libraries</a>
-          </p>
-        </div>`;
-    }
+/* ============================================================ semver, snippets, checks */
+const pv = s => String(s).replace(/^[^\d]*/, '').split('.').map(n => parseInt(n) || 0);
+const cmp = (a, b) => { a = pv(a); b = pv(b); for (let i = 0; i < 3; i++) { const d = (a[i] || 0) - (b[i] || 0); if (d) return d; } return 0; };
+function satisfies(v, range) {
+  range = String(range || '').trim();
+  if (!range || range === '*') return true;
+  return range.split('||').some(part => part.trim().split(/\s+/).every(c => {
+    const m = c.match(/^(>=|<=|>|<|\^|~|=)?v?(\d[\w.\-]*)$/); if (!m) return true;
+    const op = m[1] || '=', r = m[2], rv = pv(r);
+    if (op === '^') { const hi = rv[0] > 0 ? [rv[0] + 1, 0, 0] : rv[1] > 0 ? [0, rv[1] + 1, 0] : [0, 0, rv[2] + 1]; return cmp(v, r) >= 0 && cmp(v, hi.join('.')) < 0; }
+    if (op === '~') return cmp(v, r) >= 0 && cmp(v, [rv[0], rv[1] + 1, 0].join('.')) < 0;
+    const d = cmp(v, r); return op === '>=' ? d >= 0 : op === '<=' ? d <= 0 : op === '>' ? d > 0 : op === '<' ? d < 0 : d === 0;
+  }));
+}
+const rangeMin = r => { const m = /\d+(?:\.\d+){0,2}/.exec(String(r || '')); return m ? m[0] : null; };
+function helperBody(raw) { // same rule the xfcmd CLI uses for snippets
+  const m = String(raw).trim().match(/^([\w-]+)\s*(?:\((.*)\))?$/); if (!m) return null;
+  const ps = (m[2] || '').split(',').map(s => s.trim()).filter(Boolean);
+  const ph = ps.map((p, i) => { const [n, ...d] = p.split(':'), def = (d.join(':').trim() || n.trim()).replace(/[\\$}]/g, '\\$&'); return '${' + (i + 1) + ':' + def + '}'; });
+  return { name: m[1], body: '@' + m[1] + '(' + (ph.length ? ph.join(', ') : '$0') + ')' };
+}
+function runChecks(S) {
+  const { info, mods, an, latest } = S, L = [], add = (lvl, msg) => L.push({ lvl, msg });
+  S.v.pkg.name ? add('ok', 'name: ' + info.name) : add('warn', 'package.json has no name, using the repository name');
+  S.v.pkg.version != null ? add('ok', 'version: ' + info.version) : add('warn', 'package.json has no version');
+  info.description ? add('ok', 'description present') : add('warn', 'no description');
+  info.extension === 'fscss' ? add('ok', 'extension: fscss') : add('warn', 'extension should be "fscss"' + (info.extension ? ', found "' + info.extension + '"' : ''));
+  if (info.fscssRange) {
+    const cv = latest || '1.2.6';
+    satisfies(cv, info.fscssRange) ? add('ok', 'works with fscss ' + cv + ' (needs ' + info.fscssRange + ')') : add('warn', 'needs fscss ' + info.fscssRange + ' but the latest is ' + cv);
+  } else add('warn', 'no fscss_version range');
+  if (info.directive) {
+    const pre = info.directive.replace('*', ''), bad = info.helpers.filter(x => !x.startsWith(pre));
+    bad.length ? add('warn', 'helpers outside directive ' + info.directive + ': ' + bad.join(', ')) : add('ok', 'directive ' + info.directive + ' matches every helper');
+  }
+  if (!info.modules.length) add('fail', 'file.modules and file.remote are missing');
+  for (const m of mods) m.ok ? add('ok', 'module ' + m.path + ' loads (' + fmtBytes(m.bytes) + ')') : add('fail', 'module ' + m.path + ': ' + (m.status ? 'HTTP ' + m.status : m.err || 'could not load'));
+  if (an && mods.some(m => m.ok)) {
+    const defined = new Set(an.defines.map(d => d.name)), listed = new Set(info.helpers);
+    const notDefined = info.helpers.filter(x => !defined.has(x)), notListed = [...defined].filter(x => !listed.has(x));
+    if (info.helpers.length) notDefined.length ? add('warn', 'listed in package.json but not defined in the source: ' + notDefined.join(', ')) : add('ok', 'all ' + info.helpers.length + ' listed helpers are defined in the source');
+    else add('warn', 'no helpers listed in file.usage.helpers');
+    if (notListed.length) add('warn', notListed.length + ' helper' + (notListed.length === 1 ? ' is' : 's are') + ' defined in the source but missing from package.json: ' + notListed.join(', '));
+    const min = rangeMin(info.fscssRange);
+    if (an.requires && min && cmp(min, an.requires) < 0) add('warn', 'package.json allows fscss ' + min + ' but the module header says it needs ' + an.requires);
+    const used = info.blocked.filter(b => new RegExp('(^|[^\\w-])' + b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\(').test(S.code || ''));
+    if (used.length) add('warn', 'uses blocked methods: ' + used.join(', '));
+  }
+  info.xfcmd ? add('ok', 'ships xfcmd enable and disable scripts') : add('warn', 'no xfcmd field, enabling uses the default script');
+  return L;
+}
 
-    function buildImportSnippet(pkg, id) {
-      const name = (pkg && pkg.name) || id || 'library-name';
-      return `@import((*) from ${name})`;
-    }
+/* ============================================================ expected behavior, derived from the source */
+function deriveBehavior(S) {
+  const { info, an, mods } = S, L = [], add = (lvl, text) => L.push({ lvl, text });
+  if (!an || !mods.some(m => m.ok)) { add('warn', 'The module source could not be loaded, so behavior cannot be derived.'); return L; }
+  const n = an.defines.length;
+  add('info', n + ' helper' + (n === 1 ? '' : 's') + ' defined. Each one is a mixin: call it as @name(args) inside a rule or at the top level, and it expands to CSS when compiled.');
+  const selectorArgs = an.defines.filter(d => d.params.some(p => p.def && /^[.#:\[]|^(body|html)$/.test(p.def)));
+  if (selectorArgs.length) add('info', selectorArgs.length + ' helper' + (selectorArgs.length === 1 ? ' takes' : 's take') + ' a selector argument with a default (for example ' + selectorArgs[0].name + '(' + selectorArgs[0].params.map(p => p.def ? p.name + ':' + p.def : p.name).join(', ') + ')). You pick the class names, or keep the defaults.');
+  const arrays = an.features.find(f => f.key === 'arr');
+  if (arrays) add('info', 'It reads arrays you declare with @arr name[...] and passes the name to a helper. The helpers do not take raw lists.');
+  if (an.propNames.length) { const g = propGroups(an.propNames).slice(0, 4).map(x => x[0] + ' (' + x[1] + ')').join(', '); add('info', 'It sets ' + an.propNames.length + ' CSS custom properties: ' + g + '. Override them after the import to theme it.'); }
+  if (an.random) add('warn', 'It uses @random. The compiled CSS can be different on every compile, so do not rely on identical output between builds.');
+  else add('ok', 'No random values detected. The same input compiles to the same CSS.');
+  if (an.imports.length) add('info', 'It imports other modules: ' + [...new Set(an.imports)].join(', ') + '. Those load as well.');
+  else add('ok', 'No imports detected. It is self contained.');
+  if (an.requires) add('info', 'The module header asks for FSCSS ' + an.requires + ' or newer.');
+  if (info.blocked.length) add('info', 'Methods blocked by the package: ' + info.blocked.join(', ') + '.');
+  const total = mods.filter(m => m.ok).reduce((a, m) => a + m.bytes, 0), gz = mods.filter(m => m.ok && m.gz != null).reduce((a, m) => a + m.gz, 0);
+  add('info', 'Source size is ' + fmtBytes(total) + (gz ? ' (' + fmtBytes(gz) + ' gzipped)' : '') + '. This is the FSCSS source, not the compiled output. Only the helpers you call end up in your CSS.');
+  return L;
+}
 
-    function buildExpectedBehavior(pkg, meta) {
-      const items = [];
-      const helpers = pkg?.file?.usage?.helpers || [];
-      const fscssVer = pkg?.fscss_version || pkg?.engines?.fscss || 'see package';
-      const hasXfcmd = !!(pkg?.xfcmd?.enable || pkg?.xfcmd?.disable);
-      const modules = pkg?.file?.modules || [];
+/* ============================================================ page state and small UI helpers */
+const S = { id: null, repoUrl: null, v: null, info: null, readme: null, readmeErr: null, mods: [], modsLoaded: false, an: null, code: '', api: null, apiErr: null, release: null, latest: null, cmd: null };
+const SCHEMA = [
+  ['name', 'required', 'Library name. This page and the registry look libraries up by it.'],
+  ['version', 'required', 'Library version, shown on cards and in xfcmd libs.'],
+  ['description', 'recommended', 'One line summary used in search.'],
+  ['extension', 'recommended', 'Should be "fscss".'],
+  ['fscss_version', 'recommended', 'FSCSS versions the module supports, as a semver range.'],
+  ['blocked_methods', 'optional', 'Methods the module must not use.'],
+  ['repository', 'recommended', 'Source repository, as a string or { url }.'],
+  ['bugs', 'optional', 'Issue tracker, as a string or { url }.'],
+  ['author', 'recommended', 'Author name, as a string or { name }.'],
+  ['license', 'recommended', 'SPDX license id such as MIT.'],
+  ['keywords', 'recommended', 'Search keywords.'],
+  ['file.usage.directive', 'recommended', 'Prefix every helper starts with, for example st-*.'],
+  ['file.usage.helpers', 'recommended', 'Helper signatures. Defaults in a signature become snippet placeholders.'],
+  ['file.modules', 'required', 'FSCSS files that make up the library, relative to the repository root.'],
+  ['file.remote', 'required', 'Main module. Its file name without the extension is the import name.'],
+  ['xfcmd', 'optional', 'Enable and disable scripts for the xfcmd CLI and the IDE.']
+];
+const getPath = (o, p) => p.split('.').reduce((a, k) => a == null ? undefined : a[k], o);
+const rawUrl = (v, path) => `https://raw.githubusercontent.com/${v.owner}/${v.repo}/${v.branch}/` + encodeURI(String(path).replace(/^\.\//, ''));
+const icon = n => h('i', { class: 'fas ' + n, 'aria-hidden': 'true' });
+const note = (cls, ...k) => h('p', { class: 'note ' + (cls || '') }, ...k);
+const loading = text => h('p', { class: 'muted', text: text || 'Loading...' });
+const panel = n => $('tab-' + n);
+const fill = (el, ...kids) => { el.replaceChildren(...kids.flat(Infinity).filter(x => x != null && x !== false)); };
+const section = (title, ...kids) => h('section', { class: 'block' }, h('h2', { text: title }), ...kids);
+const importLine = (info, sel) => `@import((${sel || '*'}) from ${info.imp})`;
+const ideUrl = info => URLS.site + '/ide#code=' + encodeURIComponent(importLine(info) + '\n');
+const copyRow = (label, value) => h('div', { class: 'copy-row' }, label ? h('span', { class: 'copy-label', text: label }) : null, h('code', { text: value }), h('button', { type: 'button', class: 'copy-btn', 'data-copy': value, text: 'Copy' }));
 
-      items.push({
-        icon: 'fa-check-circle',
-        text: `Requires FSCSS compiler ${fscssVer}. Import resolves via registry name or remote URL.`
-      });
+let toastTimer;
+function toast(msg) { const t = $('toast'); if (!t) return; t.textContent = msg; t.className = 'toast show'; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.className = 'toast'; }, 1800); }
+async function copyText(text, btn) {
+  try { await navigator.clipboard.writeText(text); if (btn) { const o = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = o; }, 1200); } else toast('Copied'); }
+  catch { toast('Copy is blocked by the browser'); }
+}
 
-      if (helpers.length) {
-        items.push({
-          icon: 'fa-puzzle-piece',
-          text: `Exposes ${helpers.length} public helper${helpers.length === 1 ? '' : 's'} (see Features). Call them after import; they expand to CSS at compile/runtime.`
-        });
-      }
+/* ============================================================ meta tags and structured data */
+function setMeta(info) {
+  const url = URLS.site + '/lib?id=' + encodeURIComponent(S.id), title = info.name + ' | FSCSS Library', desc = (info.description || info.name + ' is an FSCSS library.') + ' Package details, README, distribution and tooling on FSCSS.';
+  document.title = title;
+  const set = (id, attr, val) => { const e = $(id); if (e) e.setAttribute(attr, val); };
+  set('metaDesc', 'content', desc.slice(0, 300)); set('canon', 'href', url); set('ogTitle', 'content', title); set('ogDesc', 'content', desc.slice(0, 300)); set('ogUrl', 'content', url);
+  set('metaRobots', 'content', 'index, follow');
+  const ld = $('ld');
+  if (ld) ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: info.name, description: info.description, version: info.version, codeRepository: S.repoUrl, programmingLanguage: 'FSCSS', license: info.license || undefined, author: { '@type': 'Person', name: info.author }, keywords: info.keywords.join(', ') || undefined, url }).replace(/</g, '\\u003c');
+}
 
-      if (modules.length) {
-        items.push({
-          icon: 'fa-file-code',
-          text: `Primary module file${modules.length > 1 ? 's' : ''}: ${modules.map(m => m.replace(/^\.\//, '')).join(', ')}.`
-        });
-      }
+/* ============================================================ header */
+function pill(ic, text, cls) { return h('span', { class: 'pill ' + (cls || '') }, icon(ic), ' ', text); }
+function renderHead() {
+  const { info, api } = S, el = $('libHead'); if (!info || !el) return;
+  const lic = api && api.license && api.license.spdx_id && api.license.spdx_id !== 'NOASSERTION' ? api.license.spdx_id : info.license || 'no license';
+  const issues = info.bugs || S.repoUrl + '/issues', first = info.modules[0] && S.v ? rawUrl(S.v, info.main || info.modules[0]) : null;
+  fill(el,
+    h('div', { class: 'lib-title' }, icon('fa-cube'), h('h1', { text: info.name }), info.version !== '?' ? h('span', { class: 'pill pill-ver', text: 'v' + info.version }) : null),
+    h('p', { class: 'lib-desc', text: info.description || 'No description in package.json.' }),
+    h('div', { class: 'pills' },
+      api ? [pill('fa-star', fmtNum(api.stargazers_count) + ' stars'), pill('fa-code-branch', fmtNum(api.forks_count) + ' forks')] : null,
+      pill('fa-scale-balanced', lic), api ? pill('fa-clock', 'updated ' + ago(api.pushed_at)) : null,
+      info.fscssRange ? pill('fa-puzzle-piece', 'fscss ' + info.fscssRange) : null, pill('fa-user', info.author)),
+    h('div', { class: 'actions' },
+      h('a', { class: 'btn-sm', href: S.repoUrl, target: '_blank', rel: 'noopener' }, icon('fab fa-github'), ' Source'),
+      h('a', { class: 'btn-sm', href: issues, target: '_blank', rel: 'noopener' }, icon('fa-comment-dots'), ' Feedback'),
+      first ? h('a', { class: 'btn-sm', href: first, target: '_blank', rel: 'noopener' }, icon('fa-file-code'), ' Raw module') : null,
+      h('a', { class: 'btn-sm', href: ideUrl(info), target: '_blank', rel: 'noopener' }, icon('fa-play'), ' Open in IDE'),
+      h('button', { type: 'button', class: 'btn-sm', 'data-copy': importLine(info) }, icon('fa-copy'), ' Copy import')));
+}
 
-      items.push({
-        icon: 'fa-bolt',
-        text: 'Pure CSS output — no client-side JS required for rendering (unless the module documents optional control helpers).'
-      });
+/* ============================================================ overview: README */
+function renderOverview() {
+  const el = panel('overview'); if (!el || !S.info) return;
+  if (S.readme === null && !S.readmeErr && !S.readmeDone) { fill(el, loading('Loading README...')); return; }
+  if (!S.readme) { fill(el, note('warn', S.readmeErr ? 'The README could not be loaded: ' + S.readmeErr + '. ' : 'This repository has no README.md. ', h('a', { href: S.repoUrl, target: '_blank', rel: 'noopener', text: 'Open the repository' }), '.')); return; }
+  const { frag, headings } = renderMarkdown(S.readme.text, { owner: S.v.owner, repo: S.v.repo, branch: S.v.branch });
+  const toc = headings.filter(x => x.n <= 3), skipFirst = toc.length > 1 && toc[0].n === 1 ? 1 : 0;
+  fill(el, h('div', { class: 'ov-grid' },
+    h('article', { class: 'md' }, S.readme.truncated ? note('warn', 'The README is longer than ' + fmtBytes(MAX_README) + ' and was cut here. ', h('a', { href: S.repoUrl + '#readme', target: '_blank', rel: 'noopener', text: 'Read the rest on GitHub' }), '.') : null, frag),
+    toc.length > skipFirst ? h('aside', { class: 'toc' }, h('h3', { text: 'On this page' }), h('ul', null, toc.slice(skipFirst).map(x => h('li', { class: 'lv' + x.n }, h('a', { href: '#' + x.id, 'data-md-anchor': '1', text: x.text }))))) : null));
+}
 
-      if (hasXfcmd) {
-        items.push({
-          icon: 'fa-terminal',
-          text: 'xfcmd enable/disable available — run in FSCSS Browser IDE terminal to load snippets and demos.'
-        });
-      }
+/* ============================================================ package: checks, schema, helpers, json */
+function jsonTree(key, val, path) {
+  const doc = SCHEMA.find(s => s[0] === path.filter(p => typeof p !== 'number').join('.')), tip = doc ? h('span', { class: 'tree-doc', text: doc[2] }) : null;
+  if (val && typeof val === 'object') {
+    const entries = (Array.isArray(val) ? val.map((x, i) => [i, x]) : Object.entries(val)).slice(0, 200);
+    return h('details', { class: 'tree', open: path.length < 2 }, h('summary', null, h('span', { class: 'k', text: String(key) }), h('span', { class: 't', text: Array.isArray(val) ? '[' + val.length + ']' : '{' + entries.length + '}' }), tip),
+      h('div', { class: 'tree-kids' }, entries.map(([k, v]) => jsonTree(k, v, [...path, k]))));
+  }
+  return h('div', { class: 'tree-leaf' }, h('span', { class: 'k', text: String(key) }), h('span', { class: 'v ' + typeof val, text: JSON.stringify(val) }), tip);
+}
+function renderPackage() {
+  const el = panel('package'); if (!el || !S.info) return;
+  const { info } = S, checks = S.modsLoaded ? runChecks(S) : null;
+  const count = l => checks.filter(c => c.lvl === l).length;
+  fill(el,
+    section('Checks', checks ? [h('p', { class: 'muted', text: count('ok') + ' passed, ' + count('warn') + ' warnings, ' + count('fail') + ' failed. These are the same checks xfcmd libck runs, plus a comparison with the module source.' }),
+      h('ul', { class: 'checks' }, checks.map(c => h('li', { class: c.lvl }, h('span', { class: 'ck', text: c.lvl === 'ok' ? 'ok' : c.lvl === 'warn' ? 'warn' : 'fail' }), ' ', c.msg)))] : loading('Loading module source for the checks...')),
+    section('Schema reference', h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl' }, h('thead', null, h('tr', null, ['Field', 'Status', 'Value', 'Meaning'].map(x => h('th', { text: x })))),
+      h('tbody', null, SCHEMA.map(([f, lvl, desc]) => { const v = getPath(S.v.pkg, f), has = v !== undefined && !(Array.isArray(v) && !v.length); const shown = !has ? 'not set' : typeof v === 'object' ? (Array.isArray(v) ? v.length + ' item' + (v.length === 1 ? '' : 's') : 'object') : String(v);
+        return h('tr', null, h('td', null, h('code', { text: f })), h('td', null, h('span', { class: 'tag ' + (has ? 'ok' : lvl === 'required' ? 'fail' : 'muted'), text: has ? 'set' : lvl })), h('td', { class: 'wrap', text: shown.slice(0, 120) }), h('td', { text: desc })); }))))),
+    section('Helpers (' + info.helperRaw.length + ')', info.helperRaw.length ? h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl' }, h('thead', null, h('tr', null, ['Helper', 'Arguments', 'Defined in source'].map(x => h('th', { text: x })))),
+      h('tbody', null, info.helperRaw.map(raw => { const m = /^([\w-]+)\s*(?:\((.*)\))?$/.exec(raw.trim()), name = m ? m[1] : raw, params = m ? splitTop(m[2] || '').map(parseParam) : [], def = S.an ? S.an.defines.some(d => d.name === name) : null;
+        return h('tr', null, h('td', null, h('code', { text: '@' + name + '()' })), h('td', null, params.length ? params.map(p => h('span', { class: 'arg' }, h('code', { text: p.name }), p.def ? [' = ', h('code', { text: p.def })] : null)) : h('span', { class: 'muted', text: 'none' })), h('td', null, def == null ? h('span', { class: 'muted', text: 'checking' }) : h('span', { class: 'tag ' + (def ? 'ok' : 'warn'), text: def ? 'yes' : 'not found' }))); })))) : note('warn', 'package.json lists no helpers.')),
+    section('package.json', h('div', { class: 'tree-root' }, jsonTree('package.json', S.v.pkg, []))));
+}
 
-      items.push({
-        icon: 'fa-shield-alt',
-        text: `License: ${pkg?.license || meta?.license?.spdx_id || 'see repository'}. MIT is standard across the ecosystem.`
-      });
+/* ============================================================ distribution */
+function renderDistribution() {
+  const el = panel('distribution'); if (!el || !S.info) return;
+  const { info, v } = S, ok = S.mods.filter(m => m.ok), total = ok.reduce((a, m) => a + m.bytes, 0), gz = ok.reduce((a, m) => a + (m.gz || 0), 0);
+  const helpers = info.helpers.slice(0, 2);
+  fill(el,
+    section('Import it', copyRow('All helpers', importLine(info)), helpers.length ? copyRow('Selected helpers', importLine(info, helpers.join(', '))) : null,
+      h('p', { class: 'muted', text: 'The import name "' + info.imp + '" comes from the main module file name' + (info.main ? ' (' + info.main.split('/').pop() + ')' : '') + '. When the file name carries a version, such as st-core@v2, so does the import.' })),
+    section('Where it lives', copyRow('Repository', S.repoUrl), info.main ? copyRow('Raw module', rawUrl(v, info.main)) : null,
+      info.main ? copyRow('jsDelivr', `https://cdn.jsdelivr.net/gh/${v.owner}/${v.repo}@${v.branch}/` + String(info.main).replace(/^\.\//, '')) : null,
+      note('', 'Links pinned to a branch follow its latest commit. Pin a release tag or a commit when you need a fixed version.')),
+    section('Source files', S.modsLoaded ? [h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl' }, h('thead', null, h('tr', null, ['File', 'Size', 'Gzipped', 'Lines', 'Helpers'].map(x => h('th', { text: x })))),
+      h('tbody', null, S.mods.map(m => { const defs = m.ok ? analyzeSource(m.text).defines.length : null; return h('tr', null, h('td', null, h('code', { text: m.path })), h('td', { text: m.ok ? fmtBytes(m.bytes) : 'failed' }), h('td', { text: m.ok ? fmtBytes(m.gz) : '' }), h('td', { text: m.ok ? String(m.lines) : '' }), h('td', { text: defs == null ? '' : String(defs) })); }),
+        ok.length > 1 ? h('tr', { class: 'sum' }, h('td', { text: 'Total' }), h('td', { text: fmtBytes(total) }), h('td', { text: fmtBytes(gz) }), h('td'), h('td')) : null))),
+      note('', 'Source size is the FSCSS source. The compiled CSS only contains the helpers you call.'), S.mods.some(m => m.truncated) ? note('warn', 'A module is larger than ' + fmtBytes(MAX_MODULE) + ' and was cut for analysis.') : null] : loading('Measuring module source...')),
+    section('License', h('p', { text: (S.api && S.api.license && S.api.license.name) || info.license || 'No license declared in package.json.' })));
+}
 
-      return items;
-    }
+/* ============================================================ expected behavior and features */
+function renderBehavior() {
+  const el = panel('behavior'); if (!el || !S.info) return;
+  if (!S.modsLoaded) { fill(el, loading('Reading module source...')); return; }
+  const list = deriveBehavior(S), an = S.an;
+  fill(el,
+    section('Expected behavior', h('ul', { class: 'checks beh' }, list.map(b => h('li', { class: b.lvl === 'ok' ? 'ok' : b.lvl === 'warn' ? 'warn' : 'info' }, h('span', { class: 'ck', text: b.lvl === 'ok' ? 'ok' : b.lvl === 'warn' ? 'note' : 'info' }), ' ', b.text))),
+      note('', 'Derived by reading the source. It describes what the code appears to do and is not a guarantee. Run the library in the IDE to confirm.')),
+    an ? section('FSCSS features used', an.features.length ? h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl' }, h('thead', null, h('tr', null, ['Feature', 'Uses', 'What it does'].map(x => h('th', { text: x })))),
+      h('tbody', null, an.features.map(f => h('tr', null, h('td', { text: f.label }), h('td', { text: String(f.count) }), h('td', { text: f.desc })))))) : note('', 'No FSCSS specific features detected.')) : null,
+    an && an.propNames.length ? section('CSS custom properties (' + an.propNames.length + ')', h('div', { class: 'chips' }, propGroups(an.propNames).slice(0, 12).map(([k, n]) => h('span', { class: 'chip', text: k + ' x' + n }))),
+      h('details', { class: 'more' }, h('summary', { text: 'Show names' }), h('p', { class: 'wrap' }, an.propNames.slice(0, 120).map(n => h('code', { class: 'prop', text: '--' + n }))))) : null);
+}
 
-    function renderPage(data) {
-      const { id, repoUrl, owner, repo, pkg, branch, readme, gh, scheme } = data;
-      const name = pkg?.name || repo.replace(/\.fscss$/i, '') || id;
-      const version = pkg?.version != null ? String(pkg.version) : null;
-      const description = pkg?.description || gh?.description || 'FSCSS remote library';
-      const author = typeof pkg?.author === 'string'
-        ? pkg.author
-        : (pkg?.author?.name || owner);
-      const helpers = pkg?.file?.usage?.helpers || [];
-      const directive = pkg?.file?.usage?.directive || '';
-      const modules = pkg?.file?.modules || (pkg?.file?.remote ? [pkg.file.remote] : []);
-      const keywords = Array.isArray(pkg?.keywords) ? pkg.keywords : [];
-      const fscssVer = pkg?.fscss_version || pkg?.engines?.fscss || null;
-      const hasXfcmd = !!(pkg?.xfcmd?.enable || pkg?.xfcmd?.disable);
-      const stars = gh?.stargazers_count ?? null;
-      const forks = gh?.forks_count ?? null;
-      const sizeKb = gh?.size ?? null;
-      const updated = gh?.updated_at || gh?.pushed_at;
-      const license = pkg?.license || gh?.license?.spdx_id || null;
-      const importSnippet = buildImportSnippet(pkg, name);
-      const expected = buildExpectedBehavior(pkg, gh);
+/* ============================================================ tooling */
+async function loadScript(url, pre) {
+  pre.textContent = 'Loading...';
+  try { pre.textContent = (await getText(url, { max: 20000 })).text; } catch (e) { pre.textContent = 'Could not load the script (' + e.message + ').'; }
+}
+function renderTooling() {
+  const el = panel('tooling'); if (!el || !S.info) return;
+  const { info, v } = S, id = info.name, scripts = [];
+  const add = (label, path, from) => { if (path) scripts.push({ label, url: /^https?:/.test(path) ? null : rawUrl(v, path), path, from }); };
+  if (info.xfcmd) { if (typeof info.xfcmd === 'string') add('enable', info.xfcmd, 'package.json'); else { add('enable', info.xfcmd.enable, 'package.json'); add('disable', info.xfcmd.disable, 'package.json'); } }
+  const reg = S.cmd && S.cmd.packages && S.cmd.packages[info.name];
+  if (reg && !info.xfcmd) { if (reg.enable) scripts.push({ label: 'enable', url: 'https://raw.githubusercontent.com/fscss-ttr/FSCSS/refs/heads/main/xfcmds/' + encodeURI(reg.enable), path: reg.enable, from: 'FSCSS registry' }); if (reg.disable) scripts.push({ label: 'disable', url: 'https://raw.githubusercontent.com/fscss-ttr/FSCSS/refs/heads/main/xfcmds/' + encodeURI(reg.disable), path: reg.disable, from: 'FSCSS registry' }); }
+  const snippets = info.helperRaw.map(helperBody).filter(Boolean);
+  fill(el,
+    section('xfcmd CLI', h('p', { class: 'muted', text: 'Check, enable and disable this library from the terminal. Install the CLI once with npm install -g xfcmd, or use npx.' }),
+      copyRow('Check', 'npx xfcmd libck ' + id), copyRow('Enable', 'npx xfcmd libon ' + id), copyRow('Disable', 'npx xfcmd liboff ' + id)),
+    section('FSCSS IDE', h('p', null, h('a', { class: 'btn-sm', href: ideUrl(info), target: '_blank', rel: 'noopener' }, icon('fa-play'), ' Open the IDE with the import ready'), ' In the IDE terminal, run ', h('code', { text: 'libck ' + id }), ' then ', h('code', { text: 'yes' }), '.')),
+    section('Enable and disable scripts', scripts.length ? scripts.map(s => { const pre = h('pre', { class: 'script', text: 'Not loaded yet.' }); return h('details', { class: 'more' }, h('summary', { text: s.label + ': ' + s.path + ' (' + s.from + ')' }), s.url ? h('button', { type: 'button', class: 'copy-btn', 'data-load-script': s.url, text: 'Load script' }) : null, pre); }) : note('', S.cmd === null ? 'Looking up scripts...' : 'No scripts found. Enabling uses the default script: it adds helper snippets and shows the import line.'),
+      note('', 'Scripts are plain sentences that xfcmd checks before anything runs. Read them before you enable a library.')),
+    section('Editor snippets (' + snippets.length + ')', snippets.length ? [h('p', { class: 'muted', text: 'Enabling writes one snippet per helper to .vscode/xfcmd.code-snippets, so VS Code offers them while you type. In the IDE they appear in the snippet list and autocomplete.' }),
+      h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl' }, h('thead', null, h('tr', null, ['Type', 'Inserts'].map(x => h('th', { text: x })))), h('tbody', null, snippets.slice(0, 60).map(s => h('tr', null, h('td', null, h('code', { text: s.name })), h('td', null, h('code', { text: s.body })))))))] : note('', 'No helper signatures in package.json, so no snippets are generated.')));
+}
 
-      document.getElementById('crumb-name').textContent = name;
-      document.title = `${name} — FSCSS Library Discovery`;
+/* ============================================================ repository */
+function stat(label, value, sub) { return h('div', { class: 'stat' }, h('div', { class: 'stat-v', text: value }), h('div', { class: 'stat-l', text: label }), sub ? h('div', { class: 'stat-s', text: sub }) : null); }
+function renderRepository() {
+  const el = panel('repository'); if (!el || !S.info) return;
+  const a = S.api, r = S.release;
+  if (!a) { fill(el, S.apiErr ? note('warn', S.apiErr.rate ? 'GitHub is limiting requests from your network right now, so repository numbers are not available. Try again in a few minutes, or ' : 'GitHub details could not be loaded (' + S.apiErr.message + '). ', h('a', { href: S.repoUrl, target: '_blank', rel: 'noopener', text: 'open the repository' }), '.') : loading('Loading repository details...')); return; }
+  fill(el,
+    a.archived ? note('warn', 'This repository is archived. It is read only and no longer maintained.') : null,
+    section('Repository', h('div', { class: 'stat-grid' },
+      stat('Stars', fmtNum(a.stargazers_count)), stat('Forks', fmtNum(a.forks_count)), stat('Watching', fmtNum(a.subscribers_count)),
+      stat('Open issues', fmtNum(a.open_issues_count), 'includes pull requests'), stat('Repository size', fmtBytes((a.size || 0) * 1024), 'including history'),
+      stat('Default branch', a.default_branch || 'n/a'), stat('Created', a.created_at ? a.created_at.slice(0, 10) : 'n/a', a.created_at ? ago(a.created_at) : ''), stat('Last push', a.pushed_at ? a.pushed_at.slice(0, 10) : 'n/a', a.pushed_at ? ago(a.pushed_at) : ''),
+      stat('License', (a.license && a.license.spdx_id) || 'none'), stat('Language', a.language || 'n/a'))),
+    a.topics && a.topics.length ? section('Topics', h('div', { class: 'chips' }, a.topics.map(t => h('span', { class: 'chip', text: t })))) : null,
+    section('Latest release', r ? h('p', null, h('strong', { text: r.tag_name || r.name }), ' published ' + ago(r.published_at) + (r.assets ? ', ' + r.assets.length + ' asset' + (r.assets.length === 1 ? '' : 's') : ''), ' ', h('a', { href: S.repoUrl + '/releases', target: '_blank', rel: 'noopener', text: 'All releases' })) : note('', 'No GitHub releases. Versions are tracked in package.json only.')),
+    a.homepage && /^https?:\/\//i.test(a.homepage) ? section('Homepage', h('p', null, h('a', { href: a.homepage, target: '_blank', rel: 'noopener nofollow', text: a.homepage }))) : null);
+}
 
-      // Update meta description if possible
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) metaDesc.setAttribute('content', description.slice(0, 160));
+/* ============================================================ tabs, clicks, error states */
+function setTab(name, push) {
+  if (!TABS.includes(name)) name = 'overview';
+  for (const t of TABS) { const p = panel(t), b = $('tabbtn-' + t); if (p) p.hidden = t !== name; if (b) { b.setAttribute('aria-selected', t === name ? 'true' : 'false'); b.className = 'tab' + (t === name ? ' on' : ''); } }
+  if (push) { try { history.replaceState(null, '', location.pathname + location.search + (name === 'overview' ? '' : '#' + name)); } catch { /* ignore */ } }
+}
+function onClick(e) {
+  const t = e.target, up = sel => t && t.closest ? t.closest(sel) : null;
+  let el;
+  if ((el = up('[data-copy]'))) { copyText(el.getAttribute('data-copy'), el); return; }
+  if ((el = up('[data-copy-code]'))) { const pre = el.parentNode && el.parentNode.parentNode && el.parentNode.parentNode.lastChild; copyText(pre ? pre.textContent : '', el); return; }
+  if ((el = up('[data-md-anchor]'))) { e.preventDefault(); const target = $((el.getAttribute('href') || '').slice(1)); if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if ((el = up('[data-load-script]'))) { const pre = el.nextSibling; if (pre) loadScript(el.getAttribute('data-load-script'), pre); }
+}
+function showTabs(on) { const t = $('tabs'); if (t) t.hidden = !on; for (const n of TABS) { const p = panel(n); if (p && !on) p.hidden = true; } }
+function listLinks(remotes) {
+  return h('ul', { class: 'lib-list' }, remotes.map(u => { const p = parseGH(u), id = p ? stripFscss(p.repo) : u; return h('li', null, h('a', { href: '/lib?id=' + encodeURIComponent(id), text: id }), ' ', h('span', { class: 'muted', text: p ? p.owner + '/' + p.repo : '' })); }));
+}
+async function renderIndex(remotes, message) {
+  showTabs(false); const head = $('libHead'), ov = panel('overview');
+  fill(head, h('div', { class: 'lib-title' }, icon('fa-cubes'), h('h1', { text: 'FSCSS libraries' })), h('p', { class: 'lib-desc', text: message || 'Pick a library to see its README, package details, distribution and tooling.' }));
+  ov.hidden = false; fill(ov, listLinks(remotes), h('p', null, h('a', { href: '/libraries', text: 'Back to the library search' })));
+  const r = $('metaRobots'); if (r) r.setAttribute('content', 'noindex, follow');
+  document.title = 'FSCSS Libraries';
+}
 
-      const helpersHtml = helpers.length
-        ? `<ul class="helpers-list">${helpers.map(h => {
-            const m = String(h).match(/^([a-zA-Z0-9_@*-]+)(.*)$/);
-            const n = m ? m[1] : h;
-            const sig = m ? m[2] : '';
-            return `<li><span class="h-name">@${esc(n)}</span>${sig ? `<span class="h-sig">${esc(sig)}</span>` : ''}</li>`;
-          }).join('')}</ul>`
-        : `<p style="color:var(--text-dim);font-size:0.875rem;">No helpers declared in package.json <code>file.usage.helpers</code>.</p>`;
+/* ============================================================ loading */
+async function loadReadme() { try { S.readme = await fetchReadme(S.v); } catch (e) { S.readme = null; S.readmeErr = e.message; } S.readmeDone = true; renderOverview(); }
+async function loadModules() {
+  S.mods = await Promise.all(S.info.modules.map(p => fetchModule(S.v, p)));
+  const ok = S.mods.filter(m => m.ok);
+  S.code = ok.map(m => stripComments(m.text)).join('\n'); S.an = ok.length ? mergeAnalysis(ok.map(m => analyzeSource(m.text))) : null; S.modsLoaded = true;
+  renderPackage(); renderDistribution(); renderBehavior(); renderTooling();
+}
+async function loadApi() {
+  try { S.api = await gh(`/repos/${S.v.owner}/${S.v.repo}`); } catch (e) { S.apiErr = e; }
+  renderHead(); renderRepository();
+  if (S.api) { try { S.release = await gh(`/repos/${S.v.owner}/${S.v.repo}/releases/latest`); } catch { S.release = null; } renderRepository(); }
+}
+async function loadLatest() { try { S.latest = (await getJSON(URLS.fscssLatest, { ttl: 3600000 })).version; } catch { /* keep the default */ } if (S.modsLoaded) renderPackage(); }
+async function loadCmd() { try { S.cmd = await getJSON(URLS.cmd); } catch { S.cmd = {}; } renderTooling(); }
 
-      const modulesHtml = modules.length
-        ? `<div class="modules-list">${modules.map((m, i) => {
-            const isPrimary = i === 0 || m === pkg?.file?.remote;
-            return `<div class="mod-row">
-              <span class="mod-path">${esc(m)}</span>
-              ${isPrimary ? '<span class="mod-tag">primary / remote</span>' : ''}
-            </div>`;
-          }).join('')}</div>`
-        : `<p style="color:var(--text-dim);font-size:0.875rem;">No modules listed.</p>`;
-
-      const keywordsHtml = keywords.length
-        ? `<div class="kw-row">${keywords.map(k => `<span class="kw-chip">#${esc(k)}</span>`).join('')}</div>`
-        : '';
-
-      const expectedHtml = `<ul class="expect-list">${expected.map(e =>
-        `<li><i class="fas ${e.icon}"></i><span>${esc(e.text)}</span></li>`
-      ).join('')}</ul>`;
-
-      const readmeHtml = readme
-        ? `<div class="md-body">${mdToHtml(readme)}</div>`
-        : `<p style="color:var(--text-dim);">README.md could not be loaded from this repository.</p>`;
-
-      const schemeHtml = scheme
-        ? `<div class="code-snippet"><button type="button" class="copy-mini" data-copy="${esc(JSON.stringify(scheme.data, null, 2))}">Copy</button>
-            <pre class="pkg-json-preview"><code>${esc(JSON.stringify(scheme.data, null, 2))}</code></pre></div>
-            <p style="font-size:0.8rem;color:var(--text-dim);margin-top:0.5rem;">Source: <code>${esc(scheme.name)}</code></p>`
-        : `<p style="color:var(--text-dim);font-size:0.875rem;">No scheme/schema JSON found in the repo root (checked scheme.json, schema.json, fscss.schema.json).</p>
-           <p style="font-size:0.8125rem;color:var(--text-muted);">Module contract is primarily defined by <code>package.json</code> → <code>file.usage</code> and the <code>.fscss</code> sources.</p>`;
-
-      const pkgPreview = pkg
-        ? `<div class="code-snippet"><button type="button" class="copy-mini" data-copy="${esc(JSON.stringify(pkg, null, 2))}">Copy</button>
-            <pre class="pkg-json-preview"><code>${esc(JSON.stringify(pkg, null, 2))}</code></pre></div>`
-        : `<p style="color:var(--text-dim);">package.json not available.</p>`;
-
-      const root = document.getElementById('app-root');
-      root.innerHTML = `
-        <header class="lib-hero" style="margin-top: -70px!important;">
-          <div class="lib-hero-top">
-            <div class="lib-title-block">
-              <h1><i class="fas fa-cube" style="opacity:.7;margin-right:8px;font-size:.9em;"></i>${esc(name)}</h1>
-              <p class="lib-desc">${esc(description)}</p>
-              <div class="lib-badges">
-                ${version != null ? `<span class="lib-badge accent"><i class="fas fa-tag"></i> v<strong>${esc(version)}</strong></span>` : ''}
-                ${fscssVer ? `<span class="lib-badge"><i class="fas fa-cogs"></i> FSCSS <strong>${esc(fscssVer)}</strong></span>` : ''}
-                ${license ? `<span class="lib-badge success"><i class="fas fa-balance-scale"></i> ${esc(license)}</span>` : ''}
-                ${stars != null ? `<span class="lib-badge"><i class="fas fa-star"></i> <strong>${stars}</strong> stars</span>` : ''}
-                ${sizeKb != null ? `<span class="lib-badge"><i class="fas fa-database"></i> ${esc(formatBytes(sizeKb))}</span>` : ''}
-              </div>
-            </div>
-            <div class="lib-actions">
-              <a class="btn btn-primary" href="${esc(repoUrl)}" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-github"></i> Source
-              </a>
-              <a class="btn btn-outline" href="https://github.com/${esc(owner)}/${esc(repo)}/issues" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-comment-dots"></i> Issues
-              </a>
-              <a class="btn btn-outline" href="libraries">
-                <i class="fas fa-th"></i> All libraries
-              </a>
-            </div>
-          </div>
-
-          <div class="meta-grid">
-            <div class="meta-cell">
-              <div class="label">Author</div>
-              <div class="value">${esc(author)}</div>
-            </div>
-            <div class="meta-cell">
-              <div class="label">Repository</div>
-              <div class="value mono">${esc(owner)}/${esc(repo)}</div>
-            </div>
-            <div class="meta-cell">
-              <div class="label">Branch</div>
-              <div class="value mono">${esc(branch)}</div>
-            </div>
-            <div class="meta-cell">
-              <div class="label">Last updated</div>
-              <div class="value">${esc(formatDate(updated))}</div>
-            </div>
-            <div class="meta-cell">
-              <div class="label">Forks</div>
-              <div class="value">${forks != null ? forks : '—'}</div>
-            </div>
-            <div class="meta-cell">
-              <div class="label">Directive</div>
-              <div class="value mono">${directive ? esc(directive) : '—'}</div>
-            </div>
-          </div>
-        </header>
-
-        <!-- Distribution & import -->
-        <section class="section-card">
-          <div class="section-head">
-            <h2><i class="fas fa-download" style="margin-right:8px;opacity:.75;"></i> Distribution &amp; import</h2>
-          </div>
-          <div class="section-body">
-            <p style="margin-top:0;color:var(--text-muted);font-size:0.9rem;">
-              Registry-style import (FSCSS 1.1.16+). No quotes for published names.
-            </p>
-            <div class="code-snippet">
-              <button type="button" class="copy-mini" data-copy="${esc(importSnippet)}">Copy</button>
-              <pre><code>${esc(importSnippet)}</code></pre>
-            </div>
-            <p style="font-size:0.8125rem;color:var(--text-dim);margin-bottom:0.75rem;">
-              Selective import example:
-            </p>
-            <div class="code-snippet">
-              <button type="button" class="copy-mini" data-copy="@import((helperA as a, helperB) from ${esc(name)})">Copy</button>
-              <pre><code>@import((helperA as a, helperB) from ${esc(name)})</code></pre>
-            </div>
-            <p style="font-size:0.8125rem;color:var(--text-muted);margin:0;">
-              Remote URL form:
-               <code style="font-size:0.8em;">@import((*) from "https://cdn.jsdelivr.net/gh/fscss-ttr/FSCSS@main/xf/styles/${esc(name).replace(/\:/g, '/')}.${esc(pkg?.extension || 'fscss')}")</code>
-            </p>
-          </div>
-        </section>
-
-        <!-- Features / helpers -->
-        <section class="section-card">
-          <div class="section-head">
-            <h2><i class="fas fa-puzzle-piece" style="margin-right:8px;opacity:.75;"></i> Features used (helpers)</h2>
-            <span style="font-size:0.75rem;color:var(--text-dim);">${helpers.length} declared</span>
-          </div>
-          <div class="section-body">
-            ${helpersHtml}
-            ${keywordsHtml ? `<div style="margin-top:1rem;">${keywordsHtml}</div>` : ''}
-          </div>
-        </section>
-
-        <!-- Module package details -->
-        <section class="section-card">
-          <div class="section-head">
-            <h2><i class="fas fa-box-open" style="margin-right:8px;opacity:.75;"></i> Module package details</h2>
-          </div>
-          <div class="section-body">
-            <h4 style="margin:0 0 0.5rem;font-size:0.875rem;">Module files</h4>
-            ${modulesHtml}
-            <h4 style="margin:1.15rem 0 0.5rem;font-size:0.875rem;">package.json</h4>
-            ${pkgPreview}
-          </div>
-        </section>
-
-        <!-- Tooling -->
-        <section class="section-card">
-          <div class="section-head">
-            <h2><i class="fas fa-terminal" style="margin-right:8px;opacity:.75;"></i> Tooling lookup</h2>
-          </div>
-          <div class="section-body">
-            <div class="tooling-grid">
-              <div class="tool-card">
-                <h4><i class="fas fa-power-off"></i> xfcmd enable</h4>
-                <p>${hasXfcmd
-                  ? 'This library ships enable/disable scripts for the FSCSS IDE.'
-                  : 'No xfcmd block in package.json — enable may still work via generic libck.'}</p>
-                <code>libon ${esc(name)}</code>
-                ${hasXfcmd && pkg.xfcmd.enable ? `<code style="display:block;margin-top:0.35rem;">${esc(pkg.xfcmd.enable)}</code>` : ''}
-              </div>
-              <div class="tool-card">
-                <h4><i class="fas fa-plug"></i> libck / remote</h4>
-                <p>Verify package + helpers, then enable in the Browser IDE terminal.</p>
-                <code>libck ${esc(repoUrl)}</code>
-              </div>
-              <div class="tool-card">
-                <h4><i class="fas fa-play"></i> IDE demo</h4>
-                <p>Many modules register a short demo command after enable.</p>
-                <code>xfcmd ${esc(name)}</code>
-              </div>
-              <div class="tool-card">
-                <h4><i class="fas fa-code"></i> Extension</h4>
-                <p>Declared module extension for the FSCSS toolchain.</p>
-                <code>.${esc(pkg?.extension || 'fscss')}</code>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Expected behavior -->
-        <section class="section-card">
-          <div class="section-head">
-            <h2><i class="fas fa-eye" style="margin-right:8px;opacity:.75;"></i> Expected behavior</h2>
-          </div>
-          <div class="section-body">
-            ${expectedHtml}
-          </div>
-        </section>
-
-        <!-- Scheme / schema -->
-        <section class="section-card">
-          <div class="section-head">
-            <h2><i class="fas fa-project-diagram" style="margin-right:8px;opacity:.75;"></i> Scheme / schema</h2>
-          </div>
-          <div class="section-body">
-            ${schemeHtml}
-          </div>
-        </section>
-
-        <!-- README -->
-        <section class="section-card">
-          <div class="section-head">
-            <h2><i class="fas fa-book-open" style="margin-right:8px;opacity:.75;"></i> README</h2>
-            <a href="${esc(repoUrl)}/blob/${esc(branch)}/README.md" target="_blank" rel="noopener noreferrer"
-               style="font-size:0.75rem;color:var(--text-muted);">View on GitHub ↗</a>
-          </div>
-          <div class="section-body">
-            ${readmeHtml}
-          </div>
-        </section>
-
-        <p style="text-align:center;margin:2rem 0 0;font-size:0.8125rem;color:var(--text-dim);">
-          Data loaded live from GitHub · package.json + README.md + API stats ·
-          <a href="libraries" style="color:var(--text-muted);">Browse all libraries</a>
-        </p>
-      `;
-
-      // Wire copy buttons
-      root.querySelectorAll('[data-copy]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const text = btn.getAttribute('data-copy') || '';
-          try {
-            await navigator.clipboard.writeText(text);
-            const prev = btn.textContent;
-            btn.textContent = 'Copied';
-            setTimeout(() => { btn.textContent = prev; }, 1200);
-          } catch {
-            btn.textContent = 'Select & copy';
-          }
-        });
-      });
-    }
-
-    // ─────────────────────────────────────────────────────────────
-    // Bootstrap
-    // ─────────────────────────────────────────────────────────────
-    async function main() {
-      const id = getQueryId()||null;
-      if (!id) {
-        renderError(
-          'Missing library id',
-          'Use /lib?id=st-core  or  /lib?id=circle-progress  (matches package or repo name).'
-        );
-        return;
-      }
-
-      const remotes = await loadRemotes();
-      const repoUrl = matchRemote(remotes, id);
-
-      if (!repoUrl) {
-        renderError(
-          `No library matched “${id}”`,
-          'Check the name against the Libraries catalog, or pass a full owner/repo path.'
-        );
-        return;
-      }
-
-      const parsed = parseGitHubUrl(repoUrl);
-      if (!parsed) {
-        renderError('Invalid repository URL', repoUrl);
-        return;
-      }
-
-      const { owner, repo } = parsed;
-
-      // Parallel fetches
-      const [pkgResult, gh] = await Promise.all([
-        fetchPackageJson(owner, repo),
-        fetchGitHubMeta(owner, repo)
-      ]);
-
-      const branch = pkgResult.branch || 'main';
-      const [readme, scheme] = await Promise.all([
-        fetchReadme(owner, repo, branch),
-        fetchScheme(owner, repo, branch)
-      ]);
-
-      renderPage({
-        id,
-        repoUrl,
-        owner,
-        repo,
-        pkg: pkgResult.pkg,
-        branch,
-        readme,
-        gh,
-        scheme
-      });
-    }
-
-    // Mobile nav
-    const navToggle = document.getElementById('nav-toggle');
-    const navMenu = document.getElementById('nav-menu');
-    if (navToggle && navMenu) {
-      navToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-        navToggle.classList.toggle('active');
-      });
-    }
-
-    main().catch(err => {
-      console.error(err);
-      renderError('Failed to load library', err?.message || String(err));
-    });
+async function init() {
+  const nav = $('nav-toggle'), menu = $('nav-menu');
+  if (nav && menu) nav.addEventListener('click', () => { menu.classList.toggle('active'); nav.classList.toggle('active'); });
+  document.addEventListener('click', onClick);
+  for (const t of TABS) { const b = $('tabbtn-' + t); if (b) b.addEventListener('click', () => setTab(t, true)); }
+  window.addEventListener('hashchange', () => { if (S.info) setTab(location.hash.slice(1), false); });
+  const id = new URLSearchParams(location.search).get('id');
+  const remotes = await loadRemotes();
+  if (!id) return renderIndex(remotes);
+  if (!validId(id)) return renderIndex(remotes, 'That library id is not valid. Pick one from the list.');
+  S.id = id;
+  let repoUrl = null; try { repoUrl = await findRepo(id, remotes); } catch { /* handled below */ }
+  if (!repoUrl) return renderIndex(remotes, '"' + id + '" is not in the FSCSS registry. Pick one from the list.');
+  S.repoUrl = repoUrl;
+  try { S.v = await fetchPkg(repoUrl); } catch (e) { return renderIndex(remotes, 'Could not load package.json for "' + id + '" (' + e.message + ').'); }
+  S.info = normPkg(S.v); setMeta(S.info); renderHead();
+  for (const t of TABS) { const p = panel(t); if (p) fill(p, loading()); }
+  showTabs(true); setTab(location.hash.slice(1), false);
+  await Promise.allSettled([loadReadme(), loadModules(), loadApi(), loadLatest(), loadCmd()]);
+}
+const ready = init();
   </script>
 </body>
 </html>
+
