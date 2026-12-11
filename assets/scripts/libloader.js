@@ -773,8 +773,8 @@ async function loadLatest() { try { S.latest = (await getJSON(URLS.fscssLatest, 
 async function loadCmd() { try { S.cmd = await getJSON(URLS.cmd); } catch { S.cmd = {}; } renderTooling(); }
 
 async function init() {
-  const nav = $('nav-toggle'), menu = $('nav-menu');
-  if (nav && menu) nav.addEventListener('click', () => { menu.classList.toggle('active'); nav.classList.toggle('active'); });
+  /* const nav = $('nav-toggle'), menu = $('nav-menu');
+  if (nav && menu) nav.addEventListener('click', () => { menu.classList.toggle('active'); nav.classList.toggle('active'); }); */
   document.addEventListener('click', onClick);
   for (const t of TABS) { const b = $('tabbtn-' + t); if (b) b.addEventListener('click', () => setTab(t, true)); }
   window.addEventListener('hashchange', () => { if (S.info) setTab(location.hash.slice(1), false); });
