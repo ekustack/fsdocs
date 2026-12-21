@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="canonical" href="https://fscss.devtem.org/utilities">
+
+  <title>FSCSS Utilities – hex(), uri(), Fallbacks &amp; Arrays (1.2.7+)</title>
+
+  <meta name="description" content="FSCSS 1.2.7 utilities: hex() color ranges, uri() SVG data URIs, array methods, variable fallback chains, and backtick support in str() and exec().">
+  <meta name="keywords" content="FSCSS hex, FSCSS uri, FSCSS SVG data URI, FSCSS fallback, FSCSS 1.2.7, FSCSS arrays, hex color range">
+  <meta name="author" content="Figsh">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#111827">
+
+  <meta property="og:title" content="FSCSS Utilities – hex(), uri(), Fallbacks (1.2.7+)">
+  <meta property="og:description" content="Generate hex palettes, inline SVG data URIs, safer variable fallbacks, and array-driven color lists in FSCSS 1.2.7+.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fscss.devtem.org/utilities">
+  <meta property="og:site_name" content="FSCSS Docs">
+  <meta property="og:image" content="https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FSCSS Utilities (1.2.7+)">
+  <meta name="twitter:description" content="hex() ranges, uri() SVG data URIs, fallback chains, backtick str/exec, array integration.">
+
+  <link rel="icon" href="https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png" type="image/png">
+  <link rel="stylesheet" href="/assets/styles/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="//fscss.devtem.org/styles/highlight.css">
+  <script src="//fscss.devtem.org/scripts/highlight.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "FSCSS Utilities – hex(), uri(), Fallbacks & Arrays",
+    "description": "Documentation for FSCSS 1.2.7 compile-time utilities: hex color ranges, SVG data URIs, variable fallbacks, and array integration.",
+    "author": { "@type": "Organization", "name": "Figsh" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "DevTemple",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png"
+      }
+    },
+    "dateModified": "2026-12-21",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://fscss.devtem.org/utilities"
+    },
+    "about": {
+      "@type": "SoftwareSourceCode",
+      "name": "FSCSS",
+      "programmingLanguage": "CSS",
+      "version": "1.2.7"
+    }
+  }
+  </script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div><img src="https://fscss.devtem.org/assets/images/fscss.png" alt="FSCSS" width="40"></div>
+        <span>FSCSS</span>
+      </div>
+      <div class="nav-menu" id="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="docs.html" class="nav-link">Documentation</a>
+        <a href="examples.html" class="nav-link">Examples</a>
+        <a href="define.html" class="nav-link">Define</a>
+        <a href="shorthands.html" class="nav-link">Shorthands</a>
+        <a href="utilities.html" class="nav-link active">Utilities</a>
+        <a href="pattern.html" class="nav-link">Pattern</a>
+        <a href="https://github.com/Figsh/xfscss" class="nav-link">GitHub</a>
+        <a href="https://www.npmjs.com/package/fscss" class="nav-link">NPM</a>
+      </div>
+      <div class="nav-toggle" id="nav-toggle">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>FSCSS Utilities</h1>
+      <p class="lead">hex() palettes, uri() SVG data URIs, fallback chains, and array-friendly generators</p>
+      <p>Available from <strong>FSCSS 1.2.7+</strong>. Compile-time only — output is plain CSS.</p>
+    </div>
+  </section>
+
+  <main class="main-content">
+
+    <section class="section">
+      <div class="card glow-card">
+        <div class="card-header">
+          <h2>What shipped in 1.2.7?</h2>
+          <span class="recommended-badge"><i class="fas fa-bolt"></i> 1.2.7+</span>
+        </div>
+        <div class="card-body">
+          <p>These utilities generate values at compile time. Use them in declarations, inside <code>@arr</code>, or with <code>inline()</code> loops.</p>
+          <div class="feature-highlights">
+            <div class="feature-highlight">
+              <div class="feature-icon"><i class="fas fa-palette"></i></div>
+              <h4>hex()</h4>
+              <p>Color ranges → comma lists or arrays</p>
+            </div>
+            <div class="feature-highlight">
+              <div class="feature-icon"><i class="fas fa-vector-square"></i></div>
+              <h4>uri()</h4>
+              <p>Inline SVG → safe data:image URIs</p>
+            </div>
+            <div class="feature-highlight">
+              <div class="feature-icon"><i class="fas fa-code-branch"></i></div>
+              <h4>Fallbacks</h4>
+              <p><code>$/a || $/b || literal</code> chains fixed</p>
+            </div>
+            <div class="feature-highlight">
+              <div class="feature-icon"><i class="fas fa-quote-left"></i></div>
+              <h4>Backticks</h4>
+              <p><code>str()</code> and <code>exec()</code> accept <code>`...`</code></p>
+            </div>
+          </div>
+          <div class="alert note">
+            <i class="fas fa-download"></i>
+            <div>
+              <strong>Install:</strong> <code>npm install fscss@1.2.7</code> ·
+              CDN: <code>https://cdn.jsdelivr.net/npm/fscss@1.2.7/runtime.min.js</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- hex() -->
+    <section class="section">
+      <h2>hex() — color ranges</h2>
+      <div class="card">
+        <div class="card-body">
+          <p><code>hex(start - end, count)</code> builds <code>count</code> six-digit uppercase hex colors from a numeric range. Numbers drive hue; wide ranges sweep more hues, narrow ranges stay tonal.</p>
+
+          <table class="benefits-table" style="width:100%; border-collapse:collapse; margin:1rem 0;">
+            <thead>
+              <tr style="background:#1e293b;color:#fff;">
+                <th style="padding:0.75rem;text-align:left;">Form</th>
+                <th style="padding:0.75rem;text-align:left;">Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #334155;">
+                <td style="padding:0.75rem;"><code>hex(start - end, count)</code></td>
+                <td style="padding:0.75rem;">Even steps (default). Same range → same colors</td>
+              </tr>
+              <tr style="border-bottom:1px solid #334155;">
+                <td style="padding:0.75rem;"><code>hex(start - end, count, even)</code></td>
+                <td style="padding:0.75rem;">Explicit uniform steps</td>
+              </tr>
+              <tr style="border-bottom:1px solid #334155;">
+                <td style="padding:0.75rem;"><code>hex(start - end, count, jitter)</code></td>
+                <td style="padding:0.75rem;">Uneven steps + light S/L drift; still repeatable</td>
+              </tr>
+              <tr>
+                <td style="padding:0.75rem;"><code>hex(start - end, count, random)</code></td>
+                <td style="padding:0.75rem;">Like jitter, different every compile</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>Separator can be <code>-</code> or a space. Start/end can be in any order. Negatives work.</p>
+
+          <h3 style="margin-top:1.5rem;">Direct in a declaration</h3>
+          <div class="code-container">
+            <div class="code-header">
+              <span>gradient.fscss</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <pre class="fscss"><code>.hero {
+  bg: linear-gradient(to left, hex(100 - 150, 8));
+}
+
+.palette {
+  --even: hex(150 - 200, 6);
+  --jitter: hex(220 - 300, 6, jitter);
+  --random: hex(300 67, 10, random);
+  --negative: hex(-40 - -10, 6);
+}</code></pre>
+          </div>
+          <p><code>hex(...)</code> expands to a <strong>comma-separated list</strong> of hex colors — ideal for <code>linear-gradient()</code> stops and custom properties.</p>
+
+          <h3 style="margin-top:1.5rem;">Into an array</h3>
+          <div class="code-container">
+            <div class="code-header">
+              <span>array-hex.fscss</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <pre class="fscss"><code>@arr colors[hex(200 - 250, 10)]
+
+/* methods */
+/* @arr.colors!.list */
+/* @arr.colors!.reverse */
+/* @arr.colors!.length */
+
+.swatch-@arr.colors[] {
+  bg: @arr.colors[];
+}
+
+.primary {
+  bg: @arr.colors[1];
+}
+
+.gradient {
+  bg: linear-gradient(90deg, @arr.colors!.list);
+}</code></pre>
+          </div>
+          <p>After <code>@arr colors[hex(...)]</code>, treat it like any other array: index with <code>[n]</code>, loop with <code>[]</code>, or use method mode <code>!</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- uri() -->
+    <section class="section">
+      <h2>uri() — SVG data URIs</h2>
+      <div class="card">
+        <div class="card-body">
+          <p><code>uri(...)</code> turns an inline SVG into a safe <code>data:image/svg+xml</code> value for <code>url()</code>, <code>mask-image</code>, or <code>background-image</code>.</p>
+
+          <ul>
+            <li>Accepts <strong>backticks</strong>, double quotes, or single quotes around the SVG</li>
+            <li>Adds <code>xmlns</code> if missing</li>
+            <li>Collapses whitespace; encodes only characters that break CSS data URIs</li>
+            <li>Non-ASCII → UTF-8 percent escapes</li>
+            <li>Variables inside the SVG are resolved before encoding</li>
+          </ul>
+
+          <h3 style="margin-top:1.5rem;">Basic</h3>
+          <div class="code-container">
+            <div class="code-header">
+              <span>icon.fscss</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <pre class="fscss"><code>.icon {
+  size: 100px;
+  background-image: url("uri(`&lt;svg viewBox="0 0 100 100"&gt;
+    &lt;circle cx="50" cy="50" r="40" fill="#0af"/&gt;
+  &lt;/svg&gt;`)");
+}</code></pre>
+          </div>
+
+          <div class="code-container">
+            <div class="code-header"><span>Compiled (shape)</span></div>
+            <pre class="compiled"><code>.icon {
+  width: 100px;
+  height: 100px;
+  background-image: url("data:image/svg+xml,%3Csvg ...");
+}</code></pre>
+          </div>
+
+          <h3 style="margin-top:1.5rem;">Quotes</h3>
+          <p>All three are valid:</p>
+          <div class="code-container">
+            <pre><code>uri(`&lt;svg...&gt;&lt;/svg&gt;`)
+uri("&lt;svg...&gt;&lt;/svg&gt;")
+uri('&lt;svg...&gt;&lt;/svg&gt;')</code></pre>
+          </div>
+
+          <h3 style="margin-top:1.5rem;">Variables or array inside SVG </h3>
+          <div class="code-container">
+            <div class="code-header">
+              <span>themed-icon.fscss</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <pre class="fscss"><code>$accent: #0BCEAE;
+
+.badge {
+  size: 48px;
+  background-image: url("uri(`&lt;svg viewBox="0 0 24 24"&gt;
+    &lt;circle cx="12" cy="12" r="10" fill="$accent"/&gt;
+  &lt;/svg&gt;`)");
+}</code></pre>
+          </div>
+          <p>FSCSS resolves <code>$accent</code> (and similar) before building the data URI.</p>
+
+          <h3 style="margin-top:1.5rem;">Loop + inline() → many URIs</h3>
+          <div class="code-container">
+            <div class="code-header">
+              <span>loop-uri.fscss</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <pre class="fscss"><code>@arr hues[hex(180 - 240, 4)]
+
+/* Conceptual pattern: expand stops or icon variants per array item */
+.stops {
+  /* use array methods / loops with uri fragments as needed */
+  bg: linear-gradient(90deg, @arr.hues!.list);
+}
+
+/* inline() helps inject generated fragments without extra braces */
+.icon-row {
+  /* pair @arr loops with uri('...@arr.item...') where the design needs per-item SVG */
+}</code></pre>
+          </div>
+          <p>You can nest <code>uri('...@arr.name[]...')</code> inside <code>inline(` ... @arr.name[]{ ... } `)</code> when generating repeated SVG variants. Prefer simple cases first; keep viewBox (or width/height) on every SVG.</p>
+
+          <div class="alert note" style="margin-top:1rem;">
+            <i class="fas fa-lightbulb"></i>
+            <div>
+              <strong>Tips:</strong> Always set <code>viewBox</code> (default SVG size is 300×150). For <code>mask-image</code>, only alpha matters — set a solid <code>background</code> on the element, and use <code>mask-size: contain</code> + <code>mask-repeat: no-repeat</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Arrays recap with 1.2.7 -->
+    <section class="section">
+      <h2>Arrays with generated values</h2>
+      <div class="card">
+        <div class="card-body">
+          <p>Once values are in an <code>@arr</code>, standard array features apply (methods since 1.1.14+, derived arrays 1.2.3+).</p>
+          <div class="code-container">
+            <div class="code-header">
+              <span>arrays.fscss</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <pre class="fscss"><code>@arr colors[hex(200 - 250, 10)]
+
+/* method mode */
+/* list  → comma-separated */
+/* reverse, length, join, prefix, ... All of fscss array methods */
+
+.box {
+  bg: linear-gradient(to right, @arr.colors!.list);
+}
+
+empty{ /*preserve */ } 
+
+.item-@arr.colors[] {
+  border-color: @arr.colors[];
+}
+
+.first {
+  color: @arr.colors[1];
+}</code></pre>
+          </div>
+          <p>Related: <a href="arrays.html">Arrays guide</a> · methods return strings (no chaining — derive a new <code>@arr</code> first).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fallbacks -->
+    <section class="section">
+      <h2>Variable fallbacks (improved)</h2>
+      <div class="card">
+        <div class="card-body">
+          <p>Fallback chains use <code>$/name || next</code>. First defined variable wins; otherwise the first literal. Each property is emitted <strong>once</strong> — no duplicate declarations, no raw <code>$/missing</code> in output.</p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>fallback.fscss</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+              <button class="toggle-btn">See Compiled</button>
+            </div>
+            <pre class="fscss"><code>$brand: #0af;
+$accent: $/missing || $/brand;
+
+.btn {
+  color: $/brand || red;
+  bg: $/missing || $/brand || black;
+  border-color: $/nope || $/nada || gray !important;
+  width: calc($/gap || 4px + 2px);
+}</code></pre>
+            <pre class="compiled hidden"><code>$accent: #0af;
+
+.btn {
+  color: #0af;
+  background: #0af;
+  border-color: gray !important;
+  width: calc(4px + 2px);
+}</code></pre>
+          </div>
+
+          <ul>
+            <li>Works in declarations too: <code>$accent: $/missing || $/brand;</code></li>
+            <li><code>!important</code> stays on the winning value</li>
+            <li>Block-scoped variables are checked before globals</li>
+            <li>Required <code>$/name!</code> should not use a fallback (compiler warns)</li>
+            <li>If every variable is undefined and there is no literal, the name can remain for CSS custom property emission</li>
+            <li>Prefer multi-line rules for fallback processing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Backticks str / exec -->
+    <section class="section">
+      <h2>Backticks in str() and exec()</h2>
+      <div class="card">
+        <div class="card-body">
+          <p>From <strong>1.2.7</strong>, <code>str()</code> and <code>exec()</code> accept backtick-wrapped content, so nested quotes stay readable.</p>
+          <div class="code-container">
+            <div class="code-header">
+              <span>backticks.fscss</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <pre class="fscss"><code>str(label, `He said "hello" and 'goodbye'`)
+
+exec(_log, `palette length ok`)
+exec(_log, "@arr.colors!.length")</code></pre>
+          </div>
+          <p>Same idea as <code>uri(`...`)</code>: pick the quote style that least fights the content inside.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick reference -->
+    <section class="section">
+      <h2>Quick reference</h2>
+      <div class="card">
+        <div class="card-body">
+          <table class="benefits-table" style="width:100%; border-collapse:collapse;">
+            <thead>
+              <tr style="background:#1e293b;color:#fff;">
+                <th style="padding:0.75rem;text-align:left;">Utility</th>
+                <th style="padding:0.75rem;text-align:left;">Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #334155;">
+                <td style="padding:0.75rem;"><code>hex(a - b, n[, mode])</code></td>
+                <td style="padding:0.75rem;">Comma list of hex colors; mode: even · jitter · random</td>
+              </tr>
+              <tr style="border-bottom:1px solid #334155;">
+                <td style="padding:0.75rem;"><code>@arr x[hex(...)]</code></td>
+                <td style="padding:0.75rem;">Store generated colors as an array</td>
+              </tr>
+              <tr style="border-bottom:1px solid #334155;">
+                <td style="padding:0.75rem;"><code>uri(`&lt;svg&gt;`)</code></td>
+                <td style="padding:0.75rem;">SVG → data URI (also <code>"</code> / <code>'</code>)</td>
+              </tr>
+              <tr style="border-bottom:1px solid #334155;">
+                <td style="padding:0.75rem;"><code>$/a || $/b || lit</code></td>
+                <td style="padding:0.75rem;">Fallback chain; one emitted value</td>
+              </tr>
+              <tr>
+                <td style="padding:0.75rem;"><code>str</code> / <code>exec</code> + backticks</td>
+                <td style="padding:0.75rem;">Nested quotes without escaping pain</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Notes</h2>
+      <div class="card">
+        <div class="card-body">
+          <ul>
+            <li>Requires <strong>FSCSS 1.2.7+</strong> for this page’s utilities as described.</li>
+            <li>Prefer CLI compile for production; runtime is fine for prototyping.</li>
+            <li>Shorthands (1.2.5+) compose freely with these utilities — e.g. <code>bg: linear-gradient(..., hex(...))</code>.</li>
+            <li>Array method details: <a href="arrays.html">/arrays</a> · property sugar: <a href="shorthands.html">/shorthands</a></li>
+          </ul>
+          <div class="alert note">
+            <i class="fas fa-book"></i>
+            <div>
+              Related: <a href="shorthands">Shorthands</a> · <a href="arrays">Arrays</a> · <a href="define">@define</a> · <a href="docs">Docs</a> · <a href="https://fscss.devtem.org/ide">IDE</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="footer-logo">
+          <div class="logo-icon"><i class="fas fa-code"></i></div>
+          <span>FSCSS</span>
+        </div>
+        <p>Simplify your CSS workflow with powerful shorthand syntax</p>
+      </div>
+      <div class="footer-section">
+        <h4>Core Features</h4>
+        <ul class="footer-links">
+          <li><a href="variables">Variables</a></li>
+          <li><a href="arrays">Arrays</a></li>
+          <li><a href="define">Define</a></li>
+          <li><a href="shorthands">Shorthands</a></li>
+          <li><a href="utilities">Utilities</a></li>
+          <li><a href="pattern">Pattern</a></li>
+          <li><a href="import">Import</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="docs">Documentation</a></li>
+          <li><a href="https://github.com/Figsh/xfscss">GitHub</a></li>
+          <li><a href="https://www.npmjs.com/package/fscss">NPM</a></li>
+          <li><a href="https://hub.devtem.org">Hub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 FSCSS. MIT License.</p>
+    </div>
+  </footer>
+
+  <button class="scroll-btn"><i class="fas fa-arrow-up"></i></button>
+  <script src="/assets/scripts/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      document.querySelectorAll('.copy-btn').forEach(button => {
+        button.addEventListener('click', function() {
+          const container = this.closest('.code-container');
+          const pre = container.querySelector('pre:not(.compiled.hidden)') || container.querySelector('pre');
+          navigator.clipboard.writeText(pre.textContent).then(() => {
+            const original = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            setTimeout(() => { this.innerHTML = original; }, 2000);
+          });
+        });
+      });
+      document.querySelectorAll('.toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const container = btn.closest('.code-container');
+          const fscss = container.querySelector('.fscss');
+          const compiled = container.querySelector('.compiled');
+          if (fscss && compiled) {
+            fscss.classList.toggle('hidden');
+            compiled.classList.toggle('hidden');
+            btn.textContent = fscss.classList.contains('hidden') ? 'See FSCSS' : 'See Compiled';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
