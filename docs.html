@@ -65,7 +65,7 @@
     "operatingSystem": "All",
     "description": "FSCSS (Figured Shorthand Cascading Style Sheets) is a lightweight CSS preprocessor designed to simplify and accelerate frontend styling workflows.",
     "url": "https://fscss.devtem.org",
-    "version": "1.2.6",
+    "version": "1.2.7",
     "author": {
       "@type": "Organization",
       "name": "Figsh"
@@ -97,7 +97,7 @@
         "url": "https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png"
       }
     },
-    "dateModified": "2026-09-30",
+    "dateModified": "2026-12-21",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https://fscss.devtem.org/docs"
@@ -230,6 +230,8 @@
 
     <h3><i class="fas fa-calculator"></i> Utility Functions</h3>
     <ul>
+      <li><a href="#hex"><i class="fas fa-palette"></i> hex()</a></li>
+<li><a href="#uri"><i class="fas fa-link"></i> uri()</a></li>
       <li><a href="#num"><i class="fas fa-square-root-alt"></i> num()</a></li>
       <li><a href="#count"><i class="fas fa-sort-numeric-up"></i> count()</a></li>
       <li><a href="#length"><i class="fas fa-ruler"></i> length()</a></li>
@@ -302,13 +304,13 @@ fscss input.fscss output.css</code></pre>
       <p>Load FSCSS directly in an HTML file for prototyping. From v1.2.0 onward there are two entry points: <code>runtime.js</code>, which auto-scans and compiles FSCSS in the browser, and <code>esm.js</code>, a module build for manual/tooling use that never auto-runs. Browser compilation is not recommended for production; compile ahead of time with the CLI instead.</p>
       <div class="code-container">
         <div class="code-header"><span>html</span><button class="copy-btn">Copy</button></div>
-        <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/fscss@1.2.6/runtime.min.js" defer&gt;&lt;/script&gt;
+        <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/fscss@1.2.7/runtime.min.js" defer&gt;&lt;/script&gt;
 &lt;link type="text/fscss" href="style.fscss"&gt;</code></pre>
       </div>
       <strong>Or internal</strong>: (don't do <code>type="text/fscss"</code>) just write it directly to normal style elements.
     <div class="code-container">
       <div class="code-header"><span>html</span><button class="copy-btn">Copy</button></div>
-      <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/fscss@1.2.6/runtime.min.js" defer&gt;&lt;/script&gt;
+      <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/fscss@1.2.7/runtime.min.js" defer&gt;&lt;/script&gt;
 &lt;style&gt;
 /* here */
 &lt;/style&gt;</code></pre>
@@ -439,6 +441,28 @@ str(cardHover, "
   transition: transform 0.3s ease;
 }</code></pre>
       </div>
+      
+      <h3>Fallback Chains</h3>
+<p><code>$/var || fallback</code> uses the fallback when the variable is not defined. Chains read left to right: the first defined variable wins, otherwise the first literal. Each property is emitted once, so no duplicate declarations and no raw <code>$/missing</code> in the output.</p>
+<div class="code-container">
+  <div class="code-header"><span>fscss</span><button class="copy-btn">Copy</button><button class="toggle-btn">See CSS</button></div>
+  <pre class="fscss"><code>$brand: #0af;
+$accent: $/missing || $/brand;
+
+.btn {
+  color: $/brand || red;
+  background: $/missing || $/brand || black;
+  border-color: $/nope || $/nada || gray !important;
+  width: calc($/gap || 4px + 2px);
+}</code></pre>
+  <pre class="compiled hidden"><code>.btn {
+  color: #0af;
+  background: #0af;
+  border-color: gray !important;
+  width: calc(4px + 2px);
+}</code></pre>
+</div>
+<p>Works in declarations too, keeps <code>!important</code> on the winner, and checks block-scoped variables before global ones. A required variable (<code>$/name!</code>) with a fallback logs a warning. Rules written on a single line are not processed yet.</p>
     </section>
 
     <!-- Define -->
@@ -1412,6 +1436,49 @@ exec(_warn, 'deprecated variable name')</code></pre>
       </div>
     </section>
     
+    <section id="hex" class="section">
+  <h2><i class="fas fa-palette"></i> hex()</h2>
+  <p><code>hex(start - end, count, mode)</code> generates <code>count</code> 6-digit hex colors from a numeric range. The numbers drive the hue, so every range gets its own palette. A wide range sweeps more hues, a narrow one gives a tonal palette. Negative numbers work, the separator can be <code>-</code> or a space, and start/end can be in any order.</p>
+  <table class="benefits-table" style="width:100%; border-collapse:collapse;">
+    <thead><tr style="background:#1e293b;color:#fff;"><th style="padding:0.6rem;text-align:left;">Mode</th><th style="padding:0.6rem;text-align:left;">Behavior</th></tr></thead>
+    <tbody>
+      <tr style="border-bottom:1px solid #334155;"><td style="padding:0.55rem;"><code>even</code></td><td style="padding:0.55rem;">Smooth uniform steps (default). Same range, same colors</td></tr>
+      <tr style="border-bottom:1px solid #334155;"><td style="padding:0.55rem;"><code>jitter</code></td><td style="padding:0.55rem;">Uneven steps with slight saturation and lightness drift. Repeatable</td></tr>
+      <tr><td style="padding:0.55rem;"><code>random</code></td><td style="padding:0.55rem;">Like jitter, but different on every compile</td></tr>
+    </tbody>
+  </table>
+  <div class="code-container">
+    <div class="code-header"><span>fscss</span><button class="copy-btn">Copy</button></div>
+    <pre><code>.palette {
+  --even: hex(150 - 200, 6);
+  --jitter: hex(220 - 300, 6, jitter);
+  --random: hex(300 67, 10, random);
+  --negative: hex(-40 - -10, 6);
+}</code></pre>
+  </div>
+</section>
+
+<section id="uri" class="section">
+  <h2><i class="fas fa-link"></i> uri()</h2>
+  <p><code>uri(`&lt;svg&gt;...&lt;/svg&gt;`)</code> converts inline SVG into a safe <code>data:image/svg+xml</code> URI. It accepts backticks, double quotes, or single quotes, adds <code>xmlns</code> if missing, collapses whitespace, and encodes only what breaks CSS data URIs, so the output stays readable.</p>
+  <div class="code-container">
+    <div class="code-header"><span>fscss</span><button class="copy-btn">Copy</button><button class="toggle-btn">See CSS</button></div>
+    <pre class="fscss"><code>.icon {
+  width: 100px;
+  height: 100px;
+  background-image: url("uri(`&lt;svg viewBox="0 0 100 100"&gt;
+    &lt;circle cx="50" cy="50" r="40" fill="#0af"/&gt;
+  &lt;/svg&gt;`)");
+}</code></pre>
+    <pre class="compiled hidden"><code>.icon {
+  width: 100px;
+  height: 100px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox=%220 0 100 100%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%230af%22/%3E%3C/svg%3E");
+}</code></pre>
+  </div>
+  <p>Always add a <code>viewBox</code> (or width and height), or the SVG renders at 300x150. With <code>mask-image</code> only alpha matters, so colors are ignored. Give the element a <code>background</code> and add <code>mask-size: contain; mask-repeat: no-repeat;</code>.</p>
+</section>
+
     <!-- File Structure -->
     <section id="fscss-files" class="section">
       <h2><i class="fas fa-folder-open"></i> File Structure Overview</h2>
@@ -1454,7 +1521,7 @@ exec(_warn, 'deprecated variable name')</code></pre>
     </section>
 
     <div class="footer">
-      <p>FSCSS v1.2.6 | MIT License</p>
+      <p>FSCSS v1.2.7 | MIT License</p>
     </div>
   </main>
 <footer>
@@ -1531,3 +1598,4 @@ exec(_warn, 'deprecated variable name')</code></pre>
   <script src="/assets/scripts/main.js"></script>
 </body>
 </html>
+
