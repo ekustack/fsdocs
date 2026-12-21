@@ -111,6 +111,7 @@
         <a href="docs" class="nav-link">Documentation</a>
         <a href="examples" class="nav-link">Examples</a>
         <a href="shorthands" class="nav-link">Shorthands</a>
+        <a href="utilities" class="nav-link">Utilities </a>
         <a href="/ide" class="nav-link">IDE</a>
         <a href="libraries" class="nav-link">Libraries</a>
         <a href="https://github.com/fscss-ttr/FSCSS" class="nav-link">GitHub</a>
@@ -150,6 +151,7 @@
           <ul class="sidebar-links">
             <li><a href="/shorthands" class="sidebar-link">Shorthands</a></li>
             <li><a href="/variables" class="sidebar-link">Variables & Stores</a></li>
+            <li><a href="/utilities" class="sidebar-link">hex / uri / utilities </a></li>
             <li><a href="/event" class="sidebar-link">Event Functions</a></li>
             <li><a href="/modular-system" class="sidebar-link">Modular System</a></li>
             <li><a href="/define" class="sidebar-link">(@define) Reusable blocks</a></li>
@@ -459,7 +461,7 @@ $border-radius: 8px;
 
 /* Create a button style */
 .btn {
-  bg: $primary-color;
+  bg: $primary-color || #2353ee;
   color: white;
   px: 12px;
   py: 24px;
@@ -550,7 +552,7 @@ $spacing: 1rem;
 /* Using variables */
 .header {
   bg: $primary-color;
-  fs: $font-size;
+  fs: $font-size || 15px;
   padding: $spacing;
 }</code></pre>
             </div>
