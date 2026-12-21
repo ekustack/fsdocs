@@ -61,7 +61,7 @@
       "programmingLanguage": "CSS",
       "description": "FSCSS is a lightweight CSS preprocessor that simplifies styling through shorthand syntax and modern workflow utilities.",
       "url": "https://fscss.devtem.org/",
-      "version": "1.2.6",
+      "version": "1.2.7",
       "inLanguage": "en-US",
       "image": "https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png",
       "creator": {
@@ -103,7 +103,7 @@
          <div class="logo-icn">
    <span class="f"><img src="/assets/images/fscss.png" width="45" height="45" alt="FSCSS icon" /></span>
  </div>
-        <span>FSCSS v1.2.6</span>
+        <span>FSCSS v1.2.7</span>
       </div>
       
       <div class="nav-menu" id="nav-menu">
@@ -330,13 +330,13 @@ fscss input.fscss output.css</code></pre>
                 <div class="feature-icon"><i class="fas fa-globe"></i></div>
                 <h4>runtime.min.js</h4>
                 <p>Auto-scan the page; compile <code>&lt;style&gt;</code> / <code>&lt;link type="text/fscss" href="..."</code> links / inline elements style="...". Prototyping.</p>
-                <pre style="margin-top:8px;font-size:12px"><code>&lt;script src="https://cdn.jsdelivr.net/npm/fscss@1.2.6/runtime.min.js" defer&gt;&lt;/script&gt;</code></pre>
+                <pre style="margin-top:8px;font-size:12px"><code>&lt;script src="https://cdn.jsdelivr.net/npm/fscss@1.2.7/runtime.min.js" defer&gt;&lt;/script&gt;</code></pre>
               </div>
               <div class="feature-item">
                 <div class="feature-icon"><i class="fas fa-puzzle-piece"></i></div>
                 <h4>esm.min.js</h4>
                 <p>ESM build — no auto-run. Import, then use exposed APIs.</p>
-                <pre style="margin-top:8px;font-size:12px"><code>import xfscss from "https://cdn.jsdelivr.net/npm/fscss@1.2.6/esm.min.js";
+                <pre style="margin-top:8px;font-size:12px"><code>import xfscss from "https://cdn.jsdelivr.net/npm/fscss@1.2.7/esm.min.js";
                 // const css = await xfscss.process("fscss code");</code></pre>
               </div>
               <div class="feature-item">
@@ -418,7 +418,7 @@ fscss input.fscss output.css</code></pre>
                 <button class="copy-btn"><i class="fas fa-copy"></i></button>
               </div>
               <pre><code>&lt;link type="fscss" href="/style.fscss"&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/fscss@1.2.6/runtime.min.js" async&gt;&lt;/script&gt;</code></pre>
+&lt;script src="https://cdn.jsdelivr.net/npm/fscss@1.2.7/runtime.min.js" async&gt;&lt;/script&gt;</code></pre>
             </div>
 
             <p><strong>esm.js</strong> — for module-based use (e.g. an FSCSS-to-CSS tool, or manipulating styles without auto-running on the page). It never auto-runs and never touches page loading, so call <code>xfscss.reboot()</code> if there is fscss to scan and compile in the main page:</p>
@@ -427,7 +427,7 @@ fscss input.fscss output.css</code></pre>
                 <span>JavaScript</span>
                 <button class="copy-btn"><i class="fas fa-copy"></i></button>
               </div>
-              <pre><code>import xfscss from "https://cdn.jsdelivr.net/npm/fscss@1.2.6/esm.min.js";
+              <pre><code>import xfscss from "https://cdn.jsdelivr.net/npm/fscss@1.2.7/esm.min.js";
 
 xfscss.reboot();</code></pre>
             </div>
