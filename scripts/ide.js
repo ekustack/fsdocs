@@ -150,7 +150,7 @@ const FALLBACK_REMOTES=['https://github.com/fscss-ttr/st-core.fscss','https://gi
 /* ============================================================
    State
    ============================================================ */
-const DEF_SET={theme:'dark',fontSize:14,wrap:true,minimap:false,auto:false,version:'1.2.6',entry:'main.fscss'};
+const DEF_SET={theme:'dark',fontSize:14,wrap:true,minimap:false,auto:false,version:'1.2.7',entry:'main.fscss'};
 const S={
   files:store.get('files',null)||defaultFiles(),
   open:store.get('open',[]),
