@@ -49,6 +49,9 @@ const isF = n => ext(n) === 'fscss' || ext(n) === 'xfscss';
 const isExternal = r => /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(r);
 const enc = s => encodeURIComponent(s).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29');
 const safe = s => String(s).replace(/<\/(style|script)/gi, '<\\/$1');
+/* Host for refs not in the workspace. .invalid never resolves — missing files
+   fail in the browser instead of loading against the IDE origin (srcdoc inherits it). */
+const NOT_FOUND_HOST = '//workspace-file-not-found.invalid/';
 const norm = p => {
   const out = [];
   for (const s of String(p).replace(/\\/g, '/').split('/')) {
@@ -347,7 +350,7 @@ export function createVFS(S) {
     return l.length ? l.filter(isF) : roots();
   };
 
-  function buildPage({ page, css, defaultHtml, bridge, bridgeJs }) {
+  function buildPage({ page, css, defaultHtml, bridge, bridgeJs, notFoundHost = NOT_FOUND_HOST }) {
     const warn = [], from = page || '';
     let html = page && has(page) ? S.files[page] : defaultHtml;
     let linkedC = 0, linkedJ = 0;
@@ -370,8 +373,17 @@ export function createVFS(S) {
     html = html.replace(/<link\b[^>]*>/gi, tag => {
       if (!isStyleLink(tag)) return tag;
       const m = tag.match(/href\s*=\s*(["'])(.*?)\1/i);
-      const f = m && resolve(from, m[2]);
-      if (!f || !CSS_TYPES.includes(ext(f))) return tag;
+      const href = m ? m[2] : '';
+      if (href && isExternal(href)) return tag; // CDN / remote — leave alone
+      const f = href && resolve(from, href);
+      if (!f || !CSS_TYPES.includes(ext(f))) {
+        // Missing local stylesheet — comment out so the host is never hit
+        if (href && !isExternal(href)) {
+          warn.push('missing stylesheet: ' + href);
+          return '<!-- missing stylesheet: ' + href + ' -->';
+        }
+        return tag;
+      }
       linkedC++;
 
       if (isF(f)) {
@@ -391,17 +403,42 @@ export function createVFS(S) {
     });
 
     html = html.replace(/<script\b([^>]*?)\bsrc\s*=\s*(["'])(.*?)\2([^>]*)>\s*<\/script>/gi, (tag, a1, q, src, a2) => {
+      if (isExternal(src)) return tag;
       const f = resolve(from, src);
-      if (!f || ext(f) !== 'js') return tag;
-      linkedJ++;
-      return '<script' + a1 + a2 + '>\n' + safe(moduleSrc(f, [], warn) ?? S.files[f]) + '\n</script>';
+      if (f && ext(f) === 'js') {
+        linkedJ++;
+        return '<script' + a1 + a2 + '>\n' + safe(moduleSrc(f, [], warn) ?? S.files[f]) + '\n</script>';
+      }
+      // Missing local script — do not let the browser request the IDE host
+      if (isPathLike(src) || (src && src.trim() && !isExternal(src))) {
+        warn.push('missing script: ' + src);
+        return '<!-- missing script: ' + src + ' -->';
+      }
+      return tag;
     });
 
     html = html.replace(/(<(?:img|source)\b[^>]*?\bsrc\s*=\s*)(["'])(.*?)\2/gi, (m, a, q, v) => {
+      if (isExternal(v)) return m;
       const f = resolve(from, v);
-      return f && ext(f) === 'svg'
-        ? a + q + 'data:image/svg+xml;charset=utf-8,' + enc(S.files[f]) + q
-        : m;
+      if (f && ext(f) === 'svg') {
+        return a + q + 'data:image/svg+xml;charset=utf-8,' + enc(S.files[f]) + q;
+      }
+      if (f) return m;
+      // Missing local image — empty SVG data URI instead of host-relative 404
+      if (isPathLike(v) || (v && v.trim() && !isExternal(v))) {
+        warn.push('missing asset: ' + v);
+        return a + q + 'data:image/svg+xml,' + enc('<svg xmlns="http://www.w3.org/2000/svg"/>') + q;
+      }
+      return m;
+    });
+
+    /* Known workspace pages → absolute-ish path the preview bridge can intercept.
+       Missing local hrefs stay relative; <base> sends them to notFoundHost. */
+    html = html.replace(/(\bhref\s*=\s*)(["'])(.*?)\2/gi, (m, a, q, v) => {
+      if (!v || isExternal(v) || v.startsWith('data:') || v.startsWith('mailto:') || v.startsWith('tel:') || v.startsWith('javascript:')) return m;
+      const f = resolve(from, v);
+      if (f && ext(f) === 'html') return a + q + '/' + f + q;
+      return m;
     });
 
     const head = (h, add) => /<\/head>/i.test(h) ? h.replace(/<\/head>/i, () => add + '</head>') : add + h;
@@ -446,6 +483,24 @@ export function createVFS(S) {
         : b + html;
     }
 
+    /* Refs not in the workspace: warn once each. <base> sends remaining relative
+       URLs to notFoundHost so they never resolve against the IDE origin (srcdoc). */
+    const missing = new Set();
+    mapRefs(from || 'index.html', page && has(page) ? S.files[page] : (defaultHtml || ''), ref => {
+      const r = String(ref || '').split(/[?#]/)[0].trim();
+      if (r && !isExternal(r) && !resolve(from, r) && !missing.has(r)) {
+        missing.add(r);
+        warn.push('not in workspace: ' + r);
+      }
+      return null;
+    });
+    if (notFoundHost && !/<base\b/i.test(html)) {
+      const bt = '<base href="' + notFoundHost + '">';
+      html = /<head[^>]*>/i.test(html)
+        ? html.replace(/<head[^>]*>/i, m => m + bt)
+        : bt + html;
+    }
+
     return { html, warnings: warn, page };
   }
 
@@ -480,6 +535,8 @@ export function createVFS(S) {
     resolve, norm, pages, isPage, routes, pickPage,
     deps, refsTo, roots, isPartial, bundle, buildPage,
     neededFscss, moveRefs, jsRoots,
-    isPathLike, IMPORT_RE
+    isPathLike, IMPORT_RE, NOT_FOUND_HOST
   };
 }
+
+
