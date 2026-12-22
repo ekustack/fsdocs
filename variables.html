@@ -29,7 +29,7 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png">
   <meta property="og:image:alt" content="FSCSS Variables Documentation">
   <meta property="og:locale" content="en_US">
-  <meta property="og:updated_time" content="2026-02-28T00:00:00Z">
+  <meta property="og:updated_time" content="2026-12-22T00:00:00Z">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
@@ -75,7 +75,7 @@
         "url": "https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png"
       }
     },
-    "dateModified": "2026-02-28",
+    "dateModified": "2026-12-22",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https://fscss.devtem.org/docs/variables"
@@ -84,7 +84,7 @@
       "@type": "SoftwareSourceCode",
       "name": "FSCSS",
       "programmingLanguage": "CSS",
-      "version": "1.1.14"
+      "version": "1.2.7"
     }
   }
   </script>
@@ -199,6 +199,14 @@
               </div>
               <h4>Block Variables</h4>
               <p>Store entire chunks of CSS with <code>str(name, "block")</code></p>
+            </div>
+
+            <div class="feature-highlight">
+              <div class="feature-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <h4>Fallback Variables</h4>
+              <p>Safe defaults with <code>$/name || fallback</code> <small>(1.2.7+)</small></p>
             </div>
           </div>
         </div>
@@ -476,6 +484,78 @@ $small-size: num($base-size! / $multiplier!)px;
       </div>
     </section>
 
+    <!-- Fallback Variables -->
+    <section class="section">
+      <h2>Variable Fallbacks</h2>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Safe Defaults and Fallback Chains</h3>
+          <span class="variable-badge variable-badge-accent">v1.2.7+</span>
+        </div>
+        <div class="card-body">
+          <p>Add <code>|| fallback</code> after a variable to supply a default when that variable is not defined. Chains are read left to right: the first defined variable wins, otherwise the first literal value is used. Each property is emitted exactly once, so there are no duplicate declarations and no raw <code>$/missing</code> left in your CSS.</p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>FSCSS</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+              <button class="toggle-btn">See CSS</button>
+            </div>
+            <pre class="fscss"><code>$brand: #0af;
+
+/* fallbacks work in declarations too */
+$accent: $/missing || $/brand;
+
+.btn {
+  color: $/brand || red;
+  background: $/missing || $/brand || black;
+  border-color: $/nope || $/nada || gray !important;
+  padding: $/gap || 1rem;
+  width: calc($/gap || 4px + 2px);
+}
+
+.card {
+  /* block-scoped variables are checked before global ones */
+  $brand: tomato;
+  background: $/brand || blue;
+}</code></pre>
+
+            <pre class="compiled hidden"><code>$brand: #0af;
+$accent: #0af;
+
+.btn {
+  color: #0af;
+  background: #0af;
+  border-color: gray !important;
+  padding: 1rem;
+  width: calc(4px + 2px);
+}
+
+.card {
+  background: tomato;
+}</code></pre>
+          </div>
+
+          <div class="example-output">
+            <div class="demo-box" style="background: #0af; color: white; padding: 1rem; border-radius: 6px;">
+              <code style="color:white;">$/brand || red</code> resolves to #0af
+            </div>
+          </div>
+
+          <h4>Rules</h4>
+          <ul>
+            <li>The first defined variable in the chain wins, otherwise the first literal is used</li>
+            <li><code>!important</code> is kept on whichever value wins</li>
+            <li>Block-scoped variables are checked before global ones</li>
+            <li>A required variable (<code>$/name!</code>) should not have a fallback, a warning is logged</li>
+            <li>If every variable in a chain is undefined and there is no literal, the first one is left as is</li>
+            <li>Rules written on a single line (<code>.a { color: $/x || red; }</code>) are not processed yet</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- CSS Custom Properties -->
     <section class="section">
       <h2>CSS Custom Properties Output</h2>
@@ -608,6 +688,12 @@ $spacing: 1rem;
                 <td>CSS cascade</td>
                 <td>Runtime theming, JavaScript integration</td>
               </tr>
+              <tr>
+                <td><strong>Fallback Variables</strong></td>
+                <td><code>$/name || fallback</code></td>
+                <td>Same as the variable</td>
+                <td>Safe defaults for optional or themeable values (1.2.7+)</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -661,6 +747,7 @@ $spacing: 1rem;
                 <li>Use CSS custom properties for runtime theming</li>
                 <li>Create design token systems with consistent naming</li>
                 <li>Document your variables with comments</li>
+                <li>Use <code>$/token || default</code> for optional theme values, and avoid fallbacks on required (<code>!</code>) variables</li>
               </ul>
             </div>
           </div>
@@ -705,13 +792,10 @@ $spacing: 1rem;
     </div>
     
     <div class="footer-bottom">
-      <p>&copy; 2025 FSCSS. Made with ❤️ for Web developers. MIT License.</p>
+      <p>&copy; 2026 FSCSS. Made with ❤️ for Web developers. MIT License.</p>
     </div>
   </footer>
 
-  <!-- Scroll to top button -->
-  <button class="scroll-btn"><i class="fas fa-arrow-up"></i></button>
-  
   <script src="/assets/scripts/main.js"></script>
 </body>
 </html>
