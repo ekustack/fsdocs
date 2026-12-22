@@ -3,96 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://fscss.devtem.org/updates/variable-fallback-operator.html">
-  
-  <!-- Primary Title -->
-  <title>FSCSS v1.1.13+ – Variable Fallback Operator ($/variable || fallback) | New Feature Documentation</title>
-  
-  <!-- Primary Meta Tags -->
-  <meta name="description" content="Learn about the new variable fallback operator in FSCSS v1.1.13+. Use $/variable || fallback syntax for resilient CSS variables with automatic fallback values. Complete guide with examples.">
-  <meta name="keywords" content="FSCSS v1.1.14, FSCSS update, CSS variable fallback, CSS custom properties, FSCSS operator, CSS preprocessor feature, variable fallback operator, FSCSS documentation">
-  
-  <!-- Robots & Favicon -->
-  <meta name="robots" content="index, follow">
-  <link rel="icon" href="//raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png" type="image/png">
-  <meta name="theme-color" content="#1a73e8">
-  
-  <!-- Stylesheets & Fonts -->
-  <link rel="stylesheet" href="/assets/styles/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="//fscss.devtem.org/styles/highlight.css">
-  <!-- Scripts -->
-  <script src="//fscss.devtem.org/scripts/highlight.js" defer></script>
 
-  <!-- Open Graph / Facebook -->
-  <meta property="og:title" content="FSCSS v1.1.13+ – New Variable Fallback Operator">
-  <meta property="og:description" content="Documentation: new variable fallback operator in FSCSS — $/variable || fallback. Write more resilient CSS with automatic fallback values.">
+  <!-- Canonical -->
+  <link rel="canonical" href="https://fscss.devtem.org/variable-fullback-operator">
+
+  <!-- Primary Title -->
+  <title>FSCSS Variable Fallback Operator – $/var || fallback Guide</title>
+
+  <!-- Primary SEO -->
+  <meta name="description" content="Learn the FSCSS variable fallback operator. Use $/var || fallback and fallback chains to supply safe defaults for undefined variables. Available in FSCSS 1.2.7+.">
+
+  <meta name="keywords" content="FSCSS fallback operator, FSCSS variable fallback, $/var || fallback, fallback chain, CSS preprocessor default values, FSCSS 1.2.7, FSCSS variables">
+
+  <meta name="author" content="Figsh">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  <meta name="theme-color" content="#111827">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="FSCSS Variable Fallback Operator">
+  <meta property="og:description" content="Safe defaults and fallback chains for FSCSS variables with the || operator.">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://fscss.onrender.com/updates/variable-fallback-operator.html">
-  <meta property="og:image" content="https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png">
-  <meta property="og:image:alt" content="FSCSS Logo - Variable Fallback Operator Feature">
+  <meta property="og:url" content="https://fscss.devtem.org/variable-fullback-operator">
   <meta property="og:site_name" content="FSCSS Docs">
+  <meta property="og:image" content="https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png">
+  <meta property="og:image:alt" content="FSCSS Variable Fallback Operator">
   <meta property="og:locale" content="en_US">
-  <meta property="og:updated_time" content="2026-02-28T00:00:00Z">
-  
+  <meta property="og:updated_time" content="2026-12-22T00:00:00Z">
+
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@fscss_ttr">
   <meta name="twitter:creator" content="@MrFigsh">
-  <meta name="twitter:title" content="FSCSS v1.1.13+ – Variable Fallback Operator">
-  <meta name="twitter:description" content="New in FSCSS: Use $/variable || fallback for resilient CSS variables with automatic fallbacks. Full documentation inside.">
+  <meta name="twitter:title" content="FSCSS Variable Fallback Operator">
+  <meta name="twitter:description" content="Use $/var || fallback to give FSCSS variables safe defaults.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png">
-  
-  <!-- Article Specific Meta -->
-  <meta property="article:published_time" content="2026-02-27T00:00:00Z">
-  <meta property="article:modified_time" content="2026-02-28T00:00:00Z">
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png" type="image/png">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/styles/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="//fscss.devtem.org/styles/highlight.css">
+  <!-- Scripts -->
+  <script src="//fscss.devtem.org/scripts/highlight.js" defer></script>
+
+  <!-- Article Meta -->
   <meta property="article:section" content="Documentation">
-  <meta property="article:tag" content="FSCSS v1.1.13">
-  <meta property="article:tag" content="CSS Variables">
-  <meta property="article:tag" content="New Features">
-  
-  <!-- Schema.org Markup for Article/Feature Documentation -->
+  <meta property="article:tag" content="FSCSS Variables">
+  <meta property="article:tag" content="Fallback Operator">
+  <meta property="article:tag" content="CSS Preprocessor">
+
+  <!-- Structured Data: TechArticle -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "FSCSS v1.1.13+ – Variable Fallback Operator",
-    "description": "Complete documentation for the new variable fallback operator in FSCSS. Learn how to use $/variable || fallback syntax for resilient CSS variables with automatic fallback values.",
+    "headline": "FSCSS Variable Fallback Operator",
+    "description": "Documentation for the FSCSS $/var || fallback operator and fallback chains.",
     "author": {
       "@type": "Organization",
-      "name": "FSCSS Team",
-      "url": "https://fscss.devtem.org"
+      "name": "Figsh"
     },
     "publisher": {
       "@type": "Organization",
       "name": "DevTemple",
-      "url": "https://devtem.org",
       "logo": {
         "@type": "ImageObject",
         "url": "https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png"
       }
     },
-    "datePublished": "2026-02-27",
-    "dateModified": "2026-02-28",
-    "image": "https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png",
+    "dateModified": "2026-12-22",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://fscss.devtem.org/updates/variable-fallback-operator.html"
+      "@id": "https://fscss.devtem.org/variable-fullback-operator"
     },
     "about": {
       "@type": "SoftwareSourceCode",
       "name": "FSCSS",
-      "version": "1.1.13",
       "programmingLanguage": "CSS",
-      "description": "CSS preprocessor with variable fallback operator feature"
-    },
-    "keywords": "FSCSS v1.1.13, variable fallback operator, CSS preprocessor, CSS variables"
+      "version": "1.2.7"
+    }
   }
   </script>
-  
+
   <!-- Breadcrumb Schema -->
   <script type="application/ld+json">
   {
@@ -108,51 +104,40 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Updates",
-        "item": "https://fscss.devtem.org/"
+        "name": "Variables",
+        "item": "https://fscss.devtem.org/variables"
       },
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "Variable Fallback Operator v1.1.13+",
-        "item": "https://fscss.devtem.org/updates/variable-fallback-operator.html"
+        "name": "Fallback Operator",
+        "item": "https://fscss.devtem.org/variable-fullback-operator"
       }
     ]
   }
   </script>
-  
-  <!-- Inline Styles -->
-  <style>
-    .required-badge {
-      background: rgba(239, 68, 68, 0.1);
-      color: #ef4444;
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
-      border-radius: 9999px;
-      font-size: 0.875rem;
-      font-weight: 600;
-    }
-  </style>
 </head>
 <body>
-  <!-- Navigation (identical structure) -->
+  <!-- Navigation -->
   <nav class="navbar">
     <div class="nav-container">
       <div class="nav-logo">
-        <div class="logo-icon">
-          <i class="fas fa-code"></i>
+        <div class="logo-icn">
+          <span class="f"><img src="/assets/images/fscss.png" width="45" height="45" alt="FSCSS icon" /></span>
         </div>
         <span>FSCSS</span>
       </div>
-      
+
       <div class="nav-menu" id="nav-menu">
         <a href="index.html" class="nav-link">Home</a>
         <a href="docs.html" class="nav-link">Documentation</a>
-        <a href="examples.html" class="nav-link active">Examples</a>
+        <a href="variables.html" class="nav-link">Variables</a>
+        <a href="variable-fullback-operator.html" class="nav-link active">Fallback Operator</a>
+        <a href="shared.html" class="nav-link">Shared Properties</a>
         <a href="https://github.com/fscss-ttr/FSCSS" class="nav-link">GitHub</a>
         <a href="https://www.npmjs.com/package/fscss" class="nav-link">NPM</a>
       </div>
-      
+
       <div class="nav-toggle" id="nav-toggle">
         <span class="bar"></span>
         <span class="bar"></span>
@@ -161,415 +146,451 @@
     </div>
   </nav>
 
-  <!-- Hero (subtle update) -->
+  <!-- Hero Section -->
   <section class="hero">
     <div class="hero-content">
-      <h1>FSCSS v1.1.13+</h1>
-      <p class="lead">Variable fallback operator <code style="background:rgba(255,255,255,0.2); padding:0.2rem 0.5rem;">$/variable || fallback</code></p>
-      <p>Robust, self‑contained components with safe defaults — now natively in FSCSS.</p>
+      <h1>Variable Fallback Operator</h1>
+      <p class="lead">Give any FSCSS variable a safe default with <code>$/var || fallback</code></p>
+      <p>Available in FSCSS 1.2.7 and later</p>
     </div>
   </section>
 
-  <!-- Main content: exactly the same sections, but content replaced with fallback documentation -->
+  <!-- Main Content -->
   <main class="main-content">
-    <!-- Introduction card with feature summary (keeps same card classes) -->
+
+    <!-- Introduction -->
     <section class="section">
       <div class="card glow-card">
         <div class="card-header">
-          <h2>Variable fallback operator</h2>
+          <h2>What is the fallback operator?</h2>
         </div>
         <div class="card-body">
-          <p>Starting from <strong>FSCSS v1.1.13</strong>, you can define a default value directly inside a variable declaration using:</p>
-          <pre style="background: var(--bg-secondary); padding:0.75rem; border-radius:6px;"><code>property: $/variable || fallback;</code></pre>
-          <p>FSCSS resolves the value in this order:</p>
-          <ul style="margin-left:1.5rem;">
-            <li>If the variable <strong>exists</strong> → use it</li>
-            <li>Otherwise → use the <strong>fallback</strong> value</li>
-          </ul>
-          
+          <p>The <code>||</code> operator supplies a default when a variable is not defined. FSCSS decides this at compile time, so each property is emitted exactly once. There are no duplicate declarations, and no raw <code>$/missing</code> is left in your CSS.</p>
+
           <div class="feature-highlights">
             <div class="feature-highlight">
-              <div class="feature-icon"><i class="fas fa-cubes"></i></div>
-              <h4>Reusable components</h4>
-              <p>Plugin‑ready: components work even when variables aren't defined</p>
-            </div>
-            <div class="feature-highlight">
               <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
-              <h4>Safer by default</h4>
-              <p>No more missing variable errors — graceful fallbacks</p>
+              <h4>Safe Defaults</h4>
+              <p>Optional values never break a property</p>
             </div>
             <div class="feature-highlight">
-              <div class="feature-icon"><i class="fas fa-broom"></i></div>
-              <h4>Cleaner code</h4>
-              <p>Explicit defaults inside style stores, less conditional logic</p>
+              <div class="feature-icon"><i class="fas fa-link"></i></div>
+              <h4>Fallback Chains</h4>
+              <p><code>$/a || $/b || literal</code>, read left to right</p>
+            </div>
+            <div class="feature-highlight">
+              <div class="feature-icon"><i class="fas fa-code-branch"></i></div>
+              <h4>Scope Aware</h4>
+              <p>Block variables are checked before global ones</p>
+            </div>
+            <div class="feature-highlight">
+              <div class="feature-icon"><i class="fas fa-exclamation"></i></div>
+              <h4>!important Safe</h4>
+              <p>Kept on whichever value wins</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EXAMPLE 1: Basic fallback demo (same structure as variables example) -->
-    <section id="fallback-basic" class="section">
-      <h2>Basic fallback usage</h2>
-      
-      <div class="card">
-        <div class="card-header">
-          <h3>Style store with built‑in defaults</h3>
-          <span class="badge">v1.1.13</span>
-        </div>
-        <div class="card-body">
-          <p>Define a component (style store) that supplies fallback values. When variables are missing, the fallback is used automatically.</p>
-          
-          <div class="live-editor">
-            <div class="editor-panel">
-              <div class="editor-header"><span>FSCSS</span><button class="copy-btn"><i class="fas fa-copy"></i> Copy</button></div>
-              <div class="editor-content">
-                <pre><code>/* Component definition with fallbacks */
-str(Button#1, "
-  background: $/bg || #06f;
-  color: $/color || white;
-  border: $/border || 2px solid #06f;
-  padding: 0.75rem 1.5rem;
-  border-radius: 40px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s;
-")
-
-/* Usage – without setting any variables */
-.btn-default {
-  Button#1
-}
-
-/* Usage – with custom variables */
-.btn-custom {
-  $bg: linear-gradient(145deg, #8b5cf6, #3b82f6);
-  $color: #fff;
-  $border: 2px solid #3b82f6;
-  Button#1
-}</code></pre>
-              </div>
-            </div>
-            
-            <div class="editor-panel">
-              <div class="editor-header"><span>Compiled CSS</span><button class="copy-btn"><i class="fas fa-copy"></i> Copy</button></div>
-              <div class="editor-content">
-                <pre><code>.btn-default {
-  background: #06f;
-  color: white;
-  border: 2px solid #06f;
-  padding: 0.75rem 1.5rem;
-  border-radius: 40px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.btn-custom {
-  background: linear-gradient(145deg, #8b5cf6, #3b82f6);
-  color: #fff;
-  border: 2px solid #3b82f6;
-  padding: 0.75rem 1.5rem;
-  border-radius: 40px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s;
-}</code></pre>
-              </div>
-            </div>
-          </div>
-          
-          <div class="example-output">
-            <div class="demo-container" style="gap: 1rem; display: flex; flex-wrap: wrap;">
-              <button class="btn-default" style="background: #06f; color: white; border: 2px solid #06f; padding: 0.75rem 1.5rem; border-radius: 40px; font-weight:600;">default (fallback)</button>
-              <button class="btn-custom" style="background: linear-gradient(145deg, #8b5cf6, #3b82f6); color: white; border:2px solid #3b82f6; padding:0.75rem 1.5rem; border-radius:40px; font-weight:600;">custom variables</button>
-            </div>
-            <p style="margin-top:1rem; color: var(--text-secondary);"><i class="fas fa-check-circle" style="color:#10b981;"></i> Left button uses fallback (#06f), right button uses provided gradient.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXAMPLE 2: Required variables (strict mode) -->
-    <section id="required-variables" class="section">
-      <h2>Required variables <span style="font-size:0.9rem; font-weight:normal; margin-left:0.5rem;">(strict mode with <code>$var!</code>)</span></h2>
-      
-      <div class="card">
-        <div class="card-header">
-          <h3>Enforcing mandatory variables</h3>
-          <span class="badge required-badge">required</span>
-        </div>
-        <div class="card-body">
-          <p>If a variable is marked with <code>!</code> and not provided, FSCSS will warn. This is useful for critical properties that must be set by the user.</p>
-          
-          <div class="live-editor">
-            <div class="editor-panel">
-              <div class="editor-header"><span>FSCSS</span><button class="copy-btn"><i class="fas fa-copy"></i> Copy</button></div>
-              <div class="editor-content">
-                <pre><code>/* Strict card component */
-str(CardBase, "
-  background: $/surface || #f8fafc;
-  padding: 2rem;
-  border-radius: 24px;
-  /* required variable – must be set by user */
-  box-shadow: $/shadow!;
-  border: 1px solid $/borderColor || #e2e8f0;
-")
-
-/* correct usage: provides $shadow */
-.card-valid {
-  $shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
-  CardBase
-}
-
-/* would trigger warning (missing $shadow!) 
-   .card-invalid { CardBase } 
-*/</code></pre>
-              </div>
-            </div>
-            
-            <div class="editor-panel">
-              <div class="editor-header"><span>Compiled CSS</span><button class="copy-btn"><i class="fas fa-copy"></i> Copy</button></div>
-              <div class="editor-content">
-                <pre><code>.card-valid {
-  background: #f8fafc;
-  padding: 2rem;
-  border-radius: 24px;
-  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
-  border: 1px solid #e2e8f0;
-}</code></pre>
-              </div>
-            </div>
-          </div>
-          
-          <div class="example-output">
-            <div class="demo-container">
-              <div class="card-valid" style="background:#f8fafc; padding:2rem; border-radius:24px; box-shadow:0 20px 25px -5px rgba(0,0,0,0.1); border:1px solid #e2e8f0; max-width:300px;">
-                <h4 style="margin:0 0 0.5rem">Required shadow</h4>
-                <p style="margin:0">$shadow! was provided, so it works.</p>
-              </div>
-            </div>
-            <p style="margin-top:1rem; font-size:0.9rem;"><i class="fas fa-exclamation-triangle" style="color:#f59e0b;"></i> If <code>$shadow!</code> were missing, FSCSS would show a warning (no fallback).</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXAMPLE 3: Why it matters – plugin scenario -->
-    <section id="plugin-friendly" class="section">
-      <h2>Plugin‑friendly components</h2>
-      
-      <div class="card">
-        <div class="card-header">
-          <h3>Ship components that always work</h3>
-          <span class="badge badge-secondary">design system</span>
-        </div>
-        <div class="card-body">
-          <p>Imagine distributing a <code>Avatar</code> component. With fallback operator, users can override only what they need.</p>
-          
-          <div class="live-editor">
-            <div class="editor-panel">
-              <div class="editor-header"><span>FSCSS (plugin code)</span><button class="copy-btn"><i class="fas fa-copy"></i> Copy</button></div>
-              <div class="editor-content">
-                <pre><code>/* plugin/avatar.fscss – shipped with defaults */
-/* helper event for it to works with %n...*/
-@event token(size){
-  el{
-    return: $/size || 48px;
-  }
-}
-
-str(Avatar, "
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  %2(width, height[:@event.token(0);])
-  background: $/bg || #cbd5e1;
-  border-radius: $/rounded || 9999px;
-  color: $/color || #1e293b;
-  font-weight: 600;
-  border: $/border || 2px solid white;
-  box-shadow: $/shadow || 0 4px 6px -1px rgb(0 0 0 / 0.1);
-")
-
-/* user project – minimal setup */
-.user-avatar {
-  $size: 56px;
-  $bg: #3b82f6;
-  $color: white;
-  Avatar   /* rest fallback: rounded full, white border, default shadow */
-}
-
-/* another user – different style */
-.outline-avatar {
-  $size: 40px;
-  $bg: transparent;
-  $border: 2px solid #8b5cf6;
-  $color: #8b5cf6;
-  $rounded: 12px;  /* square with rounded corners */
-  Avatar
-}</code></pre>
-              </div>
-            </div>
-            
-            <div class="editor-panel">
-              <div class="editor-header"><span>Compiled CSS</span><button class="copy-btn"><i class="fas fa-copy"></i> Copy</button></div>
-              <div class="editor-content">
-                <pre><code>.user-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  background: #3b82f6;
-  border-radius: 9999px;
-  color: white;
-  font-weight: 600;
-  border: 2px solid white;
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-}
-
-.outline-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  background: transparent;
-  border-radius: 12px;
-  color: #8b5cf6;
-  font-weight: 600;
-  border: 2px solid #8b5cf6;
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-}</code></pre>
-              </div>
-            </div>
-          </div>
-          
-          <div class="example-output">
-            <div class="demo-container" style="display:flex; gap:2rem; align-items:center; flex-wrap:wrap;">
-              <div class="user-avatar" style="display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px; background:#3b82f6; border-radius:9999px; color:white; font-weight:600; border:2px solid white; box-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1);">U</div>
-              <div class="outline-avatar" style="display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; background:transparent; border-radius:12px; color:#8b5cf6; font-weight:600; border:2px solid #8b5cf6; box-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1);">A</div>
-            </div>
-            <p style="margin-top:0.5rem;"><i class="fas fa-puzzle-piece"></i> Both avatars use the same <code>Avatar</code> store — only variables differ, fallbacks fill the rest.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Fallback operator reference (compact card) -->
+    <!-- Syntax -->
     <section class="section">
+      <h2>Syntax</h2>
+
       <div class="card">
         <div class="card-header">
-          <h3>📘 Syntax reference</h3>
+          <h3>Basic Fallback</h3>
+          <span class="variable-badge">v1.2.7+</span>
         </div>
         <div class="card-body">
-          <table style="width:100%; border-collapse:collapse;">
-            <tr style="border-bottom:1px solid var(--border-color);">
-              <th style="text-align:left; padding:0.5rem;">Form</th>
-              <th style="text-align:left; padding:0.5rem;">Description</th>
-              <th style="text-align:left; padding:0.5rem;">Example</th>
-            </tr>
-            <tr>
-              <td style="padding:0.5rem;"><code>$/var || value</code></td>
-              <td>fallback if <code>$var</code> is not defined</td>
-              <td><code>background: $/bg || #06f;</code></td>
-            </tr>
-            <tr>
-              <td style="padding:0.5rem;"><code>$var!</code></td>
-              <td>required variable (warning if missing)</td>
-              <td><code>box-shadow: $shadow!;</code></td>
-            </tr>
-            <tr>
-              <td style="padding:0.5rem;"><code>$/var || fallback</code> + <code>!</code></td>
-              <td>not applicable (fallback is only for optional)</td>
-              <td>—</td>
-            </tr>
+          <p>Write the variable, then <code>||</code>, then the fallback value. If the variable exists its value is used. If not, the fallback is used.</p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>FSCSS</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+              <button class="toggle-btn">See CSS</button>
+            </div>
+            <pre class="fscss"><code>$brand: #0af;
+
+.btn {
+  color: $/brand || red;      /* brand exists */
+  padding: $/gap || 1rem;     /* gap is missing */
+}</code></pre>
+
+            <pre class="compiled hidden"><code>$brand: #0af;
+
+.btn {
+  color: #0af;
+  padding: 1rem;
+}</code></pre>
+          </div>
+
+          <div class="example-output">
+            <div class="demo-box" style="background: #0af; color: white; padding: 1rem; border-radius: 6px;">
+              <code style="color:white;">$/brand || red</code> resolves to #0af
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chains -->
+    <section class="section">
+      <h2>Fallback Chains</h2>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Multiple Fallbacks</h3>
+          <span class="variable-badge variable-badge-secondary">Chains</span>
+        </div>
+        <div class="card-body">
+          <p>Chain as many fallbacks as you need. FSCSS reads them left to right and uses the first variable that is defined. If none are defined, the first literal value wins.</p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>FSCSS</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+              <button class="toggle-btn">See CSS</button>
+            </div>
+            <pre class="fscss"><code>$brand: #0af;
+
+.btn {
+  background: $/missing || $/brand || black;
+  border-color: $/nope || $/nada || gray;
+}</code></pre>
+
+            <pre class="compiled hidden"><code>$brand: #0af;
+
+.btn {
+  background: #0af;
+  border-color: gray;
+}</code></pre>
+          </div>
+
+          <p>Order matters. <code>$/a || $/b || red</code> tries <code>a</code>, then <code>b</code>, then <code>red</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Declarations -->
+    <section class="section">
+      <h2>In Variable Declarations</h2>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Fallbacks Inside Declarations</h3>
+          <span class="variable-badge variable-badge-accent">Declarations</span>
+        </div>
+        <div class="card-body">
+          <p>You can also use fallbacks when declaring a variable. The resolved value is stored, so later uses see the final result.</p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>FSCSS</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+              <button class="toggle-btn">See CSS</button>
+            </div>
+            <pre class="fscss"><code>$brand: #0af;
+$accent: $/missing || $/brand;
+
+.link {
+  color: $/accent;
+}</code></pre>
+
+            <pre class="compiled hidden"><code>$brand: #0af;
+$accent: #0af;
+
+.link {
+  color: #0af;
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scope -->
+    <section class="section">
+      <h2>Scope</h2>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Block Variables Win</h3>
+          <span class="variable-badge variable-badge-secondary">Scoped</span>
+        </div>
+        <div class="card-body">
+          <p>A variable declared inside a selector is checked before a global one with the same name. Outside that selector it does not exist, so the fallback applies.</p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>FSCSS</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+              <button class="toggle-btn">See CSS</button>
+            </div>
+            <pre class="fscss"><code>$brand: #0af;
+
+.card {
+  $brand: tomato;
+  background: $/brand || blue;
+}
+
+.panel {
+  background: $/brand || blue;
+}</code></pre>
+
+            <pre class="compiled hidden"><code>$brand: #0af;
+
+.card {
+  background: tomato;
+}
+
+.panel {
+  background: #0af;
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Important and functions -->
+    <section class="section">
+      <h2>!important and Functions</h2>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Keeping !important and Closing Parentheses</h3>
+        </div>
+        <div class="card-body">
+          <p><code>!important</code> at the end of the value is re-attached to whichever value wins. A closing parenthesis that belongs to an outer function, such as <code>calc()</code>, is also kept.</p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>FSCSS</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+              <button class="toggle-btn">See CSS</button>
+            </div>
+            <pre class="fscss"><code>$brand: #0af;
+
+.btn {
+  color: $/brand || red !important;
+  border-color: $/nope || gray !important;
+  width: calc($/gap || 4px);
+}</code></pre>
+
+            <pre class="compiled hidden"><code>$brand: #0af;
+
+.btn {
+  color: #0af !important;
+  border-color: gray !important;
+  width: calc(4px);
+}</code></pre>
+          </div>
+
+          <div class="note-box" style="margin-top: 1rem;">
+            <strong>Tip:</strong> the fallback runs to the end of the value (up to <code>;</code>, <code>}</code> or the end of the line). Anything written after <code>||</code> belongs to the fallback, so put the fallback last. For example, <code>calc($/gap || 4px + 2px)</code> makes <code>4px + 2px</code> the fallback, and if <code>$/gap</code> exists the result is <code>calc(</code>its value<code>)</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Required variables -->
+    <section class="section">
+      <h2>Required Variables</h2>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Do Not Mix <code>!</code> With Fallbacks</h3>
+        </div>
+        <div class="card-body">
+          <p>A variable marked as required (<code>$/name!</code>) is meant to always exist, so a fallback contradicts it. FSCSS still resolves it, but logs a warning during compilation.</p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span>Console</span>
+              <button class="copy-btn"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <pre><code>fscss[VFC]: Required variable "$/brand!" should not have fallback (red)</code></pre>
+          </div>
+
+          <p>Other warnings you may see:</p>
+          <ul>
+            <li><code>Empty fallback in -&gt; ...</code> when you write <code>||</code> with nothing after it. The line is left as is.</li>
+            <li><code>Invalid variable syntax -&gt; ...</code> when a fallback starts with <code>$</code> but is not a valid variable name.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Edge cases -->
+    <section class="section">
+      <h2>Edge Cases and Limits</h2>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>What to Know</h3>
+        </div>
+        <div class="card-body">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Situation</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Variable defined</td>
+                <td>Its value is used, the fallback is ignored</td>
+              </tr>
+              <tr>
+                <td>Variable missing, literal fallback</td>
+                <td>The literal is used</td>
+              </tr>
+              <tr>
+                <td>Every variable in the chain is missing, no literal</td>
+                <td>The first variable is left as is (<code>$/a</code>)</td>
+              </tr>
+              <tr>
+                <td>Missing variable, no fallback</td>
+                <td>Left as is, same as before 1.2.7</td>
+              </tr>
+              <tr>
+                <td>Rule written on a single line</td>
+                <td>Not processed yet: <code>.a { color: $/x || red; }</code></td>
+              </tr>
+            </tbody>
           </table>
-          <p style="margin-top:1rem;"><i class="fas fa-info-circle"></i> The fallback can be any CSS value, including gradients, numbers with units, or even <code>@random()</code> functions.</p>
         </div>
       </div>
     </section>
 
-    <!-- CTA (same as original) -->
+    <!-- Comparison with CSS var() -->
     <section class="section">
-      <div class="card glow-card">
+      <h2>Compared With CSS var()</h2>
+
+      <div class="card">
         <div class="card-header">
-          <h2>Upgrade to v1.1.13</h2>
+          <h3>Compile Time vs Runtime</h3>
         </div>
         <div class="card-body">
-          <p>Install the latest version and start writing safer, more maintainable components.</p>
-          <div class="demo-flex">
-            <a href="docs.html" class="btn btn-primary">
-              <i class="fas fa-book"></i> Full documentation
-            </a>
-            <a href="https://www.npmjs.com/package/fscss" class="btn btn-outline">
-              <i class="fab fa-npm"></i> npm i fscss@latest
-            </a>
-            <a href="https://github.com/fscss-ttr/FSCSS/releases/tag/v1.1.13" class="btn btn-outline">
-              <i class="fab fa-github"></i> Release notes
-            </a>
+          <p>CSS has its own fallback: <code>var(--x, red)</code>. It resolves in the browser while the page runs. The FSCSS operator resolves while compiling, so the shipped CSS contains only the final value.</p>
+
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>FSCSS <code>||</code></th>
+                <th>CSS <code>var(--x, y)</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Resolved</strong></td>
+                <td>At compile time</td>
+                <td>In the browser</td>
+              </tr>
+              <tr>
+                <td><strong>Chains</strong></td>
+                <td><code>$/a || $/b || red</code></td>
+                <td>Nested <code>var(--a, var(--b, red))</code></td>
+              </tr>
+              <tr>
+                <td><strong>Runtime updates</strong></td>
+                <td>No</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td><strong>Output size</strong></td>
+                <td>Final value only</td>
+                <td>Keeps the var() expression</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>Use <code>||</code> for build-time defaults, and CSS custom properties when values must change at runtime.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best practices -->
+    <section class="section">
+      <h2>Best Practices</h2>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Using Fallbacks Well</h3>
+        </div>
+        <div class="card-body">
+          <div class="variable-type-grid">
+            <div class="variable-type-card">
+              <div class="feature-icon"><i class="fas fa-check"></i></div>
+              <h4>Do</h4>
+              <ul style="text-align: left; margin-top: 1rem;">
+                <li>Use it for optional or themeable tokens</li>
+                <li>Put the literal fallback last in a chain</li>
+                <li>Keep chains short and readable</li>
+                <li>Put fallbacks at the end of the value</li>
+              </ul>
+            </div>
+
+            <div class="variable-type-card">
+              <div class="feature-icon"><i class="fas fa-ban"></i></div>
+              <h4>Avoid</h4>
+              <ul style="text-align: left; margin-top: 1rem;">
+                <li>Fallbacks on required (<code>!</code>) variables</li>
+                <li>Single-line rules for now</li>
+                <li>Hiding typos: a misspelled variable silently falls back</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer (unchanged) -->
+  <!-- Footer -->
   <footer class="footer">
     <div class="footer-content">
       <div class="footer-section">
         <div class="footer-logo">
-          <div class="logo-icon">
-            <i class="fas fa-code"></i>
+          <div class="logo-icn">
+            <span class="f"><img src="/assets/images/fscss.png" width="45" height="45" alt="FSCSS icon" /></span>
           </div>
           <span>FSCSS</span>
         </div>
         <p>Simplify your CSS workflow with powerful shorthand syntax</p>
       </div>
-      
+
+      <div class="footer-section">
+        <h4>Core Features</h4>
+        <ul class="footer-links">
+          <li><a href="variables.html"><i class="fas fa-dollar-sign"></i> Variables</a></li>
+          <li><a href="variable-fullback-operator.html"><i class="fas fa-shield-alt"></i> Fallback Operator</a></li>
+          <li><a href="shared-properties.html"><i class="fas fa-layer-group"></i> Shared Properties</a></li>
+          <li><a href="arrays.html"><i class="fas fa-list-ol"></i> Arrays</a></li>
+          <li><a href="random.html"><i class="fas fa-dice"></i> Random</a></li>
+        </ul>
+      </div>
+
       <div class="footer-section">
         <h4>Resources</h4>
         <ul class="footer-links">
-          <li><a href="docs.html">Documentation</a></li>
-          <li><a href="examples.html">Examples</a></li>
-          <li><a href="https://github.com/fscss-ttr/FSCSS">GitHub</a></li>
-          <li><a href="https://www.npmjs.com/package/fscss">NPM Package</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-section">
-        <h4>Community</h4>
-        <ul class="footer-links">
-          <li><a href="https://github.com/fscss-ttr/FSCSS/issues">Issues</a></li>
-          <li><a href="https://github.com/fscss-ttr/FSCSS/discussions">Discussions</a></li>
-          <li><a href="https://github.com/fscss-ttr/FSCSS/blob/main/CONTRIBUTING.md">Contribute</a></li>
+          <li><a href="docs.html"><i class="fas fa-book"></i> Documentation</a></li>
+          <li><a href="examples.html"><i class="fas fa-laptop-code"></i> Examples</a></li>
+          <li><a href="https://github.com/fscss-ttr/FSCSS"><i class="fab fa-github"></i> GitHub</a></li>
+          <li><a href="https://www.npmjs.com/package/fscss"><i class="fab fa-npm"></i> NPM Package</a></li>
         </ul>
       </div>
     </div>
-    
+
     <div class="footer-bottom">
-      <p>&copy; 2025 FSCSS. Made with 💡 for Web developers. MIT License.</p>
+      <p>&copy; 2026 FSCSS. Made with ❤️ for Web developers. MIT License.</p>
     </div>
   </footer>
 
-  <script src="assets/scripts/main.js"></script>
-  <!-- very minimal inline script to keep copy buttons functional (same as original) -->
-  <script>
-    // dummy copy handler to mimic original behavior (since exm.js might handle it)
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const pre = e.target.closest('.editor-panel')?.querySelector('pre');
-        if (pre) {
-          const text = pre.innerText;
-          navigator.clipboard?.writeText(text).then(() => {
-            const original = btn.innerHTML;
-            btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
-            setTimeout(() => btn.innerHTML = original, 1500);
-          }).catch(() => alert('Copy not supported'));
-        }
-      });
-    });
-  </script>
+
+
+  <script src="/assets/scripts/main.js"></script>
 </body>
 </html>
+
