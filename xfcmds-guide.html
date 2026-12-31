@@ -6,24 +6,24 @@
 
   <link rel="canonical" href="https://fscss.devtem.org/xfcmds-guide">
 
-  <title>xfcmds and .xfcmd Guide - FSCSS IDE Packages and Scripts</title>
+  <title>xfcmd Guide: npm CLI, IDE Scripts and VS Code - FSCSS</title>
 
-  <meta name="description" content="Learn xfcmds for the FSCSS IDE: check and enable component packages with libck and libon, write .xfcmd sentence scripts, plug custom commands through cmd.json, and control what runs.">
-  <meta name="keywords" content="xfcmd, xfcmds, FSCSS IDE scripts, libck, libon, FSCSS packages, cmd.json, FSCSS terminal commands">
+  <meta name="description" content="Learn xfcmd for FSCSS: install the npm CLI, run and check .xfcmd scripts, enable component packages with libck and libon in the IDE or your terminal, use the VS Code extension, automate CI, and control what runs.">
+  <meta name="keywords" content="xfcmd, xfcmds, npm xfcmd, npx xfcmd, xfcmd CLI, FSCSS IDE scripts, libck, libon, FSCSS packages, cmd.json, FSCSS VS Code">
   <meta name="author" content="Figsh">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#111827">
 
-  <meta property="og:title" content="xfcmds and .xfcmd Guide">
-  <meta property="og:description" content="Check, enable and script FSCSS packages from the IDE terminal.">
+  <meta property="og:title" content="xfcmd Guide: npm CLI, IDE scripts and VS Code">
+  <meta property="og:description" content="Install xfcmd from npm, check and enable FSCSS packages, and script your projects.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://fscss.devtem.org/xfcmds-guide">
   <meta property="og:site_name" content="FSCSS Docs">
   <meta property="og:image" content="https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="xfcmds and .xfcmd Guide">
-  <meta name="twitter:description" content="Package commands and the .xfcmd sentence script format for the FSCSS IDE.">
+  <meta name="twitter:title" content="xfcmd Guide: npm CLI, IDE scripts and VS Code">
+  <meta name="twitter:description" content="The xfcmd npm package, the .xfcmd sentence script format and package commands for FSCSS.">
 
   <link rel="icon" href="https://raw.githubusercontent.com/ekustack/fsdocs/refs/heads/main/fscss_logo.png" type="image/png">
   <link rel="stylesheet" href="/assets/styles/style.css">
@@ -60,6 +60,7 @@
         <a href="examples" class="nav-link">Examples</a>
         <a href="libraries" class="nav-link">Libraries</a>
         <a href="https://github.com/fscss-ttr/FSCSS" class="nav-link">GitHub</a>
+        <a href="https://www.npmjs.com/package/xfcmd" class="nav-link">npm</a>
       </div>
       <div class="nav-toggle" id="nav-toggle">
         <span class="bar"></span><span class="bar"></span><span class="bar"></span>
@@ -69,11 +70,12 @@
 
   <section class="hero">
     <div class="hero-content">
-      <h1>xfcmds and .xfcmd guide</h1>
-      <p class="lead">Check packages, enable them with one prompt, and automate the IDE with plain sentence scripts</p>
+      <h1>xfcmd guide</h1>
+      <p class="lead">Check packages, enable them with one prompt, and automate the IDE, your terminal and CI with plain sentence scripts</p>
       <p>
         <a href="https://fscss.devtem.org/ide" class="btn btn-primary" style="display:inline-block;margin-top:0.5rem">Open IDE</a>
         <a href="ide-guide" class="btn btn-outline" style="display:inline-block;margin-top:0.5rem;margin-left:8px">IDE guide</a>
+        <a href="https://www.npmjs.com/package/xfcmd" class="btn btn-outline" style="display:inline-block;margin-top:0.5rem;margin-left:8px">npm: xfcmd</a>
       </p>
     </div>
   </section>
@@ -91,6 +93,17 @@
             <li><strong><code>.xfcmd</code> scripts</strong>: short, readable sentences that drive the IDE (create files, add snippets, compile, show panels).</li>
             <li><strong>The registry</strong> <code>xfcmds/cmd.json</code> in the FSCSS GitHub repo, which maps packages and commands to scripts.</li>
           </ul>
+          <p>The same scripts and package commands also run <strong>outside the IDE</strong>, through the <a href="#npm">xfcmd npm package</a> (a command line tool and a library) and a <a href="#vscode">VS Code extension</a>.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Where</th><th>How to get it</th><th>Best for</th></tr></thead>
+              <tbody>
+                <tr><td>FSCSS IDE</td><td>Open <a href="https://fscss.devtem.org/ide">fscss.devtem.org/ide</a>. Nothing to install.</td><td>Trying packages, quick demos, scripts that open panels and the preview.</td></tr>
+                <tr><td>Terminal</td><td><code>npm install -g xfcmd</code> or <code>npx xfcmd</code></td><td>Real projects, npm scripts, CI, checking scripts before you commit.</td></tr>
+                <tr><td>VS Code</td><td>The extension in the same repository, see <a href="#vscode">VS Code</a>.</td><td>Highlighting, snippets, live problems and run buttons while you write <code>.xfcmd</code> files.</td></tr>
+              </tbody>
+            </table>
+          </div>
           <div class="toc" style="margin-top:1rem">
             <a href="#quick-start">Quick start</a>
             <a href="#usage">Usage</a>
@@ -99,6 +112,11 @@
             <a href="#examples">Examples</a>
             <a href="#custom">Custom scripts</a>
             <a href="#control">Control and safety</a>
+            <a href="#npm">npm package</a>
+            <a href="#library">Library API</a>
+            <a href="#vscode">VS Code</a>
+            <a href="#automation">CI and automation</a>
+            <a href="#names">x and xf names</a>
             <a href="#package">Package authors</a>
             <a href="#registry">Registry</a>
             <a href="#troubleshooting">Troubleshooting</a>
@@ -132,7 +150,8 @@ Status: not enabled. On enable it creates demos/st-core-demo.fscss; adds snippet
 Enable st-core? Type yes or no.
 &gt; yes</code></pre>
           </div>
-          <p style="margin-bottom:0">Afterwards, type a helper name such as <code>st-root</code> in the editor to insert its snippet.</p>
+          <p>Afterwards, type a helper name such as <code>st-root</code> in the editor to insert its snippet.</p>
+          <div class="tip"><strong>Prefer your own terminal?</strong> In a project folder, run <code>npx xfcmd libck st-core</code>. It prints the same report and asks <code>Enable st-core? [y/N]</code>. Enabling writes the helper snippets to <code>.vscode/xfcmd.code-snippets</code> and creates the demo files. See <a href="#npm">the npm package</a>.</div>
         </div>
       </div>
     </section>
@@ -168,7 +187,7 @@ Enable st-core? Type yes or no.
             <li>A registry name: <code>st-core</code>. A version suffix is ignored for lookup, so <code>st-core@v2</code> works too.</li>
             <li>A GitHub shorthand: <code>Koolkidkonrad/siri-wave.fscss</code>.</li>
             <li>A full URL: <code>https://github.com/fscss-ttr/st-core.fscss</code>. This works for packages that are not in <code>libs.json</code>.</li>
-            <li>A compiler built-in such as. The IDE tells you it is built in and there is nothing to download.</li>
+            <li>A compiler built-in such as <code>fscss:micros</code>. The IDE tells you it is built in and there is nothing to download.</li>
           </ul>
           <p style="margin-bottom:0"><strong>The prompt</strong> waits for 2 minutes. Running another <code>libck</code> replaces it. If you answer after it expired you get <code>Nothing to confirm.</code></p>
         </div>
@@ -216,7 +235,7 @@ Enable st-core? Type yes or no.
                 <tr><td><code>toast "text" ok</code></td><td>Show a toast. The last word is optional: <code>ok</code>, <code>warn</code> or <code>err</code>.</td></tr>
                 <tr><td><code>add import &lt;name&gt;</code></td><td>Insert <code>@import((*) from name)</code> at the top of the active FSCSS file (or the entry file). Skipped if already imported.</td></tr>
                 <tr><td><code>create file "&lt;path&gt;" with:</code><br>...lines...<br><code>end</code></td><td>Create a file from the lines between the sentence and a line that says <code>end</code>. Indentation is removed.</td></tr>
-                <tr><td><code>create file. "&lt;path&gt;" with "text"</code></td><td>Create a file from one quoted string. Use <code>\n</code> for new lines.</td></tr>
+                <tr><td><code>create file "&lt;path&gt;" with "text"</code></td><td>Create a file from one quoted string. Use <code>\n</code> for new lines.</td></tr>
                 <tr><td><code>open file &lt;path&gt;</code></td><td>Open a file in the editor.</td></tr>
                 <tr><td><code>set entry &lt;path&gt;</code></td><td>Make a file the entry file.</td></tr>
                 <tr><td><code>compile</code> / <code>compile all</code> / <code>preview</code></td><td>Compile the active file (or entry), every FSCSS file, or compile and show the preview.</td></tr>
@@ -249,6 +268,7 @@ Enable st-core? Type yes or no.
           <ul>
             <li>Inside quotes, <code>\n</code> is a new line, <code>\t</code> a tab, <code>\"</code> a quote and <code>\\</code> a backslash.</li>
             <li>A sentence may end with a period right after the closing quote: <code>say "Done".</code></li>
+            <li>A path can be written with or without quotes. Quote it when it has spaces: <code>create file "my folder/a.fscss" with "x"</code> creates <code>my-folder/a.fscss</code>.</li>
             <li>Lines inside a <code>create file ... with:</code> block are not parsed, so <code>#</code> and <code>//</code> in your FSCSS are kept. The block ends at the first line that says <code>end</code>.</li>
             <li>If the file already exists it is kept, not overwritten, and <code>{file}</code> points to it. Spaces in names become dashes and a name without an extension gets <code>.fscss</code>.</li>
             <li>Snippet bodies use editor snippet syntax: <code>${1:name}</code> for tab stops and <code>$0</code> for the final cursor. To write a literal FSCSS variable such as <code>$primary</code> in a body, write <code>\\$primary</code>.</li>
@@ -394,6 +414,297 @@ say "Starter ready."</code></pre>
       </div>
     </section>
 
+    <section class="section" id="npm">
+      <h2>The xfcmd npm package</h2>
+      <div class="card">
+        <div class="card-body">
+          <p>Everything in this guide also works from your own terminal. <strong>xfcmd</strong> on <a href="https://www.npmjs.com/package/xfcmd">npm</a> is a command line tool and a Node.js library with no dependencies. It reads the same <code>.xfcmd</code> scripts, runs the same package commands and uses the same registry as the IDE.</p>
+          <div class="code-block">
+            <pre><code>npm install -g xfcmd     # install the command
+npx xfcmd --help         # or run it without installing
+npm install xfcmd        # add it to a project</code></pre>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Package</th><th>Details</th></tr></thead>
+              <tbody>
+                <tr><td>Name</td><td><code>xfcmd</code> on npm</td></tr>
+                <tr><td>Version</td><td>0.1.0, the first release</td></tr>
+                <tr><td>License</td><td>MIT</td></tr>
+                <tr><td>Dependencies</td><td>None</td></tr>
+                <tr><td>Needs</td><td>Node.js 18.17 or newer</td></tr>
+                <tr><td>Module format</td><td>ESM. The command works in any project, the library is loaded with <code>import</code>.</td></tr>
+                <tr><td>Size</td><td>About 151 kB unpacked</td></tr>
+                <tr><td>Contains</td><td>The <code>xfcmd</code> command (<code>bin/</code>), the library (<code>src/</code>) and the VS Code extension (<code>vscode/</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Commands</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>xfcmd run &lt;file|command&gt;</code></td><td>Run a script file, or a command from the registry. <code>xfcmd run starter</code> runs the registry command <code>starter</code>.</td></tr>
+                <tr><td><code>xfcmd check [files...|-]</code></td><td>Parse and lint scripts without running them. With no files it checks every <code>.xfcmd</code> in the project, subfolders included. <code>-</code> reads standard input.</td></tr>
+                <tr><td><code>xfcmd eval &lt;sentence&gt;</code></td><td>Run one sentence, for example <code>xfcmd eval 'say "hi"'</code>.</td></tr>
+                <tr><td><code>xfcmd list</code></td><td>Registry commands, package hooks and <code>.xfcmd</code> files in the folder.</td></tr>
+                <tr><td><code>xfcmd libs [query|on|refresh]</code></td><td>List components, search them, show enabled ones, or reload the list.</td></tr>
+                <tr><td><code>xfcmd libck &lt;name&gt;</code></td><td>Load and check a package and print the report. In a terminal it then asks <code>Enable name? [y/N]</code>.</td></tr>
+                <tr><td><code>xfcmd libon &lt;name&gt;</code></td><td>Enable a package: runs its enable script. Refuses when checks failed, unless <code>--force</code>.</td></tr>
+                <tr><td><code>xfcmd liboff &lt;name&gt;</code></td><td>Disable a package: runs its disable script and removes its snippets. Files it created are kept.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note"><strong>One difference from the IDE:</strong> in the IDE you can type <code>xfcmd starter</code>. The npm command always needs the verb: <code>xfcmd run starter</code>.</div>
+
+          <h3>Options</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>--cwd &lt;dir&gt;</code></td><td>The project folder. Default: the current folder. Scripts can only write inside it.</td></tr>
+                <tr><td><code>--dry-run</code></td><td>Show what would happen and change nothing.</td></tr>
+                <tr><td><code>--var key=value</code></td><td>Set a variable for the script, repeatable. Use it as <code>{key}</code>.</td></tr>
+                <tr><td><code>--registry &lt;dir|url&gt;</code></td><td>Use another registry. A folder works too, which is handy while you write <code>cmd.json</code>.</td></tr>
+                <tr><td><code>--compiler &lt;module&gt;</code></td><td>The FSCSS compiler to use for <code>compile</code>. Default: <code>fscss</code> from the project's <code>node_modules</code>.</td></tr>
+                <tr><td><code>--fscss-version &lt;v&gt;</code></td><td>The compiler version used for package range checks. Default: the installed <code>fscss</code> version, else 1.2.6.</td></tr>
+                <tr><td><code>--open &lt;command&gt;</code></td><td>Open files that <code>open file</code> names in an editor, for example <code>--open code</code>.</td></tr>
+                <tr><td><code>--scope &lt;ids&gt;</code></td><td>Language scope written into generated VS Code snippets.</td></tr>
+                <tr><td><code>-y</code>, <code>--yes</code></td><td>Answer yes to prompts, for example in <code>libck</code>.</td></tr>
+                <tr><td><code>--force</code></td><td>Enable a package even when its checks failed, or run its script again.</td></tr>
+                <tr><td><code>--strict</code></td><td><code>check</code>: treat warnings as errors.</td></tr>
+                <tr><td><code>--json</code></td><td><code>check</code> and <code>list</code>: machine readable output.</td></tr>
+                <tr><td><code>--name &lt;label&gt;</code></td><td><code>check -</code>: the file name to show for standard input.</td></tr>
+                <tr><td><code>-h</code>, <code>-v</code></td><td>Help and version.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Exit codes:</strong> <code>0</code> everything worked, <code>1</code> a script, check or package step failed, <code>2</code> you used the command wrongly. That makes it safe to use in CI and npm scripts.</p>
+
+          <h3>What the output looks like</h3>
+          <div class="code-block">
+            <pre><code>$ xfcmd run starter --dry-run
+Creating the starter project in starter/
+[dry-run] Would create starter/styles/theme.fscss
+[dry-run] Would create starter/app.js
+[dry-run] Would create starter/index.html
+warning: no FSCSS compiler found, skipped compile. Install one with: npm i fscss
+Starter ready. Edit starter/styles/theme.fscss and press Ctrl+Enter.
+dry run: nothing was written (3 file changes skipped)
+
+$ xfcmd check bad.xfcmd
+bad.xfcmd:2:1: error: Unknown sentence: frob now
+bad.xfcmd:3:1: warning: unknown view "nowhere"
+1 file checked, 1 error, 1 warning</code></pre>
+          </div>
+          <p><code>check</code> prints one problem per line as <code>file:line:column: severity: message</code>, so editors and CI can link to the line. With <code>--json</code> you get a list of <code>{ file, line, column, severity, message }</code> objects instead.</p>
+
+          <h3>What it reads and writes</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Path in your project</th><th>What it is</th></tr></thead>
+              <tbody>
+                <tr><td>Files your script creates</td><td>Inside the project folder only. <code>..</code> and absolute paths are refused. Existing files are kept, never overwritten.</td></tr>
+                <tr><td><code>.xfcmd/state.json</code></td><td>The entry file and the enabled packages, like the IDE's saved state.</td></tr>
+                <tr><td><code>.xfcmd/libs-cache.json</code></td><td>The cached component list, valid for 30 minutes. <code>libs refresh</code> ignores it.</td></tr>
+                <tr><td><code>.vscode/xfcmd.code-snippets</code></td><td>Snippets from <code>add snippet</code> and <code>add snippets for helpers</code>. VS Code loads this file on its own, no extension needed.</td></tr>
+                <tr><td><code>dist/&lt;name&gt;.css</code></td><td>The output of <code>compile</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Most projects add <code>.xfcmd/</code> and <code>dist/</code> to <code>.gitignore</code>.</p>
+
+          <h3>IDE and npm side by side</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th></th><th>FSCSS IDE</th><th>npm command</th></tr></thead>
+              <tbody>
+                <tr><td>Compile</td><td>Built in.</td><td>Needs an FSCSS compiler: <code>npm install fscss</code> in the project, or <code>--compiler</code>. <code>compile all</code> compiles root files, and files that others import are bundled into their parents. Local imports reach the compiler as <code>data:</code> URIs.</td></tr>
+                <tr><td>Preview and panels</td><td><code>preview</code> and <code>show</code> open the preview and panels.</td><td>No preview. <code>preview</code> compiles instead, and <code>show</code> does nothing.</td></tr>
+                <tr><td>Snippets</td><td>The IDE snippet list, saved with enabled packages.</td><td><code>.vscode/xfcmd.code-snippets</code>.</td></tr>
+                <tr><td>Enabled packages</td><td>Browser <code>localStorage</code> under <code>fside:pkgs</code>.</td><td><code>.xfcmd/state.json</code>.</td></tr>
+                <tr><td>Confirm a package</td><td>Type <code>yes</code> or <code>no</code>.</td><td><code>[y/N]</code> in a terminal, or <code>--yes</code>. Without a terminal it prints the command to run instead.</td></tr>
+                <tr><td>Registry</td><td>GitHub <code>xfcmds/cmd.json</code>, with a built-in fallback.</td><td>The same file by default. <code>--registry</code> points it at a folder or another URL.</td></tr>
+                <tr><td><code>run command</code></td><td>The allowed list under <a href="#control">Control</a>.</td><td>The same list. <code>clear</code> and <code>theme</code> do nothing outside the IDE.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tip"><strong>Try before you trust.</strong> <code>xfcmd libon st-core --dry-run</code> runs the whole enable script in memory and lists every file it would create, without touching your project.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="library">
+      <h2>Library API</h2>
+      <div class="card">
+        <div class="card-body">
+          <p>The same engine is a library. The parser and the runner know nothing about disks or editors. The runner talks to a <strong>host</strong> object, so you can run scripts against something other than a folder. The FSCSS IDE does exactly that, with a browser host.</p>
+          <div class="code-block">
+            <pre><code>import { parse, runText, mkCtx, NodeHost } from 'xfcmd';
+
+const text = 'create file "a.fscss" with ".a{}"\nsay "done"';
+
+// parse never throws. It returns what it found.
+const { steps, errors, warnings } = parse(text);
+
+// run it against a folder, without writing anything
+const host = new NodeHost({ root: process.cwd(), dryRun: true });
+const ok = await runText(text, mkCtx(null), host);   // true when every sentence ran</code></pre>
+          </div>
+
+          <h3>Exports</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Name</th><th>What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>parse</code>, <code>tokenize</code>, <code>describe</code>, <code>fill</code>, <code>cleanName</code></td><td>Script parser and helpers. <code>describe</code> turns parsed steps into the "it creates ...; adds snippets; compiles" summary.</td></tr>
+                <tr><td><code>VERBS</code>, <code>VIEWS</code>, <code>ALLOWED</code>, <code>MAX_STEPS</code>, <code>MAX_WAIT</code></td><td>The language limits: sentence verbs, view names, allowed commands, 200 sentences, 3000 ms.</td></tr>
+                <tr><td><code>runSteps</code>, <code>runText</code>, <code>mkCtx</code></td><td>The runner and the variable context (<code>mkCtx(info)</code> fills <code>{name}</code>, <code>{import}</code> and the rest).</td></tr>
+                <tr><td><code>helperBody</code></td><td>Turns a helper signature such as <code>siri-wave(st:.siri-wave)</code> into a snippet body.</td></tr>
+                <tr><td><code>PkgClient</code>, <code>reportLines</code>, <code>satisfies</code>, <code>norm</code></td><td>Loading and checking packages, the printable report, the semver range check, the <code>package.json</code> normalizer.</td></tr>
+                <tr><td><code>createRemoteRegistry</code>, <code>createDirRegistry</code>, <code>REG_BASE</code>, <code>LIBS_URL</code></td><td>Registry sources (GitHub or a local folder) and the default URLs.</td></tr>
+                <tr><td><code>NodeHost</code></td><td>The host that works on a real folder.</td></tr>
+                <tr><td><code>createVFS</code></td><td>The workspace model: import resolution, root files and partials, routes. The IDE uses the same module.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Smaller imports: <code>xfcmd/parser</code>, <code>xfcmd/runner</code>, <code>xfcmd/node-host</code>, <code>xfcmd/pkg</code>, and <code>xfcmd/cli</code> (which exports <code>main(argv, io)</code> and returns the exit code instead of exiting).</p>
+
+          <h3>Writing a host</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Method</th><th>Used by</th></tr></thead>
+              <tbody>
+                <tr><td><code>log(level, text)</code></td><td><code>say</code>, <code>warn</code>, <code>error</code> and run time messages. Level is <code>out</code>, <code>warn</code> or <code>error</code>. Required.</td></tr>
+                <tr><td><code>createFile(path, content)</code></td><td><code>create file</code>. Return <code>{ path, kept }</code> and keep files that exist.</td></tr>
+                <tr><td><code>openFile(path)</code>, <code>setEntry(path)</code>, <code>addImport(name)</code></td><td><code>open file</code>, <code>set entry</code>, <code>add import</code>.</td></tr>
+                <tr><td><code>compile(mode)</code></td><td><code>compile</code> (mode is empty), <code>compile all</code> (<code>'all'</code>), <code>preview</code> (<code>'preview'</code>).</td></tr>
+                <tr><td><code>addSnippet({ key, title, desc, body })</code></td><td><code>add snippet</code> and <code>add snippets for helpers</code>.</td></tr>
+                <tr><td><code>runCommand(text)</code></td><td><code>run command</code>. The runner has already checked the allowed list.</td></tr>
+                <tr><td><code>toast(text, type)</code>, <code>show(view)</code>, <code>sleep(ms)</code>, <code>dryRun</code></td><td>Optional. Without <code>toast</code> the text is logged, without <code>show</code> it is ignored, without <code>sleep</code> a timer is used.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-bottom:0">A host that lacks a method it needs does not crash. The sentence fails with <code>does not support: compile</code> (or whichever method) and the script stops there.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="vscode">
+      <h2>VS Code</h2>
+      <div class="card">
+        <div class="card-body">
+          <p>The repository also contains a VS Code extension for <code>.xfcmd</code> files. It is a thin layer over the CLI, so the checks and the results are the same as in your terminal. The extension bundles the CLI, so you do not need a global install.</p>
+          <ul>
+            <li><strong>Highlighting:</strong> sentences, strings, <code>{variables}</code> and snippet tab stops. Blocks after <code>create file ... with:</code> are highlighted as the language of the file they create (FSCSS, CSS, HTML, JavaScript, JSON, Markdown) and can be folded. FSCSS blocks use CSS highlighting unless you have an FSCSS grammar installed.</li>
+            <li><strong>Snippets:</strong> one for every sentence.</li>
+            <li><strong>Problems:</strong> as you type, unknown sentences and missing <code>end</code> lines are underlined, using your unsaved text.</li>
+            <li><strong>Run:</strong> a play button in the editor title runs the script. Output goes to the <em>xfcmd</em> output panel.</li>
+          </ul>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Command (Command Palette)</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>xfcmd: Run this script</code></td><td>Saves the file and runs it in the workspace folder.</td></tr>
+                <tr><td><code>xfcmd: Dry run this script</code></td><td>Runs it with <code>--dry-run</code>. Nothing is written.</td></tr>
+                <tr><td><code>xfcmd: Check this script</code></td><td>Checks the file and opens the Problems panel.</td></tr>
+                <tr><td><code>xfcmd: Run a command from the registry</code></td><td>Lists registry commands and runs the one you pick.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>xfcmd.command</code></td><td>empty</td><td>Empty uses the bundled CLI. Set <code>xfcmd</code> or <code>npx xfcmd</code> to use your own install. Quote paths that contain spaces.</td></tr>
+                <tr><td><code>xfcmd.checkOnType</code></td><td><code>true</code></td><td>Check while you type.</td></tr>
+                <tr><td><code>xfcmd.extraArgs</code></td><td><code>[]</code></td><td>Extra arguments for run, dry run and registry commands, for example <code>["--registry", "./xfcmds"]</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Install:</strong> from a clone of the repository run <code>npm run package:vsix</code>, then <code>code --install-extension xfcmd-0.1.0.vsix</code>. It needs VS Code 1.85 or newer.</p>
+          <div class="note"><strong>Safety:</strong> scripts do not run in untrusted workspaces, while highlighting, snippets and checking still work. <code>xfcmd.command</code> and <code>xfcmd.extraArgs</code> can only be set in your own user settings, so a project you open cannot change what the extension runs. Arguments are passed as a list and never through a shell string, so file names with spaces or quotes are safe.</div>
+
+          <h3>Show xfcmd problems from a task</h3>
+          <p>The extension adds a problem matcher called <code>$xfcmd</code>, so output from the CLI becomes clickable entries in the Problems panel:</p>
+          <div class="code-block">
+            <pre><code>{
+  "version": "2.0.0",
+  "tasks": [{
+    "label": "xfcmd check",
+    "type": "shell",
+    "command": "npx xfcmd check",
+    "problemMatcher": "$xfcmd"
+  }]
+}</code></pre>
+          </div>
+          <p style="margin-bottom:0">Even without the extension, a project that enabled a package already gets its helper snippets: the CLI writes them to <code>.vscode/xfcmd.code-snippets</code>, which VS Code reads by itself.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="automation">
+      <h2>CI and automation</h2>
+      <div class="card">
+        <div class="card-body">
+          <h3>npm scripts</h3>
+          <div class="code-block">
+            <pre><code>{
+  "scripts": {
+    "xfcmd:check": "xfcmd check --strict",
+    "setup": "xfcmd run scripts/setup.xfcmd"
+  },
+  "devDependencies": {
+    "xfcmd": "^0.1.0"
+  }
+}</code></pre>
+          </div>
+          <h3>GitHub Actions</h3>
+          <div class="code-block">
+            <pre><code>- uses: actions/setup-node@v4
+  with:
+    node-version: 22
+- run: npx xfcmd check --strict</code></pre>
+          </div>
+          <p><code>--strict</code> makes warnings fail the build, and the exit code is <code>1</code> when anything is wrong. Run it in a pre-commit hook the same way.</p>
+
+          <h3>Checking library submissions (for registry maintainers)</h3>
+          <p>The FSCSS repository checks every library that a pull request <strong>adds</strong> to <code>assets/scripts/libs.json</code> with a GitHub Action (<code>registry-pr-check.yml</code>) built on <code>xfcmd libck --dry-run</code>. It posts one comment on the pull request and updates it on every push. Entries that were already in the registry are not re-checked.</p>
+          <ul>
+            <li><strong>The entry:</strong> only clean <code>https://github.com/owner/repository</code> URLs, no duplicates.</li>
+            <li><strong>The repository:</strong> it must be public. It gets a warning when it is archived, has no license, has had no push for two years, or belongs to someone other than the person who submitted it (a maintainer is asked to confirm).</li>
+            <li><strong>The package:</strong> everything <code>libck</code> checks, plus a library id that no existing entry already uses, so it can never shadow another library at <code>/lib?id=</code>.</li>
+            <li><strong>The module source:</strong> a size limit (a warning at about 300 KB, a failure at about 1.5 MB) and a warning for modules that import from remote URLs, so reviewers read those sources too.</li>
+            <li><strong>The enable script:</strong> run in a dry run inside an empty folder. A script that would create files in <code>.vscode/</code>, <code>.github/</code>, <code>.git/</code>, replace <code>package.json</code> or similar files, or create shell scripts and executables, fails the check. More than 20 files or any <code>.js</code> file is a warning.</li>
+          </ul>
+          <div class="note"><strong>Nothing from the pull request is executed.</strong> The proposed <code>libs.json</code> is read as data, third-party repositories are read as data, and the <code>xfcmd</code> process runs without any token or secret in its environment. A maintainer still reviews every submission.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="names">
+      <h2>What the x and xf names mean</h2>
+      <div class="card">
+        <div class="card-body">
+          <p>Names that start with <code>x</code> or <code>xf</code> belong to the Xtended Figured layer: the engine, the tools and the extra library files built around the FSCSS language. The language itself keeps the plain <code>fscss</code> name.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Name</th><th>What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>fscss</code></td><td>The language, and the npm package that holds the compiler.</td></tr>
+                <tr><td><code>xfscss</code></td><td>The compiler engine in code: <code>xfscss.process(source)</code>. Its repository is <code>Figsh/xfscss</code>.</td></tr>
+                <tr><td><code>xfcmd</code></td><td>The script runner: the npm command, the library and the IDE terminal command.</td></tr>
+                <tr><td><code>.xfcmd</code></td><td>The script file extension: plain sentences, one per line.</td></tr>
+                <tr><td><code>xfcmds/</code></td><td>The registry folder in the FSCSS repository: <code>cmd.json</code> and the scripts it points to.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-bottom:0">One project uses both spellings. You write <code>card.fscss</code>, the engine compiles it to plain CSS, and an <code>xfcmd</code> script sets up the files around it.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="package">
       <h2>Package authors: making a package that passes libck</h2>
       <div class="card">
@@ -512,6 +823,13 @@ say "Starter ready."</code></pre>
                 <tr><td><code>Nothing to confirm.</code></td><td>No prompt is pending, or it expired after 2 minutes. Run <code>libck</code> again.</td></tr>
                 <tr><td><code>xfcmd list</code> says built-in fallback</td><td>The GitHub <code>xfcmds/cmd.json</code> was not found. Check the path and branch, then <code>xfcmd refresh</code>.</td></tr>
                 <tr><td>Import fails after enabling</td><td>Check the <code>import</code> line in the <code>libck</code> report. Import names come from the module file name, for example <code>st-core@v2</code>.</td></tr>
+                <tr><td><code>xfcmd: command not found</code></td><td>The CLI is not installed. Run <code>npm install -g xfcmd</code>, or use <code>npx xfcmd</code>. It needs Node.js 18.17 or newer.</td></tr>
+                <tr><td><code>error: no file or registry command named "x"</code></td><td>CLI: <code>xfcmd run</code> found no file at that path in the current folder and no such command in the registry. Check the spelling and your folder, or run <code>xfcmd list</code>.</td></tr>
+                <tr><td><code>warning: no FSCSS compiler found, skipped compile</code></td><td>CLI: the script ran, but <code>compile</code> had no compiler. Run <code>npm install fscss</code> in the project, or pass <code>--compiler</code>. Registry checks in CI use this on purpose and ignore it.</td></tr>
+                <tr><td><code>path leaves the workspace</code></td><td>CLI: a <code>create file</code>, <code>open file</code> or <code>set entry</code> path contains <code>..</code> or is absolute. Use a path inside the project folder.</td></tr>
+                <tr><td><code>error: checks failed. Use --force to enable anyway</code></td><td>CLI: <code>libon</code> refuses a package whose checks failed. Fix the package, or add <code>--force</code> if you trust it.</td></tr>
+                <tr><td><code>error: --var needs key=value</code></td><td>Write variables as <code>--var name=billing</code>, with no spaces around the equals sign.</td></tr>
+                <tr><td><code>xfcmd could not start the command set in xfcmd.command</code></td><td>VS Code: the <code>xfcmd.command</code> setting points to something that does not run. Clear it to use the CLI bundled with the extension.</td></tr>
               </tbody>
             </table>
           </div>
@@ -538,6 +856,20 @@ xfcmd check my.xfcmd    find problems first
 xfcmd eval say "hi"     one sentence
 xfcmd refresh           reload cmd.json</code></pre>
           </div>
+          <h3>In your own terminal (npm)</h3>
+          <div class="code-block">
+            <pre><code>npm install -g xfcmd              install the command
+npx xfcmd run my.xfcmd            run without installing
+xfcmd run my.xfcmd --dry-run      show what it would do, change nothing
+xfcmd run my.xfcmd --var name=x   fill {name} in the script
+xfcmd run starter                 run a registry command
+xfcmd check --strict              lint every .xfcmd here, warnings fail (CI)
+xfcmd list                        registry commands and local scripts
+xfcmd libs on                     enabled packages
+xfcmd libck st-core               check, then ask to enable
+xfcmd libon st-core --dry-run     see what enabling would do
+xfcmd liboff st-core              disable</code></pre>
+          </div>
         </div>
       </div>
     </section>
@@ -552,6 +884,7 @@ xfcmd refresh           reload cmd.json</code></pre>
             <a href="/libraries" class="btn btn-outline">Libraries</a>
             <a href="/docs" class="btn btn-outline">Docs</a>
             <a href="https://github.com/fscss-ttr/FSCSS" class="btn btn-outline">GitHub</a>
+            <a href="https://www.npmjs.com/package/xfcmd" class="btn btn-outline">npm: xfcmd</a>
           </div>
         </div>
       </div>
@@ -568,7 +901,7 @@ xfcmd refresh           reload cmd.json</code></pre>
           </div>
           <span>FSCSS</span>
         </div>
-        <p>xfcmds guide: check, enable and script packages</p>
+        <p>xfcmd guide: check, enable and script packages from the IDE, npm and VS Code</p>
       </div>
       <div class="footer-section">
         <h4>Resources</h4>
@@ -577,6 +910,7 @@ xfcmd refresh           reload cmd.json</code></pre>
           <li><a href="ide-guide">IDE guide</a></li>
           <li><a href="docs">Documentation</a></li>
           <li><a href="https://github.com/fscss-ttr/FSCSS">GitHub</a></li>
+          <li><a href="https://www.npmjs.com/package/xfcmd">npm: xfcmd</a></li>
         </ul>
       </div>
     </div>
@@ -588,3 +922,4 @@ xfcmd refresh           reload cmd.json</code></pre>
   <script src="/assets/scripts/main.js"></script>
 </body>
 </html>
+
